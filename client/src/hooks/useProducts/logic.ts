@@ -2,7 +2,7 @@
 import type {  stateI } from "./types";
 import { ActionTypes } from "./types";
 
-export const reducer = <T>(
+export const reducer = <T extends {id : number}>(
   state: stateI<T>, 
   action: { type: ActionTypes, payload: any}
 ): stateI<T> => {
@@ -12,9 +12,7 @@ export const reducer = <T>(
         ...state,
         data: {
           ...state.data,
-          ...action.payload,
-          productsData: state.data.productsData.filter((p)=>p.id !== action.payload),
-          currentPage: state.data.currentPage + 1
+          productsData: state.data.productsData.filter((p)=> p.id !== action.payload),
         },
       }
 

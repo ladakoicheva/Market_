@@ -9,7 +9,7 @@ import type { productFormValues } from "./types";
 import { useNavigate } from "react-router";
 import ErrorIcon from "../../icons/ErrorIcon";
 import CategorySelect from "../CategorySelect/CategorySelect";
-
+import FileInput from "../FileInput";
 
 
 
@@ -22,7 +22,8 @@ export default function ProductForm() {
 
  
   const initialValues: productFormValues= 
-   {
+  {
+  image: null,
   name: "",
   category: "",
   price: 0,
@@ -45,8 +46,19 @@ export default function ProductForm() {
       // validationSchema={schema}
       onSubmit={sendData}
     >
-      {({ errors, touched, handleSubmit,handleChange,values }) => (
+      {({ errors, touched, handleSubmit, handleChange, values,setFieldValue }) => (
+        
         <Form className={style.productForm}>
+
+          <label htmlFor="image">Image</label>
+          
+          <div className={style.modalItem} >
+            <FileInput changeField={(file: File | null) => setFieldValue("image", file)}
+              />
+          </div>
+          
+
+
           <label htmlFor="name">Name</label>
           <div className={style.modalItem} >
             <Field

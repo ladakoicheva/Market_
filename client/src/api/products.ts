@@ -3,9 +3,11 @@ import { apiRequest } from "./apiRequest";
 import  type { category } from "../features/product/types";
 import type { searchResult } from "./apiTypes";
 import type { productFormValues } from "../components/ProductForm/types";
+import { upload } from "./upload";
 
 
-const reqLink = import.meta.env.VITE_PRODUCTS_API_URL;
+const baseUrl = import.meta.env.VITE_API_URL;
+const reqLink = `${baseUrl}/products`;
 
 
 //! products all
@@ -41,11 +43,14 @@ export const deleteProductOne =  async (id: number) => {
 
 
 
-export const createProductOne = async (formValues:productFormValues) => {
-    const data = await apiRequest<productI, productFormValues>({ url:'', method:'POST', body:formValues ,baseUrl:reqLink});
-    return data;
-  }
+export const createProductOne = async (formValues: productFormValues) => {
+  const url = await upload(formValues.image as File);
+  if(!url.ok) return {ok:false}
 
+  const productData = { ...formValues, image: url.data };
+  const data = await apiRequest<productI, productFormValues>({ url: '', method: 'POST', body: productData, baseUrl: reqLink });
+  return data
+}
 
 
 export const editProductOne = async (product:productI) => {

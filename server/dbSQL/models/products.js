@@ -3,6 +3,14 @@ import { DB } from "../index.js";
 
 //! all products
 
+export const getCategoriesDB = async () => {
+  const [result] = await DB.execute(`
+      SELECT *
+      FROM categories
+      `);
+  return getSuccessReq(result);
+
+}
 
 
 export const getUserProductsDB = async (email) => {
@@ -100,10 +108,10 @@ export const getProductOneDB = async (id) => {
 }
 export const createProductOneDB = async (product) => {
   const [{ insertId }] = await DB.execute(
-    `INSERT INTO products(name, category, price, inStock, owner)
-     VALUES (?, ?, ?, ?, ?)
+    `INSERT INTO products(name, category, price, inStock, owner, image)
+     VALUES (?, ?, ?, ?, ?, ?)
     `,
-    [product.name, product.category, product.price, product.inStock, product.owner]
+    [product.name, product.category, product.price, product.inStock, product.owner, product.image]
   )
   return getSuccessReq({ ...product, id: insertId })
 }

@@ -6,7 +6,6 @@ import type { productI } from '../../features/product/types';
 import InStock from '../../components/inStock/InStock';
 import EditIcon from '../../icons/EditIcon';
 import CategorySelect from '../../components/CategorySelect/CategorySelect';
-import type { RefObject } from 'react';
 import { editProductOneData } from '../../features/product/productSlice';
 import { useAppDispatch } from '../../redux/hooks';
 import SaveIcon from '../../icons/SaveIcon';
@@ -36,14 +35,20 @@ export default function ProductItemPage() {
     setEdit(true);
   }
 
-  const editField = (ref: RefObject<HTMLInputElement | HTMLSelectElement | null>, value: string) => {
-    if (!ref.current) return;
-    ref.current.value = value;
-  };
+  // const editField = (ref: RefObject<HTMLInputElement | HTMLSelectElement | null>, value: string) => {
+  //   if (!ref.current) return;
+  //   ref.current.value = value;
+  // };
 
   const saveEditProduct = async () => {
     if (!item || !nameInputRef.current || !priceInputRef.current || !categorySelectRef.current) return
-    const res = await dispatch(editProductOneData({ ...item, name: nameInputRef.current.value, price: +priceInputRef.current.value, category: categorySelectRef.current.value })).unwrap()
+    const res = await dispatch(editProductOneData({
+      ...item,
+      name: nameInputRef.current.value,
+      price: +priceInputRef.current.value,
+      category: categorySelectRef.current.value
+    })).unwrap()
+    
     if (res.ok) {
       setEdit(false)
       setItem({ ...item, ...res.data })
@@ -69,20 +74,20 @@ export default function ProductItemPage() {
                 <h1>{item.name}</h1> :
 
                 <input ref={nameInputRef} type="text"
-                  onChange={(e) => editField(nameInputRef, e.target.value)}
+                
                   defaultValue={item.name} />}
 
               {!edit ?
                 <h2>{formatPrice(item.price)}  </h2>
                 : <input ref={priceInputRef} defaultValue={item.price} type="number" min='0'
-                  onChange={(e) => editField(priceInputRef, e.target.value)} />}
+               />}
 
               {!edit ?
                 <h4>category: {item.category} </h4> :
                 <CategorySelect selectRef={categorySelectRef}
                   value={item.category}
 
-                  onChange={(e) => editField(categorySelectRef, e.target.value)} />}
+                />}
               <h5> seller: {item.owner}</h5>
             </div>
 

@@ -58,6 +58,17 @@ export const setFileJSON = async (data, ...url) => {
     return getErrorReq(error)
   }
 }
+export const setFile = async (data, ...url) => {
+  try {
+    const link = getLink(...url);
+
+    await fs.writeFile(link, data)
+    return {ok : true}
+  } catch (error) {
+  
+    return getErrorReq(error)
+  }
+}
 
 export const setFileDirJSON = async (data, fileName, ...url) => {
   try {

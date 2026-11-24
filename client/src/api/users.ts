@@ -5,7 +5,8 @@ import type { SignInValues } from "../components/SignInForm/types";
 import type { SignUpValuesI } from "../components/SignUpForm/types";
 
 
-const reqLink = import.meta.env.VITE_USER_API_URL
+const baseUrl = import.meta.env.VITE_API_URL;
+const reqLink = `${baseUrl}/users`;
 
 
   

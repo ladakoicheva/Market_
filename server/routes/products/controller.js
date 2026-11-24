@@ -5,6 +5,7 @@ import {
   createProductOneDB,
   deleteProductOneDB,
   editProductOneDB,
+  getCategoriesDB,
   getAllProductsDB,
   getProductOneDB,
   getProductsByCategoryDB,
@@ -63,7 +64,7 @@ export const editProductOne = asyncHandler(async (req, res) => {
 });
 
 export const getCategories = asyncHandler(async (req, res) => {
-  const result = await getFile('datas', 'categories', 'categories.json');
+  const result = await getCategoriesDB();
   if (!result.ok) throw createError(500, result.e);
  return res.status(200).json(getSuccessReq(result.data));
 });

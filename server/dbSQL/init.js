@@ -27,12 +27,32 @@ export const initDatabase = async () => {
     `)
 
   
+  // await DB.query(`
+  //     DROP TABLE IF EXISTS categories
+  //   `)
+
+ 
+
+  await DB.query(`
+      CREATE TABLE IF NOT EXISTS categories (
+      text ENUM('electronics', 'clouthing', 'food') UNIQUE
+      )
+    `)
+  
+
+  // await DB.query(`
+  //   INSERT INTO categories(text)
+  //    VALUES('food')
+  // `)
+  
+
 
 
   
   await DB.query(`
       CREATE TABLE IF NOT EXISTS products (
       name VARCHAR(255) NOT NULL,
+      image VARCHAR(255) NOT NULL,
       category VARCHAR(255) NOT NULL,
       price DECIMAL(10, 2) NOT NULL,
       inStock BOOLEAN NOT NULL,
