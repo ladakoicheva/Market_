@@ -1,7 +1,7 @@
 export interface userI {
   email: string,
   id: number,
-  role: string,
+  role: UserRole,
 
 };
 
@@ -16,4 +16,9 @@ export interface stateI{
   isLoadingApp: boolean;
 }
 
- 
+export enum UserRole {
+  USER = 'user',
+  ADMIN = 'admin',
+  CLIENT = 'client',
+  SELLER = 'seller'
+}

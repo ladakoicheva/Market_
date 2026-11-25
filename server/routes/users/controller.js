@@ -9,6 +9,7 @@ import { createError } from "../../utils/createError.js";
 
 
 
+
 export const registerUser = asyncHandler(async (req, res) => {
     const { email, password } = req.body;
     const token = generateToken();
@@ -24,6 +25,8 @@ export const registerUser = asyncHandler(async (req, res) => {
       token: createdToken
     }));
 });
+
+
 
 
 export const loginUser = asyncHandler(async (req, res) => {

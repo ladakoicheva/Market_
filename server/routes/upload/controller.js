@@ -4,10 +4,10 @@ import { asyncHandler } from "../../utils/asyncHandler.js";
 import { createError } from "../../utils/createError.js";
 
 export const uploadFile = asyncHandler(async (req, res) => {
-  const id = Date.now();
+  const id = req.query.id;
   const data = req.body;
   const ext = req.headers['content-type'].split('/')[1];
-  console.log(req.headers['content-type']);
+
   const filename = id + '.' + ext;
   
 
@@ -15,5 +15,5 @@ export const uploadFile = asyncHandler(async (req, res) => {
   if (!response.ok) throw createError(500, response.e);
   
   const fileUrl = `/uploads/${filename}`;
-  return res.status(200).json(getSuccessReq(fileUrl ));
+  return res.status(200).json(getSuccessReq(ext));
 });

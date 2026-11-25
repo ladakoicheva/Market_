@@ -13,6 +13,8 @@ const app = express();
 
 app.use(express.json());
 app.use(cors());
+app.use('/uploads', express.static('uploads'))
+
 app.use('/users', userRouter);
 app.use('/products', productRouter);
 app.use('/search', searchRouter);

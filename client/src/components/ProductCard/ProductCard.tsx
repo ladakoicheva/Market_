@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router";
 import Button from "../Button/Button";
 import { formatPrice } from "../../helpers/formatPrice";
 import DeleteIcon from "../../icons/DeleteIcon";
+import Image from "../Image/Image";
 
 import InStock from "../inStock/InStock";
 
@@ -18,7 +19,7 @@ type props = {
 export default function ProductCard({ product,deleteItem }: props) {
   const { user } = useAppSelector((s) => s.user);
   const navigate = useNavigate();
-
+console.log(product)
   // const handleEdit = () => {
   //   if (!openModal) return;
   //   openModal();
@@ -32,24 +33,16 @@ export default function ProductCard({ product,deleteItem }: props) {
   
 
 
-
-
- 
-
-
   return (
     <div className={style.card}>
     
       <div className={style.image}>
+        <Image id={product.id} type={product.imageType}/>
           
         {user?.email === product.owner &&
           <>
-            {/* <div className={style.edit}>
-         <EditIcon id={product.id} edit={handleEdit} />
-        </div> */}
         <div className={style.delete}>
             <DeleteIcon className={style.deleteIcon} deleteItem={() => deleteItem(product.id)!
-              
           } />
           </div>
         </>

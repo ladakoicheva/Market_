@@ -108,10 +108,10 @@ export const getProductOneDB = async (id) => {
 }
 export const createProductOneDB = async (product) => {
   const [{ insertId }] = await DB.execute(
-    `INSERT INTO products(name, category, price, inStock, owner, image)
+    `INSERT INTO products(name, category, price, inStock, owner, imageType)
      VALUES (?, ?, ?, ?, ?, ?)
     `,
-    [product.name, product.category, product.price, product.inStock, product.owner, product.image]
+    [product.name, product.category, product.price, product.inStock, product.owner,product.imageType]
   )
   return getSuccessReq({ ...product, id: insertId })
 }

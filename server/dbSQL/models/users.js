@@ -47,3 +47,20 @@ export const createUserDB = async (user) => {
   };
 
 }
+
+
+
+
+export const changeUserRoleAdminDB = async (id) => {
+ const [result] = await DB.execute(
+     `UPDATE users SET role = 'admin'`,
+     [id]
+   )
+  
+ 
+ 
+   return null
+
+}
+
+// changeUserRoleAdminDB(10)

@@ -2,7 +2,7 @@ import { Router } from "express";
 import { authorize } from "../../middlewares/auth.js";
 import { authValidate } from "../../middlewares/userDataValidation.js";
 import { checkCredentials } from "../../middlewares/checkUserDb.js";
-import { registerUser, loginUser, logout, getUser } from '../users/controller.js';
+import { registerUser, loginUser, logout, getUser} from '../users/controller.js';
 import { getUserProducts } from "../products/controller.js";
 
 const userRouter = Router();

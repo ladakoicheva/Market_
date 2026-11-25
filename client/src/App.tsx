@@ -16,6 +16,7 @@ import SyncCateg from './features/product/SyncCateg';
 import History from './pages/History/History';
 import HistoryItemPage from './pages/HistoryItemPage/HistoryItemPage';
 import ProductItemPage from './pages/ProductItemPage/ProductItemPage';
+import AdminPage from './pages/AdminPage/AdminPage';
 import style from './App.module.css';
 
 
@@ -60,7 +61,8 @@ function App() {
         <Route path='/add' element={<AddProductPage />} />
         <Route path='/history' element={<History />} />
         <Route path='/history/:id' element={<HistoryItemPage />} />
-        <Route path='/me' element={<UserProfile/>} />
+        <Route path='/me' element={<UserProfile />} />
+        <Route path='/admin' element={<AdminPage/>}></Route>
         
         </Routes>
       

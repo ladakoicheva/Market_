@@ -1,0 +1,9 @@
+@reference "../../index.css";
+
+.image {
+  @apply object-cover w-full  rounded-2xl;
+}
+
+.imageWrap {
+  @apply w-full h-full rounded-2xl overflow-hidden;
+}

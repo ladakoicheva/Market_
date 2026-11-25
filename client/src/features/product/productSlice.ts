@@ -16,6 +16,7 @@ interface ProductThunkError  { ok: false; e?: string };
 const initialState:stateI = {
   editProduct: {
     isEdit: false, product: {
+      imageType: "",
       name: "",
       category:"",
       price: 0,
@@ -60,7 +61,8 @@ const productSlice = createSlice({
       
       state.products[index] = action.payload; 
      
-      state.editProduct.product = {
+       state.editProduct.product = {
+      imageType: '',
       name: "",
       category:"",
       price: 0,
@@ -136,7 +138,7 @@ export const editProductOneData = createAsyncThunk<
   { dispatch: AppDispatch; state: RootState; rejectValue: ProductThunkError }
 >(
   'products/edit',
-  async (newProduct, { dispatch, rejectWithValue, getState }) => {
+  async (newProduct, { dispatch, rejectWithValue }) => {
     
     const res = await editProductOne(newProduct );
     

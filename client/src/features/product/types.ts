@@ -11,6 +11,7 @@ export type category = {text:CategoriesE}
   
 
 export interface productI {
+  imageType:string|null,
   name: string,
   category:  CategoriesE | string,
   price: number,

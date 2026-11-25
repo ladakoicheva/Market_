@@ -1,9 +1,10 @@
 import type { productI } from "../features/product/types";
 import { apiRequest } from "./apiRequest";
 import  type { category } from "../features/product/types";
-import type { searchResult } from "./apiTypes";
+import type { searchResult, typeResponseAPI } from "./apiTypes";
 import type { productFormValues } from "../components/ProductForm/types";
 import { upload } from "./upload";
+import { getOnlyExtention } from "../helpers/image";
 
 
 const baseUrl = import.meta.env.VITE_API_URL;
@@ -43,13 +44,22 @@ export const deleteProductOne =  async (id: number) => {
 
 
 
-export const createProductOne = async (formValues: productFormValues) => {
-  const url = await upload(formValues.image as File);
-  if(!url.ok) return {ok:false}
+export const createProductOne = async (formValues: productFormValues): Promise<typeResponseAPI<productI>> => { //! change image more correctly
 
-  const productData = { ...formValues, image: url.data };
-  const data = await apiRequest<productI, productFormValues>({ url: '', method: 'POST', body: productData, baseUrl: reqLink });
-  return data
+  const productData = { ...formValues, imageType: getOnlyExtention(formValues.image?.type || null) };
+  //productData.typeImage = productData.image.type;
+  const image = productData.image
+  delete productData.image
+
+  const response = await apiRequest<productI, productFormValues>({ url: '', method: 'POST', body: productData, baseUrl: reqLink });
+  if (!response.ok) return { ok: false, e: 'failed to add product' }
+  const id = response.data.id;
+
+  if (!image) return response
+  const url = await upload(image as File,id);
+  if(!url.ok) return {ok:false, e:'failed to load img'}
+
+  return response
 }
 
 
