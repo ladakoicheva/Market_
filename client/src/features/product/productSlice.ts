@@ -21,7 +21,7 @@ const initialState:stateI = {
       category:"",
       price: 0,
       inStock: false,
-      owner: '',
+      userID: null,
       id: 0
     }
   },
@@ -67,7 +67,7 @@ const productSlice = createSlice({
       category:"",
       price: 0,
       inStock: false,
-      owner: '',
+      userID: null,
       id: 0
     };
     },
@@ -76,14 +76,16 @@ const productSlice = createSlice({
 })
 
 export const getUserProductsData = createAsyncThunk
-  <{ ok: true; data: productI[] },
+  <{ ok: true; data: productI[] }|void,
     void,
-  { dispatch: AppDispatch; rejectValue: ProductThunkError }
+    { dispatch: AppDispatch; rejectValue: ProductThunkError;state:RootState }
 >(
     'products/add',
     
-  async (_,{dispatch, rejectWithValue}) => {
-    const res = await getUserProducts()
+  async (_, { dispatch, rejectWithValue, getState }) => {
+    const id = getState().user.user?.id
+    if (!id) return ;
+    const res = await getUserProducts(id!)
     if (!res.ok) {
       return rejectWithValue({ ok: false, e: res.e });
     }

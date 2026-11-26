@@ -27,11 +27,8 @@ export const initDatabase = async () => {
     `)
 
   
-  // await DB.query(`
-  //     DROP TABLE IF EXISTS products
-  //   `)
 
- 
+
 
   await DB.query(`
       CREATE TABLE IF NOT EXISTS categories (
@@ -56,21 +53,36 @@ export const initDatabase = async () => {
       price DECIMAL(10, 2) NOT NULL,
       inStock BOOLEAN NOT NULL,
       id INT AUTO_INCREMENT PRIMARY KEY,
-      owner VARCHAR(255) NOT NULL,
+      userID INT NOT NULL,
       CONSTRAINT fk_user_products
-        FOREIGN KEY (owner) REFERENCES users(email)
+        FOREIGN KEY (userID) REFERENCES users(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
       )
     `)
-
+    
+    
+    await DB.query(`
+        CREATE TABLE IF NOT EXISTS complaints (
+        text VARCHAR(255) NOT NULL,
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        userID INT NOT NULL,
+        productID INT NOT NULL,
+        status ENUM('NEW', 'IN_PROGRESS', 'DONE') DEFAULT 'NEW',
+        
+        FOREIGN KEY (userID) REFERENCES users(id),
+        FOREIGN KEY (productID) REFERENCES products(id)
+        
+    )
+      `)
+    
+  console.log('create table and db')
   
 
 
-  console.log('create table and db')
-
-}
-
+    
+  }
+  
 
 
 

@@ -19,7 +19,7 @@ export default function ProductItemPage() {
   const nameInputRef = useRef<HTMLInputElement>(null);
   const priceInputRef = useRef<HTMLInputElement>(null);
   const categorySelectRef = useRef<HTMLSelectElement>(null);
-
+  console.log(item);
 
   useEffect(() => {
     const getProduct = async () => {
@@ -88,7 +88,7 @@ export default function ProductItemPage() {
                   value={item.category}
 
                 />}
-              <h5> seller: {item.owner}</h5>
+           
             </div>
 
           </div>

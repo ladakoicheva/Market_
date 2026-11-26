@@ -37,7 +37,7 @@ export const authorize =  async () => {
   return data
 }
 
-export const getUserProducts = async () => {
-  const data = await apiRequest<productI[]>({ url: 'me/products', method: 'GET', baseUrl: reqLink });
+export const getUserProducts = async (id:number) => {
+  const data = await apiRequest<productI[]>({ url: 'me/products/'+id, method: 'GET', baseUrl: reqLink });
   return data;
 }

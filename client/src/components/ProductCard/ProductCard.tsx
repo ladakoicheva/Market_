@@ -35,11 +35,11 @@ console.log(product)
 
   return (
     <div className={style.card}>
-    
+      <Link to={`/productItem/${product.id}`}>
       <div className={style.image}>
         <Image id={product.id} type={product.imageType}/>
           
-        {user?.email === product.owner &&
+        {user?.id === product.userID &&
           <>
         <div className={style.delete}>
             <DeleteIcon className={style.deleteIcon} deleteItem={() => deleteItem(product.id)!
@@ -51,11 +51,13 @@ console.log(product)
       </div>
 
       <div className={style.productInfo}>
-        <Link to={`/productItem/${product.id}`}><h2 className={style.productName}>{product.name}</h2></Link>
+        <h2 className={style.productName}>{product.name}</h2>
         <p className={style.productPrice}>
           { formatPrice(+product.price)}
-        </p>
-      </div>
+          </p>
+          
+        </div>
+        </Link>
       <Button text="Buy" onClick={buyItem} isAsync={true} />
      
    </div>

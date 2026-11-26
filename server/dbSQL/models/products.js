@@ -13,13 +13,13 @@ export const getCategoriesDB = async () => {
 }
 
 
-export const getUserProductsDB = async (email) => {
+export const getUserProductsDB = async (id) => {
   const [result] = await DB.execute(`
       SELECT *
       FROM products 
-      WHERE owner = ?
+      WHERE userID = ?
       
-      `, [email]);
+      `, [id]);
   return getSuccessReq(result);
 
 }
@@ -108,10 +108,10 @@ export const getProductOneDB = async (id) => {
 }
 export const createProductOneDB = async (product) => {
   const [{ insertId }] = await DB.execute(
-    `INSERT INTO products(name, category, price, inStock, owner, imageType)
+    `INSERT INTO products(name, category, price, inStock, userID, imageType)
      VALUES (?, ?, ?, ?, ?, ?)
     `,
-    [product.name, product.category, product.price, product.inStock, product.owner,product.imageType]
+    [product.name, product.category, product.price, product.inStock, product.userID,product.imageType]
   )
   return getSuccessReq({ ...product, id: insertId })
 }

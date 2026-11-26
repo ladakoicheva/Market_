@@ -3,7 +3,7 @@ import style from './ProductForm.module.css'
 import Button from "../Button/Button";
 import { useState } from "react";
 import Switches from "../Switch";
-import { useAppDispatch } from "../../redux/hooks";
+import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { createProductOneData } from "../../features/product/productSlice";
 import type { productFormValues } from "./types";
 import { useNavigate } from "react-router";
@@ -15,10 +15,10 @@ import FileInput from "../FileInput";
 
 export default function ProductForm() {
   
-  const [backError] = useState('');
+  const [backError] = useState(''); //!
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-
+  const id = useAppSelector((s) => s.user.user?.id)
 
  
   const initialValues: productFormValues= 
@@ -28,6 +28,7 @@ export default function ProductForm() {
   category: "",
   price: 0,
   inStock: false,
+  userID : id !
   };
 
  

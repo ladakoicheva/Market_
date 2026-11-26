@@ -37,7 +37,6 @@ export const getProductsByCategory = async (params: Record<string, any>) => {
 
 
 export const deleteProductOne =  async (id: number) => {
-  console.log(7)
   const data = await apiRequest<productI>({ url: String(id), method: 'DELETE', baseUrl: reqLink });
   return data
 }

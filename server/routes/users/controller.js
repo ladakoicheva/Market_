@@ -62,7 +62,7 @@ export const getUser = asyncHandler(async (req, res) => {
   const data = { user,token };
 
   
-  delete data.user.PASSWORD;
+  delete data.user.password;
 
 
 

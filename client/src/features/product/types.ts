@@ -16,9 +16,9 @@ export interface productI {
   category:  CategoriesE | string,
   price: number,
   id: number,
-  owner?: string;
+  userID: number|null;
   inStock: boolean;
-  oldCategory?:string
+ 
 }
 
 export interface stateI {

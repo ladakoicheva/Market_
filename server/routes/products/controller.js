@@ -23,7 +23,7 @@ import { getIscheckIsNext } from "../../utils/pagination.js";
 
 export const getUserProducts = asyncHandler(async (req, res) => {
 
-  const { email } = req.user;
+  
   const result = await getUserProductsDB(email);
   return res.status(200).json(getSuccessReq(result.data));
 
@@ -72,8 +72,8 @@ export const getCategories = asyncHandler(async (req, res) => {
 export const createProductOne = asyncHandler(async (req, res) => {
 
   const productData = req.body;
-  const { email } = req.user;
-  const result = await createProductOneDB({ ...productData, owner: email });
+ 
+  const result = await createProductOneDB({ ...productData});
   return res.status(201).json(getSuccessReq(result.data));
 });
 

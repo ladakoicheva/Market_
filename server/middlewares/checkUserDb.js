@@ -9,11 +9,11 @@ export const checkCredentials = asyncHandler(async (req, res, next) => {
   const user = await getUserDB(email);
   if (!user) throw createError(400, 'email does not exist');
 
-  if (user.PASSWORD !== password) {
+  if (user.password.trim() !== password.trim()) {
     throw createError(400, 'wrong password');
   }
 
-  delete user.PASSWORD;
+  delete user.password;
   req.data = user
 
   next()

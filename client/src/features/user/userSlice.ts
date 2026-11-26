@@ -109,11 +109,11 @@ export const logoutUser = createAsyncThunk<
 
 export const authorizeUser = createAsyncThunk<
   { ok: boolean }, 
-  void,
+  number,
   { dispatch: AppDispatch; rejectValue: { ok: boolean; e: string } }
 >(
   'users/auth',
-  async (_, { dispatch, rejectWithValue }) => {
+  async (id, { dispatch, rejectWithValue }) => {
     try {
       const res = await authorize();
      

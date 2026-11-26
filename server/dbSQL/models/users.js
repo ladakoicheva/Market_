@@ -38,7 +38,7 @@ export const createUserDB = async (user) => {
     `INSERT INTO users(email, password, role)
      VALUES (?, ?, ?)
     `,
-    [user.email, user.password, user.role]
+    [user.email, user.password.trim(), user.role]
   );
   return {
     email: user.email,
@@ -53,7 +53,7 @@ export const createUserDB = async (user) => {
 
 export const changeUserRoleAdminDB = async (id) => {
  const [result] = await DB.execute(
-     `UPDATE users SET role = 'admin'`,
+     `UPDATE users SET role = 'admin' WHERE id = ? `,
      [id]
    )
   
@@ -63,4 +63,4 @@ export const changeUserRoleAdminDB = async (id) => {
 
 }
 
-// changeUserRoleAdminDB(10)
+// changeUserRoleAdminDB(1)

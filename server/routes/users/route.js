@@ -11,7 +11,7 @@ const userRouter = Router();
 userRouter.post('/register',authValidate, registerUser)
 userRouter.post('/login',authValidate,checkCredentials, loginUser)
 userRouter.get('/me', authorize, getUser)
-userRouter.get('/me/products', authorize, getUserProducts)
+userRouter.get('/me/products/:id', authorize, getUserProducts)
 userRouter.get('/logout', logout)
 
 
