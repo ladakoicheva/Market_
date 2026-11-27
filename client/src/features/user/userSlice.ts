@@ -5,12 +5,15 @@ import { login } from "../../api/users";
 import { logout } from "../../api/users";
 import { authorize } from "../../api/users";
 import type { stateI } from "./types";
-import type { AppDispatch } from "../../redux/store";
+import type { AppDispatch, RootState } from "../../redux/store";
 import { resetUserProducts } from "../product/productSlice";
 import { getUserProductsData } from "../product/productSlice";
 import type { userI } from "./types";
 import type { SignInValues } from "../../components/SignInForm/types";
 import type { SignUpValuesI } from "../../components/SignUpForm/types";
+import { setComplaints } from "../complaints/complaintsSlice";
+import { getComplaintsData } from "../complaints/complaintsSlice";
+import { UserRole } from "./types";
 
 
 
@@ -110,17 +113,17 @@ export const logoutUser = createAsyncThunk<
 export const authorizeUser = createAsyncThunk<
   { ok: boolean }, 
   number,
-  { dispatch: AppDispatch; rejectValue: { ok: boolean; e: string } }
+  { dispatch: AppDispatch; rejectValue: { ok: boolean; e: string }; state:RootState}
 >(
   'users/auth',
-  async (id, { dispatch, rejectWithValue }) => {
+  async (_, { dispatch, rejectWithValue}) => {
     try {
       const res = await authorize();
      
       if (!res.ok) {
         dispatch(changeUserData(null));
         dispatch(resetUserProducts());
-        
+        dispatch(setComplaints([]));
 
         return rejectWithValue({
           ok: false,
@@ -129,6 +132,9 @@ export const authorizeUser = createAsyncThunk<
       }
       dispatch(getUserProductsData());
       dispatch(changeUserData(res.data.user));
+      if (res.data.user.role == UserRole.ADMIN) {
+        dispatch(getComplaintsData())
+      }
     
       return { ok: true };
     } catch (error) {

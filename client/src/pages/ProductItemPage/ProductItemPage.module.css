@@ -45,7 +45,6 @@
 }
 
 
-.edit{
-  @apply absolute right-2 top-3 
+.actions{
+  @apply flex w-full items-center justify-end gap-5
 }
-

@@ -1,0 +1,61 @@
+@reference "../../index.css";
+
+.blur {
+  @apply fixed inset-0 z-99 flex items-center justify-center bg-overlay p-4 backdrop-blur-sm;
+}
+
+.modal {
+  @apply relative z-100 flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col gap-4 overflow-y-auto rounded-2xl bg-surface p-6 text-ink-soft sm:p-10;
+}
+
+.modal textarea {
+  @apply mt-4 w-full rounded-lg border border-line-strong bg-surface p-2 text-ink outline-none focus-visible:border-brand-ring focus-visible:ring-2 focus-visible:ring-brand-ring/30;
+}
+
+.modal button {
+  @apply self-end rounded-lg bg-brand px-4 py-2 text-on-brand hover:bg-brand-hover;
+}
+
+.modal form {
+  @apply flex w-full flex-col items-center gap-6 p-1.5 text-center;
+}
+
+.modal form label {
+  @apply w-full max-w-md text-sm font-medium text-ink-muted;
+}
+
+.authText {
+  @apply truncate text-center text-ink-soft;
+}
+
+.authText span {
+  @apply cursor-pointer font-bold text-ink-soft underline;
+}
+
+.authText span:hover {
+  @apply text-ink-muted;
+}
+
+.modal input {
+  @apply w-full min-w-0 rounded-lg border border-line-strong bg-surface p-2 text-ink placeholder-ink outline-none focus-visible:border-brand-ring focus-visible:ring-2 focus-visible:ring-brand-ring/30 aria-invalid:border-danger-border aria-invalid:ring-2 aria-invalid:ring-danger-border/30;
+}
+
+.modalItem {
+  @apply flex w-full max-w-md items-center justify-center;
+}
+
+.close {
+  @apply absolute right-3 top-2 cursor-pointer text-2xl leading-none text-ink transition-colors;
+}
+
+.close:hover {
+  @apply text-brand;
+}
+
+.errors {
+  @apply relative w-full max-w-md min-w-0 truncate rounded-sm px-1 py-0.5 pl-6 text-xs leading-4 text-danger;
+}
+
+.errors svg {
+  @apply absolute left-1 top-1/2 -translate-y-1/2;
+}

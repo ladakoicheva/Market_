@@ -3,13 +3,13 @@ import { getSuccessReq} from "../../utils/responseHelpers.js"
 
 //! one
 export const createComplaintDB = async (complaint) => {
-  const [{ insertId }] = await DB.execute(
+  const [{ insertId,insertStatus }] = await DB.execute(
     `INSERT INTO complaints(text, productID, userID)
      VALUES (?, ?, ?)
     `,
     [complaint.text, complaint.productID, complaint.userID]
   )
-  return getSuccessReq({ ...complaint, id: insertId })
+  return getSuccessReq({ ...complaint, id: insertId ,status:"NEW"})
 }
 
 //! all
@@ -17,10 +17,9 @@ export const createComplaintDB = async (complaint) => {
 export const getComplaintsDB = async () => {
   const [result] = await DB.query(
     `
-    SELECT complaints *,
+    SELECT complaints.*,
       JSON_OBJECT(
         'id', users.id,
-        'name', users.name,
         'email', users.email
       ) AS user,
       JSON_OBJECT(

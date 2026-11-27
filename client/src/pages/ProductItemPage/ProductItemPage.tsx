@@ -7,20 +7,24 @@ import InStock from '../../components/inStock/InStock';
 import EditIcon from '../../icons/EditIcon';
 import CategorySelect from '../../components/CategorySelect/CategorySelect';
 import { editProductOneData } from '../../features/product/productSlice';
-import { useAppDispatch } from '../../redux/hooks';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import SaveIcon from '../../icons/SaveIcon';
 import { formatPrice } from '../../helpers/formatPrice';
+import ComplaintIcon from '../../icons/ComplaintIcon';
+import ComplaintModal from '../../components/СomplaintModal/ComplaintModal';
+
 
 export default function ProductItemPage() {
   const { id } = useParams();
   const [item, setItem] = useState<productI | null>(null);
   const [edit, setEdit] = useState(false);
+  const [isComplaint, setIsComplaint] = useState(false);
+  const { user } = useAppSelector((s) => s.user);
   const dispatch = useAppDispatch()
   const nameInputRef = useRef<HTMLInputElement>(null);
   const priceInputRef = useRef<HTMLInputElement>(null);
   const categorySelectRef = useRef<HTMLSelectElement>(null);
-  console.log(item);
-
+ 
   useEffect(() => {
     const getProduct = async () => {
       if (!id) return;
@@ -69,7 +73,14 @@ export default function ProductItemPage() {
           <div className={style.infoWrapp}>
 
             <div className={style.info}>
-              <div className={style.edit}>{!edit ? <EditIcon edit={editProductInfo} /> : <SaveIcon onClick={saveEditProduct} />}</div>
+              <div className={style.actions}>
+                <div>{!edit ? <EditIcon edit={editProductInfo} /> : <SaveIcon onClick={saveEditProduct} />}</div>
+                {user?.id == item.userID && <div>
+                  <ComplaintIcon onClick={()=>setIsComplaint(true)} />
+                  {isComplaint && <ComplaintModal product={item} close={()=>setIsComplaint(false)}/>}
+                </div>}
+              </div>
+          
               {!edit ?
                 <h1>{item.name}</h1> :
 

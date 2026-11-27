@@ -4,6 +4,7 @@ import { createComplaint, getComplaints } from "../../api/complaints";
 import type { complaint } from "../../api/apiTypes";
 import type { AppDispatch } from "../../redux/store";
 
+
 interface ComplaintThunkError {
   ok: false;
   e?: string;
@@ -32,13 +33,13 @@ export const getComplaintsData = createAsyncThunk<
   complaint[],
   void,
   { dispatch: AppDispatch; rejectValue: ComplaintThunkError }
->("complaints/getAll", async (_, { rejectWithValue }) => {
+>("complaints/getAll", async (_, { rejectWithValue,dispatch }) => {
   const res = await getComplaints();
 
   if (!res.ok) {
     return rejectWithValue({ ok: false, e: res.e });
   }
-
+  dispatch(setComplaints(res.data))
   return res.data;
 });
 
@@ -46,13 +47,14 @@ export const createComplaintData = createAsyncThunk<
   complaint,
   complaint,
   { dispatch: AppDispatch; rejectValue: ComplaintThunkError }
->("complaints/create", async (newComplaint, { rejectWithValue }) => {
+>("complaints/create", async (newComplaint, { dispatch,rejectWithValue }) => {
   const res = await createComplaint(newComplaint);
+ 
 
   if (!res.ok) {
     return rejectWithValue({ ok: false, e: res.e });
   }
-
+ dispatch(addComplaintToList(res.data))
   return res.data;
 });
 
