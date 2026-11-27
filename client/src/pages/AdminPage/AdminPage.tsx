@@ -3,6 +3,7 @@ import { useAppSelector } from '../../redux/hooks';
 
 export default function AdminPage() {
   const complaints = useAppSelector((state) => state.complaints.complaints);
+  console.log(complaints)
 
   return (
     <div>

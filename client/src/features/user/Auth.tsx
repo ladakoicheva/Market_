@@ -11,6 +11,6 @@ const {user} = useAppSelector((s)=>s.user)
   useEffect(() => {
    
     dispatch(authorizeUser(user?.id!))
-  },[])
+  },[user?.id])
   return null
 }

@@ -44,7 +44,7 @@ export const getComplaintsData = createAsyncThunk<
 });
 
 export const createComplaintData = createAsyncThunk<
-  complaint,
+  { ok: boolean, data: complaint },
   complaint,
   { dispatch: AppDispatch; rejectValue: ComplaintThunkError }
 >("complaints/create", async (newComplaint, { dispatch,rejectWithValue }) => {
@@ -55,7 +55,7 @@ export const createComplaintData = createAsyncThunk<
     return rejectWithValue({ ok: false, e: res.e });
   }
  dispatch(addComplaintToList(res.data))
-  return res.data;
+  return { ok: true, data: res.data };
 });
 
 export default complaintsSlice.reducer;

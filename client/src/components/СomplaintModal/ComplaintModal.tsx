@@ -5,6 +5,7 @@ import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { createComplaintData } from '../../features/complaints/complaintsSlice';
 
 
+
 type props= {
   product: productI,
   close:()=>void,
@@ -23,7 +24,7 @@ export default function ComplaintModal({product,close}:props) {
 
   const sendComplaint =  async() => {
     const res = await dispatch(createComplaintData(complaint));
-    console.log(res)
+ 
     if (res.payload.ok) close();
   }
 

@@ -3,7 +3,7 @@ import { getSuccessReq} from "../../utils/responseHelpers.js"
 
 //! one
 export const createComplaintDB = async (complaint) => {
-  const [{ insertId,insertStatus }] = await DB.execute(
+  const [{ insertId }] = await DB.execute(
     `INSERT INTO complaints(text, productID, userID)
      VALUES (?, ?, ?)
     `,
