@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import style from './Image.module.css'
+import { baseUrl } from '../../config'
 
 type props = {
   id: number,
@@ -8,7 +9,7 @@ type props = {
 
 export default function Image({ id, type }:props) {
   const [isError, setIsError] = useState(false)
-  const rightImg = `http://localhost:3000/uploads/${id}.${type}`;
+  const rightImg = `${baseUrl}/uploads/${id}.${type}`;
   const src = isError ? '/noImg.jpg' : rightImg
   return (
     

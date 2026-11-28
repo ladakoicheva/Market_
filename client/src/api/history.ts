@@ -1,9 +1,9 @@
 import { apiRequest } from "./apiRequest";
 import type { searchResult } from "./apiTypes";
 import type { historyI, newHistoryI } from "../features/history/types";
+import { baseUrl } from "../config";
 
 
-const baseUrl = import.meta.env.VITE_API_URL;
 const reqLink = `${baseUrl}/history`;
 
 export const addToHistory = async (purchase: newHistoryI) => {

@@ -3,9 +3,9 @@ import type { productI } from "../features/product/types";
 import { apiRequest } from "./apiRequest";
 import type { SignInValues } from "../components/SignInForm/types";
 import type { SignUpValuesI } from "../components/SignUpForm/types";
+import { baseUrl } from "../config";
 
 
-const baseUrl = import.meta.env.VITE_API_URL;
 const reqLink = `${baseUrl}/users`;
 
 

@@ -1,7 +1,7 @@
 import { apiRequest } from "./apiRequest";
 import type { complaint } from "./apiTypes";
+import { baseUrl } from "../config";
 
-const baseUrl = import.meta.env.VITE_API_URL;
 const reqLink = `${baseUrl}/complaints`;
 
 export const createComplaint = async (complaint:complaint) => {

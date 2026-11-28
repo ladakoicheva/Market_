@@ -1,13 +1,12 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { stateI } from "./types";
 import { createProductOne } from "../../api/products";
-import type { AppDispatch } from "../../redux/store";
+import type { AppDispatch, RootState } from "../../redux/store";
 import type { productI } from "./types";
 import { getUserProducts } from "../../api/users";
 import { getCategories } from "../../api/products";
 import { editProductOne } from "../../api/products";
 import type { category } from "./types";
-import type { RootState } from "../../redux/store";
 import type { productFormValues } from "../../components/ProductForm/types";
 import { deleteProductOne } from "../../api/products";
 
@@ -76,16 +75,14 @@ const productSlice = createSlice({
 })
 
 export const getUserProductsData = createAsyncThunk
-  <{ ok: true; data: productI[] }|void,
-    void,
-    { dispatch: AppDispatch; rejectValue: ProductThunkError;state:RootState }
+  <{ ok: true; data: productI[] },
+    number,
+    { dispatch: AppDispatch; rejectValue: ProductThunkError }
 >(
-    'products/add',
+    'products/getUserProducts',
     
-  async (_, { dispatch, rejectWithValue, getState }) => {
-    const id = getState().user.user?.id
-    if (!id) return ;
-    const res = await getUserProducts(id!)
+  async (id, { dispatch, rejectWithValue }) => {
+    const res = await getUserProducts(id)
     if (!res.ok) {
       return rejectWithValue({ ok: false, e: res.e });
     }

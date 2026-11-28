@@ -14,7 +14,7 @@ import type { SignUpValuesI } from "../../components/SignUpForm/types";
 import { setComplaints } from "../complaints/complaintsSlice";
 import { getComplaintsData } from "../complaints/complaintsSlice";
 import { UserRole } from "./types";
-
+import { sokectConnection } from '../../../socket/socket'
 
 
 const initialState: stateI = {
@@ -112,11 +112,11 @@ export const logoutUser = createAsyncThunk<
 
 export const authorizeUser = createAsyncThunk<
   { ok: boolean }, 
-  number,
+  void,
   { dispatch: AppDispatch; rejectValue: { ok: boolean; e: string }; state:RootState}
 >(
   'users/auth',
-  async (_, { dispatch, rejectWithValue}) => {
+  async (_, { dispatch, rejectWithValue, getState}) => {
     try {
       const res = await authorize();
      
@@ -130,12 +130,16 @@ export const authorizeUser = createAsyncThunk<
           e:res.e as string ,
         });
       }
-      dispatch(getUserProductsData());
       dispatch(changeUserData(res.data.user));
+      dispatch(getUserProductsData(res.data.user.id));
       if (res.data.user.role == UserRole.ADMIN) {
         dispatch(getComplaintsData())
       }
-    
+
+
+      // 
+      sokectConnection(getState,dispatch, res.data.user)
+      // 
       return { ok: true };
     } catch (error) {
    

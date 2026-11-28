@@ -54,7 +54,7 @@ export const createComplaintData = createAsyncThunk<
   if (!res.ok) {
     return rejectWithValue({ ok: false, e: res.e });
   }
- dispatch(addComplaintToList(res.data))
+//  dispatch(addComplaintToList(res.data))
   return { ok: true, data: res.data };
 });
 

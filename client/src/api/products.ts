@@ -5,9 +5,9 @@ import type { searchResult, typeResponseAPI } from "./apiTypes";
 import type { productFormValues } from "../components/ProductForm/types";
 import { upload } from "./upload";
 import { getOnlyExtention } from "../helpers/image";
+import { baseUrl } from "../config";
 
 
-const baseUrl = import.meta.env.VITE_API_URL;
 const reqLink = `${baseUrl}/products`;
 
 

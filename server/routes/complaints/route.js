@@ -1,7 +1,11 @@
 import { Router } from "express";
 import { createComplaint, getComplaints } from "./controller.js";
 
-export const complaintsRouter = Router();
+export const createComplaintsRouter = (sendAllAdminsComplaint) => {
+  const router = Router();
+  router.post('/', createComplaint(sendAllAdminsComplaint));
+  router.get('/', getComplaints);
+  
+  return router;
 
-complaintsRouter.post('/', createComplaint);
-complaintsRouter.get('/', getComplaints);
+} 

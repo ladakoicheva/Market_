@@ -1,6 +1,6 @@
 import { apiRequest } from "./apiRequest";
+import { baseUrl } from "../config";
 
-const baseUrl = import.meta.env.VITE_API_URL;
 const reqLink = `${baseUrl}/up`;
 
 
@@ -12,4 +12,3 @@ export const upload = async (image: File,id:number) => {
       
   return data;
 }
-

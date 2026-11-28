@@ -1,8 +1,8 @@
 import { apiRequest } from "./apiRequest";
 import type { searchResult } from "./apiTypes";
+import { baseUrl } from "../config";
 
 
-const baseUrl = import.meta.env.VITE_API_URL;
 const reqLink = `${baseUrl}/search`;
 
 

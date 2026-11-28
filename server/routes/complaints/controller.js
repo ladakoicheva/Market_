@@ -2,11 +2,14 @@ import { createComplaintDB, getComplaintsDB } from "../../dbSQL/models/complaint
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import { getSuccessReq } from "../../utils/responseHelpers.js";
 
-export const createComplaint = asyncHandler(async (req, res) => {
+export const createComplaint = (sendAllAdminsComplaint) => asyncHandler(async (req, res) => {
 
   const complaint = req.body;
  
   const result = await createComplaintDB(complaint);
+
+  sendAllAdminsComplaint(result.data);
+ 
   return res.status(201).json(getSuccessReq(result.data));
 });
 
