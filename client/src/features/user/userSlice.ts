@@ -149,9 +149,11 @@ export const authorizeUserData = createAsyncThunk<
         resetStateLogout(dispatch)
 
         return rejectWithValue(res);
-      }
-      getUserData(dispatch, res.data.user)
+      } else {
+         getUserData(dispatch, res.data.user)
 
+      }
+     
 
       // 
       socketConnection(getState, dispatch, res.data.user)

@@ -1,9 +1,10 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { ComplaintsStateI } from "./types";
 import { createComplaint, getComplaints } from "../../api/complaints";
-import type { complaint, typeResponseBad, typeResponseGood } from "../../api/types";
+import type { complaint, complaintStatusE, typeResponseBad, typeResponseGood } from "../../api/types";
 import type { AppDispatch } from "../../redux/store";
 import { getSuccessReq } from "../../helpers/responseHelpers";
+
 
 const initialState: ComplaintsStateI = {
   complaints: [],
@@ -21,7 +22,12 @@ const complaintsSlice = createSlice({
       state.complaints = action.payload;
     },
 
-    reset: () => initialState
+    updateStatusChange: (state, action: PayloadAction<{ id: number, status: complaintStatusE }>) => {
+      
+      const itemTochange = state.complaints.find((c) => c.id === action.payload.id);
+      if (itemTochange == undefined) return;
+      itemTochange.status = action.payload.status
+    }
 
   },
 })
@@ -57,7 +63,7 @@ export const createComplaintData = createAsyncThunk<
 
 export default complaintsSlice.reducer;
 export const {
-  reset,
+  updateStatusChange,
   updateCreateComplaint,
   updateGetComplaints,
 

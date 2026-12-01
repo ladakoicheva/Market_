@@ -5,8 +5,8 @@ import userRouter from './routes/users/route.js';
 import { productRouter } from './routes/products/route.js';
 import { historyRouter } from './routes/history/route.js';
 import { searchRouter } from './routes/search/route.js';
-import { createComplaintsRouter } from './routes/complaints/route.js';
 import { uploadRouter } from './routes/upload/route.js';
+import complaintsRouter  from './routes/complaints/route.js';
 import { initDatabase } from './dbSQL/init.js';
 import { errorMiddleware } from './middlewares/errors.js';
 import { socketInitialization } from './socket/init.js';
@@ -15,7 +15,7 @@ import { PORT } from './config.js';
 
 const app = express();
 const server = http.createServer(app)
-const {sendAllAdminsComplaint } = socketInitialization(server)
+export const {sendAllAdminsComplaint , sendStatusChange} = socketInitialization(server)
 
 app.use(express.json());
 app.use(cors());
@@ -25,7 +25,7 @@ app.use('/products', productRouter);
 app.use('/search', searchRouter);
 app.use('/history', historyRouter);
 app.use('/up', uploadRouter);
-app.use('/complaints', createComplaintsRouter(sendAllAdminsComplaint))
+app.use('/complaints', complaintsRouter)
 app.use(errorMiddleware);
 
 

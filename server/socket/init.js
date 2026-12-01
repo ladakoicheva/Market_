@@ -12,6 +12,7 @@ export const socketInitialization = (server) => {
 
 
 
+
   const sendAllAdminsComplaint = (complaint) => {
     const ids = Object.values(admins);
 
@@ -22,13 +23,24 @@ export const socketInitialization = (server) => {
     console.log('complaints were sent to admins');
   }
 
+  const sendStatusChange = (message) => {
+    const ids = Object.values(admins);
+
+    ids.forEach((socketID) => {
+      io.to(socketID).emit('sendStatusChange', message);
+    })
+
+  }
 
   io.on('connection', (socket) => {
     console.log('admin connected')
-    socket.on('connectAdmin', (message) => {
-      admins[message] = socket.id;
+    socket.on('connectAdmin', (userID) => {
+      admins[userID] = socket.id;
 
-      
+      setTimeout(() => {
+        delete admins[userID]
+      }, 100000000) // 12 hours
+
     })
 
 
@@ -45,6 +57,7 @@ export const socketInitialization = (server) => {
 
 
   return {
-    sendAllAdminsComplaint
+    sendAllAdminsComplaint,
+    sendStatusChange
   }
 }

@@ -14,6 +14,7 @@ import ComplaintIcon from '../../icons/ComplaintIcon';
 import ComplaintModal from '../../components/ComplaintModal/ComplaintModal';
 
 
+
 export default function ProductItemPage() {
   const { id } = useParams();
   const [item, setItem] = useState<productI | null>(null);
@@ -77,7 +78,7 @@ export default function ProductItemPage() {
             <div className={style.info}>
               <div className={style.actions}>
                 <div>{!edit ? <EditIcon edit={editProductInfo} /> : <SaveIcon onClick={saveEditProduct} />}</div>
-                {user?.id == item.userID && <div>
+                {user?.id !== item.userID && <div>
                   <ComplaintIcon onClick={()=>setIsComplaint(true)} />
                   {isComplaint && <ComplaintModal product={item} close={()=>setIsComplaint(false)}/>}
                 </div>}

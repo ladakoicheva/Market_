@@ -29,7 +29,7 @@ export const apiRequest = async <Response, T = undefined>({
     const headers: Record<string, string> = {
       'Content-Type': contentType,
     };
-    if (token) headers.Authorization = ` ${token}`
+    if (token) headers.Authorization = `${token}`
     const query = params ? '?' + getQuery(params) : ''
     const bodyData = getBodyData(body, contentType);
 
