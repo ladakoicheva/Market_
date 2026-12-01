@@ -25,36 +25,30 @@ export const getUserProductsDB = async (id) => {
 }
 
 
-export const getAllProductsDB = async (limit, page) => { // 10 1
-  const skip = (page - 1) * limit
+export const getAllProductsDB = async (limit, cursor) => {
   const [result] = await DB.query(
-    'SELECT * FROM products LIMIT ? OFFSET ?', // ORDER BY price 
-    [limit, skip]
+    ` SELECT * FROM products
+      WHERE id > ?
+      ORDER BY id ASC
+      LIMIT ?
+    `,
+    [cursor, limit]
   )
-  // console.log(products)
   return getSuccessReq(result)
-
-
-
-
 }
 
-// 'SELECT * FROM products LIMIT ? OFFSET ?', // ORDER BY price 
+export const getProductsByCategoryDB = async (limit, cursor, category) => {
 
-
-
-export const getProductsByCategoryDB = async (limit, page, category) => { // 10 1
-
-  const skip = (page - 1) * limit
   const [products] = await DB.query(
-    'SELECT * FROM products WHERE category = ? LIMIT ? OFFSET ?',
-    [category, limit, skip]
+    ` SELECT * 
+      FROM products
+      WHERE category = ? AND id > ?
+      ORDER BY id ASC
+      LIMIT ?
+      `,
+    [category, cursor, limit]
   )
   return getSuccessReq(products)
-
-
-
-
 }
 
 
@@ -74,7 +68,7 @@ export const deleteProductOneDB = async (id) => {
 
   if (countRemoveProducts == 0) return getErrorReq('failed to delete');
 
-  
+
 
   //return {ok : countRemoveProducts === 1}
   return getSuccessReq(id);
@@ -111,7 +105,7 @@ export const createProductOneDB = async (product) => {
     `INSERT INTO products(name, category, price, inStock, userID, imageType)
      VALUES (?, ?, ?, ?, ?, ?)
     `,
-    [product.name, product.category, product.price, product.inStock, product.userID,product.imageType]
+    [product.name, product.category, product.price, product.inStock, product.userID, product.imageType]
   )
   return getSuccessReq({ ...product, id: insertId })
 }

@@ -27,6 +27,8 @@ export const socketInitialization = (server) => {
     console.log('admin connected')
     socket.on('connectAdmin', (message) => {
       admins[message] = socket.id;
+
+      
     })
 
 

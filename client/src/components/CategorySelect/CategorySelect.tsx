@@ -1,5 +1,5 @@
 import { useAppSelector } from '../../redux/hooks';
-import { useMemo, type ChangeEvent, type Ref } from 'react';
+import {  type ChangeEvent, type Ref } from 'react';
 
 type Props = {
   onChange ? : (event: ChangeEvent<HTMLSelectElement>) => void;

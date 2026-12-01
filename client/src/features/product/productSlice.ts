@@ -8,16 +8,19 @@ import { getCategories } from "../../api/products";
 import { editProductOne } from "../../api/products";
 import type { category } from "./types";
 import type { productFormValues } from "../../components/ProductForm/types";
+import type { typeResponseGood, typeResponseBad } from "../../api/types";
 import { deleteProductOne } from "../../api/products";
+import { getSuccessReq } from "../../helpers/responseHelpers";
 
-interface ProductThunkError  { ok: false; e?: string };
 
-const initialState:stateI = {
+
+
+const initialState: stateI = {
   editProduct: {
     isEdit: false, product: {
       imageType: "",
       name: "",
-      category:"",
+      category: "",
       price: 0,
       inStock: false,
       userID: null,
@@ -25,7 +28,7 @@ const initialState:stateI = {
     }
   },
   products: [],
-  categories:[],
+  categories: [],
 
 }
 
@@ -33,11 +36,12 @@ const productSlice = createSlice({
   name: 'products',
   initialState,
   reducers: {
-    updateCreateProductOne: (state,action:PayloadAction<productI>) => {
+
+    updateCreateProductOne: (state, action: PayloadAction<productI>) => {
       const newProduct = action.payload;
       state.products.push(newProduct);
     },
-    updateGetUserProducts: (state, action:PayloadAction<productI[]>) => {
+    updateGetUserProducts: (state, action: PayloadAction<productI[]>) => {
       state.products = action.payload
     },
     resetUserProducts: (state) => {
@@ -46,127 +50,127 @@ const productSlice = createSlice({
     updateGetCategories: (state, action: PayloadAction<category[]>) => {
       state.categories = action.payload
     },
-    updateEditProduct: (state, action:PayloadAction<productI>) => {
+    updateEditProduct: (state, action: PayloadAction<productI>) => {
       state.editProduct.isEdit = true;
       state.editProduct.product = action.payload;
     },
     updateDeleteProductOne: (state, action: PayloadAction<number>) => {
       state.products = state.products.filter((p) => p.id !== action.payload);
     },
-    
-     updateEditProductOne: (state,action:PayloadAction<productI>) => {
-       state.editProduct.isEdit = false;
-       const index = state.products.findIndex((p) => p.id === action.payload.id);
-      
-      state.products[index] = action.payload; 
-     
-       state.editProduct.product = {
-      imageType: '',
-      name: "",
-      category:"",
-      price: 0,
-      inStock: false,
-      userID: null,
-      id: 0
-    };
+
+    updateEditProductOne: (state, action: PayloadAction<productI>) => {
+      state.editProduct.isEdit = false;
+      const index = state.products.findIndex((p) => p.id === action.payload.id);
+
+      state.products[index] = action.payload;
+
+      state.editProduct.product = {
+        imageType: '',
+        name: "",
+        category: "",
+        price: 0,
+        inStock: false,
+        userID: null,
+        id: 0
+      };
     },
   }
 
 })
 
-export const getUserProductsData = createAsyncThunk
-  <{ ok: true; data: productI[] },
-    number,
-    { dispatch: AppDispatch; rejectValue: ProductThunkError }
+export const getUserProductsData = createAsyncThunk<
+  typeResponseGood<productI[]>,
+  number,
+  { dispatch: AppDispatch; rejectValue: typeResponseBad }
 >(
-    'products/getUserProducts',
-    
+  'products/getUserProducts',
+
   async (id, { dispatch, rejectWithValue }) => {
     const res = await getUserProducts(id)
     if (!res.ok) {
-      return rejectWithValue({ ok: false, e: res.e });
+      return rejectWithValue(res);
     }
-     dispatch(updateGetUserProducts(res.data));
-    return { ok: true, data: res.data };
+    dispatch(updateGetUserProducts(res.data));
+    return getSuccessReq(res.data);
   },
 
 )
 
 
 export const createProductOneData = createAsyncThunk<
-  { ok: true, data: productI }, 
+  typeResponseGood<productI>,
   productFormValues,
-  { dispatch: AppDispatch; rejectValue: ProductThunkError }
+  { dispatch: AppDispatch; rejectValue: typeResponseBad}
 >(
-  'products/add',
+  'products/createProductOne',
   async (newProduct, { dispatch, rejectWithValue }) => {
     const res = await createProductOne(newProduct);
-    
+
     if (!res.ok) {
-      return rejectWithValue({ ok: false, e: res.e });
+      return rejectWithValue(res);
     }
     console.log(res.data)
     dispatch(updateCreateProductOne(res.data));
-    return { ok: true, data: res.data };
+    return getSuccessReq(res.data);
   }
 );
 
 
 export const deleteProductOneData = createAsyncThunk<
-  { ok: true },
+  typeResponseGood<null>,
   number,
-  { dispatch: AppDispatch; rejectValue: ProductThunkError }
+  { dispatch: AppDispatch; rejectValue: typeResponseBad}
 >(
-  'products/add',
+  'products/deleteProductOne',
   async (id, { dispatch, rejectWithValue }) => {
     const res = await deleteProductOne(id);
 
     if (!res.ok) {
-      return rejectWithValue({ ok: false, e: res.e });
+      return rejectWithValue(res);
     }
 
     dispatch(updateDeleteProductOne(id));
-    return { ok: true};
+    return getSuccessReq(null);
   }
 );
 
 
 export const editProductOneData = createAsyncThunk<
-  { ok: true, data: productI }, 
+  typeResponseGood<productI>,
   productI,
-  { dispatch: AppDispatch; state: RootState; rejectValue: ProductThunkError }
+  { dispatch: AppDispatch; state: RootState; rejectValue: typeResponseBad }
 >(
-  'products/edit',
+  'products/editProductOne',
   async (newProduct, { dispatch, rejectWithValue }) => {
-    
-    const res = await editProductOne(newProduct );
-    
+
+    const res = await editProductOne(newProduct);
+
     console.log(newProduct);
     if (!res.ok) {
-      return rejectWithValue({ ok: false, e: res.e });
+      return rejectWithValue(res);
     }
-    
+
     dispatch(updateEditProductOne(newProduct));
-    return { ok: true, data: res.data };
+    return getSuccessReq(res.data);
   }
 );
 
 export const getCategoriesData = createAsyncThunk<
-  { ok: true, data: category[] }, 
+  typeResponseGood<category[]>,
   void,
-  { dispatch: AppDispatch; rejectValue: ProductThunkError }
+  { dispatch: AppDispatch; rejectValue: typeResponseBad}
 >(
   'products/getCategories',
   async (_, { dispatch, rejectWithValue }) => {
     const res = await getCategories();
-    
-    
+
+
     if (!res.ok) {
-      return rejectWithValue({ ok: false, e: res.e });
+      return rejectWithValue(res);
     }
-    
+
     dispatch(updateGetCategories(res.data));
-    return { ok: true, data: res.data};
+    return getSuccessReq(res.data);
   }
 );
 

@@ -1,14 +1,17 @@
 
 import { getQuery } from "./utils/getQuery";
-import type { typeReq, typeResponseAPI } from "./apiTypes";
+import type { typeReq, typeResponseAPI } from "./types";
+import { getBodyData } from "../helpers/getBodyData";
+import { getErrorReq, getSuccessReq } from "../helpers/responseHelpers";
+
 
 
 export interface ApiRequestOptions<T> {
   url?: string;
   method?: typeReq;
   baseUrl: string;
-  body?: null | T ;
-  params?: Record<string, any>;
+  body?: null | T;
+  params?: Record<string, string | number | boolean | null | undefined>;
   contentType?: string;
 }
 
@@ -28,7 +31,7 @@ export const apiRequest = async <Response, T = undefined>({
     };
     if (token) headers.Authorization = ` ${token}`
     const query = params ? '?' + getQuery(params) : ''
-    const bodyData = contentType == 'application/json' ? JSON.stringify(body) : body;
+    const bodyData = getBodyData(body, contentType);
 
     const response = await fetch(`${baseUrl}/${url}${query}`, {
       method,
@@ -38,11 +41,12 @@ export const apiRequest = async <Response, T = undefined>({
 
 
     const res = await response.json();
-    if (!res.ok) return { ok: false, e: res.e }
+    if (!response.ok || !res.ok) {
+      return getErrorReq(res.e ?? `Request failed with status ${response.status}`);
+    }
 
-    return { ok: true, data: res.data }
+    return getSuccessReq(res.data)
   } catch (e) {
-    const error = e instanceof Error ? e.message : (e as string);
-    return { ok: false, e: error }
+    return getErrorReq(e)
   }
 } 

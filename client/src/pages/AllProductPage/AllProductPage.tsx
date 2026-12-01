@@ -20,7 +20,7 @@ export default function AllProductPage() {
  
 
  const { 
-    products : {  productsData } ,
+    products : { items } ,
     getNext,
     isMore,
     deleteProduct
@@ -45,12 +45,10 @@ export default function AllProductPage() {
 
   
  
-    // const {  productsData } = products;
-
   const cards = useMemo(() => {
-       const products = productsData ;
+       const products = items ;
       return products.map((p,index) => <ProductCard product={p} key={index} deleteItem={deleteProduct}  />)
-    }, [productsData])
+    }, [items])
 
 
   

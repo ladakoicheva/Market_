@@ -7,8 +7,7 @@ import Button from "../Button/Button";
 import { formatPrice } from "../../helpers/formatPrice";
 import DeleteIcon from "../../icons/DeleteIcon";
 import Image from "../Image/Image";
-
-import InStock from "../inStock/InStock";
+import InStock from "../InStock/InStock";
 
 
 type props = {
@@ -19,7 +18,7 @@ type props = {
 export default function ProductCard({ product,deleteItem }: props) {
   const { user } = useAppSelector((s) => s.user);
   const navigate = useNavigate();
-console.log(product)
+  console.log(product)
   // const handleEdit = () => {
   //   if (!openModal) return;
   //   openModal();
@@ -27,7 +26,7 @@ console.log(product)
   // };
 
   const buyItem =  async() => {
-    const res = await addToHistory({ owner: user?.email!, products: [product] });
+    const res = await addToHistory({ owner: user?.email ?? '', products: [product] });
     if(res.ok)navigate('/history')
   }
   
@@ -42,7 +41,10 @@ console.log(product)
         {user?.id === product.userID &&
           <>
         <div className={style.delete}>
-            <DeleteIcon className={style.deleteIcon} deleteItem={() => deleteItem(product.id)!
+              <DeleteIcon className={style.deleteIcon} deleteItem={() => {
+                
+                deleteItem(product.id)
+              } 
           } />
           </div>
         </>

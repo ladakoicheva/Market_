@@ -11,7 +11,7 @@ export const initDatabase = async () => {
       CREATE DATABASE IF NOT EXISTS marketpalce
       `)
   } catch (e) {
-
+    console.log(e);
   } finally {
     await connect.end();
   }
@@ -26,7 +26,21 @@ export const initDatabase = async () => {
       )
     `)
 
-  
+  // await DB.query(` DROP TABLE  IF EXISTS history `)
+
+  //   // {
+  //   "date": "",
+  //     "userID": 2,
+  //       "products": [
+  //         {
+  //           "name": "",
+  //           "price": 200,
+  //           "count": 2,
+  //           "id": ""
+  //         }
+  //       ]
+  // }
+
 
 
 
@@ -35,16 +49,16 @@ export const initDatabase = async () => {
       text ENUM('electronics', 'clouthing', 'food') UNIQUE
       )
     `)
-  
+
 
   // await DB.query(`
   //   INSERT INTO categories(text)
   //    VALUES('clouthing')
   // `)
-  
 
 
-  
+
+
   await DB.query(`
       CREATE TABLE IF NOT EXISTS products (
       name VARCHAR(255) NOT NULL,
@@ -60,9 +74,9 @@ export const initDatabase = async () => {
         ON UPDATE CASCADE
       )
     `)
-    
-    
-    await DB.query(`
+
+
+  await DB.query(`
         CREATE TABLE IF NOT EXISTS complaints (
         text VARCHAR(255) NOT NULL,
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -75,14 +89,14 @@ export const initDatabase = async () => {
         
     )
       `)
-    
+
   console.log('create table and db')
-  
 
 
-    
-  }
-  
+
+
+}
+
 
 
 

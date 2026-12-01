@@ -1,4 +1,4 @@
-import type { complaint } from '../../api/apiTypes';
+import type { complaint } from '../../api/types';
 import style from './ComplaintCard.module.css';
 
 type Props = {

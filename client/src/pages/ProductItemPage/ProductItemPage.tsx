@@ -3,7 +3,7 @@ import { getProductOne } from '../../api/products';
 import { useParams } from 'react-router';
 import style from './ProductItemPage.module.css'
 import type { productI } from '../../features/product/types';
-import InStock from '../../components/inStock/InStock';
+import InStock from '../../components/InStock/InStock';
 import EditIcon from '../../icons/EditIcon';
 import CategorySelect from '../../components/CategorySelect/CategorySelect';
 import { editProductOneData } from '../../features/product/productSlice';
@@ -11,7 +11,7 @@ import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import SaveIcon from '../../icons/SaveIcon';
 import { formatPrice } from '../../helpers/formatPrice';
 import ComplaintIcon from '../../icons/ComplaintIcon';
-import ComplaintModal from '../../components/СomplaintModal/ComplaintModal';
+import ComplaintModal from '../../components/ComplaintModal/ComplaintModal';
 
 
 export default function ProductItemPage() {
@@ -46,16 +46,18 @@ export default function ProductItemPage() {
 
   const saveEditProduct = async () => {
     if (!item || !nameInputRef.current || !priceInputRef.current || !categorySelectRef.current) return
-    const res = await dispatch(editProductOneData({
+    const action = await dispatch(editProductOneData({
       ...item,
       name: nameInputRef.current.value,
       price: +priceInputRef.current.value,
       category: categorySelectRef.current.value
-    })).unwrap()
+    }))
     
-    if (res.ok) {
+    if (action.payload?.ok) {
       setEdit(false)
-      setItem({ ...item, ...res.data })
+      setItem({ ...item, ...action.payload.data })
+    } else {
+      console.error('Failed to edit product:', action.payload?.e );
     }
   }
 

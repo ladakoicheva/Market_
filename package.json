@@ -1,0 +1,16 @@
+{
+  "name": "todo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-check-file": "^3.3.2",
+    "globals": "^17.14.0",
+    "typescript-eslint": "^8.74.0"
+  }
+}

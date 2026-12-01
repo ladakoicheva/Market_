@@ -2,7 +2,7 @@
 import type {  stateI } from "./types";
 import { ActionTypes } from "./types";
 
-export const reducer = <T extends {id : number}>(
+export const reducer = <T extends {id?: number}>(
   state: stateI<T>, 
   action: { type: ActionTypes, payload: any}
 ): stateI<T> => {
@@ -12,7 +12,7 @@ export const reducer = <T extends {id : number}>(
         ...state,
         data: {
           ...state.data,
-          productsData: state.data.productsData.filter((p)=> p.id !== action.payload),
+          items: state.data.items.filter((p)=> p.id !== action.payload),
         },
       }
 
@@ -22,9 +22,9 @@ export const reducer = <T extends {id : number}>(
         ...state,
         data: {
           ...state.data,
-          ...action.payload,
-          productsData: [...state.data.productsData, ...action.payload.products],
-          currentPage: state.data.currentPage + 1
+          cursor: action.payload.cursor,
+          isNext: action.payload.isNext,
+          items: [...state.data.items, ...action.payload.products],
         },
 
       }
@@ -33,8 +33,9 @@ export const reducer = <T extends {id : number}>(
         ...state,
         searchData: {
           ...state.searchData,
-          ...action.payload,
-          productsData: action.payload.products,
+          cursor: action.payload.cursor,
+          isNext: action.payload.isNext,
+          items: action.payload.products,
 
         },
 
@@ -44,8 +45,9 @@ export const reducer = <T extends {id : number}>(
         ...state,
         searchData: {
           ...state.searchData,
-          ...action.payload,
-          productsData: [...state.searchData.productsData, ...action.payload.products],
+          cursor: action.payload.cursor,
+          isNext: action.payload.isNext,
+          items: [...state.searchData.items, ...action.payload.products],
         },
       }
 
@@ -53,5 +55,3 @@ export const reducer = <T extends {id : number}>(
       throw Error('Unknown action.');
   }
 };
-
-

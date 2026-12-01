@@ -1,5 +1,5 @@
 import { apiRequest } from "./apiRequest";
-import type { searchResult } from "./apiTypes";
+import type { searchResult } from "./types";
 import { baseUrl } from "../config";
 
 
@@ -12,5 +12,5 @@ export const getProductsByCategoryForSearch = async (params: Record<string, any>
 }
 
 export const getAllProductsForSearch = async (params: Record<string, any>) => {
-  return apiRequest<searchResult>({ url: '', method:'GET',  params, baseUrl:reqLink });
+  return apiRequest<searchResult>({ url: '', method: 'GET', params, baseUrl: reqLink });
 }

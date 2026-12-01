@@ -1,6 +1,6 @@
-import type { complaint, complaintStatusE } from "../../api/apiTypes";
+import type { complaint } from "../../api/types";
 
 export interface ComplaintsStateI {
   complaints: complaint[];
- 
+
 }

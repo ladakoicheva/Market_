@@ -3,7 +3,7 @@ import style from '../Modal/Modal.module.css';
 import Button from "../Button/Button";
 import schema from "./schema";
 import { useAppDispatch } from "../../redux/hooks";
-import { register } from "../../features/user/userSlice";
+import { registerUserData } from "../../features/user/userSlice";
 import type { SignUpValuesI } from "./types";
 
 type Props = {
@@ -22,15 +22,12 @@ export default function SignUpForm({ closeModal }: Props) {
   };
 
   const registerUser = async (values: SignUpValuesI, { resetForm }: { resetForm: () => void }) => {
-    try {
-      const res = await dispatch(register(values)).unwrap();
-
-      if (res.ok) {
-        resetForm();
-        closeModal();
-      }
-    } catch (err) {
-      console.error("Registration error:", err);
+    const action = await dispatch(registerUserData(values));
+    if (action.payload?.ok) {
+      resetForm();
+      closeModal();
+    } else {
+      console.error("Registration error:", action.payload?.e );
     }
   };
 

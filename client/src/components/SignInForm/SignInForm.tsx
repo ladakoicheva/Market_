@@ -2,7 +2,7 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import style from '../Modal/Modal.module.css';
 import Button from "../Button/Button";
 import schema from "./schema";
-import { loginUser } from "../../features/user/userSlice";
+import { loginUserData } from "../../features/user/userSlice";
 import { useAppDispatch } from "../../redux/hooks";
 import { useState } from "react";
 import type { SignInValues } from "./types";
@@ -22,15 +22,13 @@ export default function SignInForm({ closeModal }: Props) {
   };
 
   const logIn = async (formData: SignInValues, { resetForm }: { resetForm: () => void }) => {
-    try {
-      setBackError('');
-      const res = await dispatch(loginUser(formData)).unwrap();
-      if (res.ok) {
-        resetForm();
-        closeModal();
-      } 
-    } catch (err) {
-      setBackError(err as string);
+    setBackError('');
+    const action = await dispatch(loginUserData(formData));
+    if (action.payload?.ok) {
+      resetForm();
+      closeModal();
+    } else {
+      setBackError(action.payload?.e  ?? 'Login failed');
     }
   };
 

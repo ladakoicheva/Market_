@@ -1,5 +1,5 @@
 import  { useEffect } from 'react'
-import { authorizeUser } from './userSlice'
+import { authorizeUserData } from './userSlice'
 import { useAppDispatch, useAppSelector} from '../../redux/hooks'
 
 
@@ -10,7 +10,7 @@ const {user} = useAppSelector((s)=>s.user)
 
   useEffect(() => {
    
-    dispatch(authorizeUser())
+    dispatch(authorizeUserData())
   },[user?.id])
   return null
 }

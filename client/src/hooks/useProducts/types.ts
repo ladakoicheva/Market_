@@ -1,5 +1,4 @@
-import type { typeResponseAPI } from "../../api/apiTypes";
-import type { searchResult } from "../../api/apiTypes";
+import type { paginatedData, searchResult, typeResponseAPI } from "../../api/types";
 
 
 export enum ActionTypes {
@@ -15,24 +14,13 @@ export type props<T> = {
   getProductsAll: (params: Record<string, any>) => Promise<typeResponseAPI<searchResult<T>>>,
   getProductsSearch?: ((query: Record<string, any>) => Promise<typeResponseAPI<searchResult<T>>>),
   category?: string,
-  startSearch?:string,
-}
-export interface searchDataI<T> {
-  productsData: T[];
-  index: number;
-  isNext: boolean;
 
 }
-
-export interface productDataI<T> extends searchDataI<T> {
-  currentPage: number;
-}
-
 export interface ReturnI<T> {
-  products: searchDataI<T>|productDataI<T>,
+  products: paginatedData<T>,
   isMore: boolean,
-   getNext: (() => Promise<void>) | (() => (v: string) => Promise<void>),
-  getProductsBySearchDB: (query: any) => Promise<Promise<void>>,
+  getNext: () => Promise<void>,
+  getProductsBySearchDB: (query: string) => Promise<Promise<void>>,
   deleteProduct: (id: number) => Promise<void>
 }
 
@@ -42,6 +30,6 @@ export interface ReturnI<T> {
 //     getProductsBySearchDB,
 
 export interface stateI<T> {
-  data: productDataI<T>
-  searchData:searchDataI<T>
+  data: paginatedData<T>
+  searchData: paginatedData<T>
 }

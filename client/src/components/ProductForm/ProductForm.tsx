@@ -33,11 +33,12 @@ export default function ProductForm() {
 
  
   const sendData = async (formValues:productFormValues,{ resetForm }: { resetForm: () => void }) => {
-    const res = await dispatch(createProductOneData(formValues)).unwrap();
-    if (res.ok) {
+    const action = await dispatch(createProductOneData(formValues));
+    if (action.payload?.ok) {
       resetForm()
       navigate('/myProducts')
-      
+    } else {
+      console.error('Failed to create product:', action.payload?.e );
     }
 
   }

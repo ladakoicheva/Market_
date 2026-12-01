@@ -25,7 +25,8 @@ export default function ComplaintModal({product,close}:props) {
   const sendComplaint =  async() => {
     const res = await dispatch(createComplaintData(complaint));
  
-    if (res.payload.ok) close();
+    if (res.payload?.ok) close();
+    else console.error('Failed to send complaint:', res.payload?.e );
   }
 
   //  text VARCHAR(255) NOT NULL,

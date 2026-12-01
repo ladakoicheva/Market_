@@ -3,13 +3,13 @@ import { BrowserRouter, Routes, Route } from 'react-router';
 import { useState } from 'react';
 import Loader from './components/Loader/Loader';
 import Header from './components/Header/Header';
-import { logoutUser } from './features/user/userSlice';
+import { logoutUserData } from './features/user/userSlice';
 import { useAppDispatch, useAppSelector } from './redux/hooks';
 import CategProductPage from './pages/CategProductPage/CategProductPage';
 import AddProductPage from './pages/AddProductPage/AddProductPage';
 import Auth from './features/user/Auth';
 import Modal from './components/Modal/Modal';
-import Page404 from './pages/404Page/Page404';
+import Page404 from './pages/NotFoundPage/NotFoundPage';
 import MyProductsPage from './pages/MyProductsPage/MyProductsPage';
 import AllProductPage from './pages/AllProductPage/AllProductPage';
 import SyncCateg from './features/product/SyncCateg';
@@ -38,7 +38,7 @@ function App() {
       <Header>
         <button
           className={`${style.registerBTN} ${user ? style.logoutButton : style.loginButton}`}
-          onClick={!user ? openModal : () => dispatch(logoutUser())}
+          onClick={!user ? openModal : () => dispatch(logoutUserData())}
         >
            {!user ? mode : 'Log Out'}
         </button>

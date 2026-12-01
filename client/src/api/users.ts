@@ -17,7 +17,7 @@ export const registerUser = async(formData: SignUpValuesI) => {
 }
 
 
-export const login = async (formData: SignInValues) => {
+export const loginUser = async (formData: SignInValues) => {
   const data = await apiRequest<{ token: string, user: userI }, SignInValues>({ url: 'login', method: 'POST', body: formData, baseUrl: reqLink });
   return data
 }

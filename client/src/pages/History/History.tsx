@@ -1,4 +1,4 @@
-import { getHistory } from '../../api/history';
+import { getAllHistory } from '../../api/history';
 import { useMemo } from 'react';
 import { AuthHock } from '../../hocks/AuthHock';
 import { useProducts } from '../../hooks/useProducts/useProducts';
@@ -12,7 +12,7 @@ function History() {
     products,
     isMore,
     getNext,
-  } = useProducts<historyI>({  getProductsAll:getHistory });
+  } = useProducts<historyI>({  getProductsAll:getAllHistory });
 
 
 
@@ -21,7 +21,7 @@ function History() {
 
   const list = useMemo(() => {
     
-    return products.productsData.map((el) => el.products.map((p) => <li key={el.date}><Link to = {'/history/'+el.date}>{p!.name}</Link></li>))
+    return products.items.map((el) => el.products.map((p) => <li key={el.date}><Link to = {'/history/'+el.date}>{p!.name}</Link></li>))
   }, [products])
 
   return (<>

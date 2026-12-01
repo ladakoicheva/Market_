@@ -13,7 +13,6 @@ export const uploadFile = asyncHandler(async (req, res) => {
 
   const response = await setFile(data, 'uploads', filename);
   if (!response.ok) throw createError(500, response.e);
-  
-  const fileUrl = `/uploads/${filename}`;
+
   return res.status(200).json(getSuccessReq(ext));
 });

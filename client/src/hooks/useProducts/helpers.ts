@@ -1,7 +1,6 @@
 
-export const setUrlForProducts = (page: number, index: number, search: string) => {
-  let link = `?page=${page}&index=${index}`
+export const setUrlForProducts = (cursor: number, search: string) => {
+  let link = `?cursor=${cursor}`
   if (search.trim()) link += `&text=${search}`
   history.replaceState(null, '', link)
 }
-

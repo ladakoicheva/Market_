@@ -13,33 +13,24 @@ const limit = 10;
 
 
 
-// setData(data => ({...data,...d, productsData : [...data.productsData, ...d.products], currentPage : data.currentPage + 1}))
-// setSearchData((prev)=>({...prev,...res.data, productsData:[...prev.productsData,...res.data.products]})
-
-
-
-
-
-
 const initialState = {
   data: {
-    productsData: [],
-    index: 0,
+    items: [],
+    cursor: 0,
     isNext: true,
-    currentPage: 0,
   },
   searchData: {
-    productsData: [],
-    index: 0,
+    items: [],
+    cursor: 0,
     isNext: true,
   },
 };
 
 
-export const useProducts = <T, >({ getProductsAll, getProductsSearch, category }: props<T>): ReturnI<T> => {
+export const useProducts = <T extends {id?:number}>({ getProductsAll, getProductsSearch, category }: props<T>): ReturnI<T> => {
 
   const { search } = useAppSelector((s) => s.search);
-  const [state, dispatch] = useReducer(reducer<T>, initialState as stateI<T>);
+  const [state, dispatch] = useReducer(reducer<T >, initialState as stateI<T>);
   const dispatchRedux = useAppDispatch()
 
   const isSearch = search.trim() !== '';
@@ -48,7 +39,7 @@ export const useProducts = <T, >({ getProductsAll, getProductsSearch, category }
   const isMore = isSearch ? searchData.isNext : data.isNext;
 
   const getProducts = async () => {
-    const params = { page: data.currentPage + 1, limit } as Record<string, any>
+    const params = { cursor: data.cursor, limit } as Record<string, any>
     if (category) params.category = category
 
     const res = await getProductsAll(params);
@@ -56,27 +47,29 @@ export const useProducts = <T, >({ getProductsAll, getProductsSearch, category }
     if (res.ok) dispatch({ type: ActionTypes.GET_PRODUCTS, payload: res.data })
   };
   const getProductsBySearchDB = useCallback(debounce((query) => handleSearch(query)), []);
-  const getNext = isSearch ? () => handleSearch(search, ActionTypes.GET_NEXT_SEARCH) : getProducts;
-  const handleSearch = async (v: string, type = ActionTypes.GET_SEARCH) => {
+  const getNext = isSearch
+    ? () => handleSearch(search, ActionTypes.GET_NEXT_SEARCH, searchData.cursor)
+    : getProducts;
+  const handleSearch = async (v: string, type = ActionTypes.GET_SEARCH, cursor = 0) => {
     if (!getProductsSearch) return
 
 
-    const query = { limit, next: searchData.index, search: v, category }
+    const query = { limit, cursor, search: v, category }
     const res = await getProductsSearch(query)
     if (res.ok) dispatch({ type, payload: res.data })
   };
-  const deleteProduct = async(id:number) => {
-    const res = await dispatchRedux(deleteProductOneData(id)).unwrap();
-    if (res.ok) dispatch({ type: ActionTypes.DELETE_PRODUCT ,payload:id});
+  const deleteProduct = async (id: number) => {
+    const action = await dispatchRedux(deleteProductOneData(id));
+    if (action.payload?.ok) dispatch({ type: ActionTypes.DELETE_PRODUCT, payload: id });
+    else console.error('Failed to delete product:', action.payload?.e);
   }
 
   useEffect(() => { getProducts() }, []);
   useEffect(() => { getProductsBySearchDB(search) }, [search])
   useEffect(() => {
-    const page = data.currentPage;
-    const index = search ? searchData.index : data.index;
-    setUrlForProducts(page, index, search)
-  }, [data.currentPage, data.index, searchData.index, search]);
+    const cursor = search ? searchData.cursor : data.cursor;
+    setUrlForProducts(cursor, search)
+  }, [data.cursor, searchData.cursor, search]);
 
 
   return {
@@ -88,11 +81,6 @@ export const useProducts = <T, >({ getProductsAll, getProductsSearch, category }
 
   }
 }
-
-
-
-
-
 
 
 

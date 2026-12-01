@@ -18,7 +18,7 @@ export default function CategProductPage() {
 
 
   const { 
-    products  : {  productsData }   ,
+    products  : { items }   ,
      getNext,
     isMore,
     deleteProduct
@@ -46,9 +46,9 @@ export default function CategProductPage() {
 
 
   const cards = useMemo(() => {
-    const products = productsData ;
+    const products = items ;
       return  products.map((p,index) => <ProductCard product={p} key={index} deleteItem={deleteProduct}  />)
-    }, [productsData])
+    }, [items])
   
   
   
