@@ -9,28 +9,19 @@ export const socketInitialization = (server) => {
     cors: { origin: FRONTEND_URL }
   })
 
-
-
-
-
-  const sendAllAdminsComplaint = (complaint) => {
+  const sendAllAdmins = (type) => (message) => {
     const ids = Object.values(admins);
 
     ids.forEach((socketID) => {
-      io.to(socketID).emit('sendAllAdminsComplaint', complaint)
+      io.to(socketID).emit(type, message);
     })
-
-    console.log('complaints were sent to admins');
   }
 
-  const sendStatusChange = (message) => {
-    const ids = Object.values(admins);
 
-    ids.forEach((socketID) => {
-      io.to(socketID).emit('sendStatusChange', message);
-    })
+  const sendAllAdminsComplaint = sendAllAdmins('sendAllAdminsComplaint')
+  const sendStatusChange = sendAllAdmins('sendStatusChange')
 
-  }
+  
 
   io.on('connection', (socket) => {
     console.log('admin connected')

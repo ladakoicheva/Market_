@@ -26,6 +26,8 @@ export const initDatabase = async () => {
       )
     `)
 
+
+
   // await DB.query(` DROP TABLE  IF EXISTS history `)
 
   //   // {
@@ -90,6 +92,51 @@ export const initDatabase = async () => {
     )
       `)
 
+  await DB.query(`
+        CREATE TABLE IF NOT EXISTS messagesForClients (
+        message VARCHAR(255) NOT NULL,
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        complaintID INT NOT NULL,
+        userID INT NOT NULL,
+        date BIGINT NOT NULL,
+        isAdmin BOOLEAN
+     
+
+        FOREIGN KEY (complaintID) REFERENCES complaints(id),
+        
+    )
+      `)
+  
+  await DB.query(`
+        CREATE TABLE IF NOT EXISTS messagesForSellers (
+        
+        message VARCHAR(255) NOT NULL,
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        complaintID INT NOT NULL,
+        userID INT NOT NULL,
+        date BIGINT NOT NULL,
+        isAdmin BOOLEAN
+     
+    
+        FOREIGN KEY (complaintID) REFERENCES complaints(id),
+        
+    )
+      `)
+  
+  await DB.query(`
+        CREATE TABLE IF NOT EXISTS messagesForAdmins (
+        message VARCHAR(255) NOT NULL,
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        complaintID INT NOT NULL,
+        userID INT NOT NULL,
+        date BIGINT NOT NULL,
+    
+        FOREIGN KEY (complaintID) REFERENCES complaints(id),
+        
+    )
+      `)
+
+
   console.log('create table and db')
 
 
@@ -100,3 +147,11 @@ export const initDatabase = async () => {
 
 
 
+
+
+table users 
+table conplains
+/*
+
+
+ */
