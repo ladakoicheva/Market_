@@ -1,10 +1,9 @@
 
 type props={
   deleteItem: () => void,
-  className:string
 }
 
-export default function DeleteIcon({deleteItem,className}:props) {
+export default function DeleteIcon({deleteItem}:props) {
   return (
      <svg
       onClick={(e) => {
@@ -12,7 +11,6 @@ export default function DeleteIcon({deleteItem,className}:props) {
         e.preventDefault();
         deleteItem()
       }}
-          className={className}
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           width="24"

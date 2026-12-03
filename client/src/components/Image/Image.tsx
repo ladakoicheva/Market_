@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import style from './Image.module.css'
 import { baseUrl } from '../../config'
 
 type props = {
@@ -13,7 +12,7 @@ export default function Image({ id, type }:props) {
   const src = isError ? '/noImg.jpg' : rightImg
   return (
     
-    <div className={style.imageWrap}><img src={src} alt="img" className={ style.image} onError={()=>setIsError(true)} /></div>
+    <div><img src={src} alt="img" onError={()=>setIsError(true)} /></div>
    
   )
 }

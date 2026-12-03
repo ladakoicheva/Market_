@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import style from './ComplaintModal.module.css';
 import type { productI } from '../../features/product/types';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { createComplaintData } from '../../features/complaints/complaintsSlice';
@@ -37,10 +36,10 @@ export default function ComplaintModal({product,close}:props) {
         
 
   return (
-     <div className={style.blur}>
+     <div>
   
-      <div className={style.modal}>
-             <span className={style.close} onClick={close}>×</span>
+      <div>
+             <span onClick={close}>×</span>
       
         <textarea name="text" id="text" value={text} onChange={(e) => setText(e.target.value)}></textarea>
         <button type="button" onClick={sendComplaint}>Send</button>

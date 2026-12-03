@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import style from './Button.module.css'
 
 type props = {
   text: string,
@@ -25,8 +24,7 @@ export default function Button(props:props) {
   }
   return (
 
-    <button className={style.registerBTN}
-      style = {props.style}
+    <button style = {props.style}
       type='button'
       onClick={props.isAsync ? handleClick : props.onClick}
       disabled={isSubmitting}

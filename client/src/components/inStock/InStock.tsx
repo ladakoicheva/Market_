@@ -1,4 +1,3 @@
-import style from "./InStock.module.css";
 
 type Props = {
   inStock: boolean;
@@ -6,7 +5,7 @@ type Props = {
 
 export default function InStock({ inStock }: Props) {
   return (
-    <h2 className={`${style.status} ${inStock ? style.available : style.unavailable}`}>
+    <h2>
       {inStock ? "in Stock" : "Out of stock"}
     </h2>
   );

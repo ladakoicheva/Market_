@@ -1,5 +1,4 @@
 import type { productI } from "../../features/product/types";
-import style from './ProductCard.module.css';
 import { addToHistory } from "../../api/history";
 import {  useAppSelector } from "../../redux/hooks";
 import { Link, useNavigate } from "react-router";
@@ -33,15 +32,15 @@ export default function ProductCard({ product,deleteItem }: props) {
 
 
   return (
-    <div className={style.card}>
+    <div>
       <Link to={`/productItem/${product.id}`}>
-      <div className={style.image}>
+      <div>
         <Image id={product.id} type={product.imageType}/>
           
         {user?.id === product.userID &&
           <>
-        <div className={style.delete}>
-              <DeleteIcon className={style.deleteIcon} deleteItem={() => {
+        <div>
+              <DeleteIcon deleteItem={() => {
                 
                 deleteItem(product.id)
               } 
@@ -52,9 +51,9 @@ export default function ProductCard({ product,deleteItem }: props) {
         <InStock inStock={product.inStock} />
       </div>
 
-      <div className={style.productInfo}>
-        <h2 className={style.productName}>{product.name}</h2>
-        <p className={style.productPrice}>
+      <div>
+        <h2>{product.name}</h2>
+        <p>
           { formatPrice(+product.price)}
           </p>
           

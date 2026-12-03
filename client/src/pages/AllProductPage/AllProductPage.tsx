@@ -3,7 +3,6 @@ import {  useMemo } from "react";
 import { useProducts } from "../../hooks/useProducts/useProducts";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import ShowMoreButton from "../../components/ShowMoreButton/ShowMoreButton";
-import style from '../AllProductPage/AllProductPage.module.css'
 import { getAllProducts } from "../../api/products";
 import { getAllProductsForSearch } from "../../api/search";
 import type { productI } from "../../features/product/types";
@@ -54,14 +53,14 @@ export default function AllProductPage() {
   
   return (
     <>
-      <div className={style.filter}>
+      <div>
         <div onClick={()=>setIsModalOpen(!isModalOpen)}><FilterIcon /></div>
         {isModalOpen && <FilterModal />}
       </div>
 
       {/* <input type="text" placeholder='Search...' value={search} onChange={handleSearch} /> */}
       
-      <div className={style.grid_template_columns}>
+      <div>
       {cards}
       </div>
       <ShowMoreButton isVisible={isMore} onClick={getNext} />

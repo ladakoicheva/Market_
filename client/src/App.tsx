@@ -17,7 +17,6 @@ import History from './pages/History/History';
 import HistoryItemPage from './pages/HistoryItemPage/HistoryItemPage';
 import ProductItemPage from './pages/ProductItemPage/ProductItemPage';
 import AdminPage from './pages/AdminPage/AdminPage';
-import style from './App.module.css';
 
 
 function App() {
@@ -37,7 +36,6 @@ function App() {
       
       <Header>
         <button
-          className={`${style.registerBTN} ${user ? style.logoutButton : style.loginButton}`}
           onClick={!user ? openModal : () => dispatch(logoutUserData())}
         >
            {!user ? mode : 'Log Out'}

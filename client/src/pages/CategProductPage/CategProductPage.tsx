@@ -1,5 +1,4 @@
 import {  useMemo,  } from 'react'
-import style from './CategProductPage.module.css'
 import { getProductsByCategory } from '../../api/products';
 import { getProductsByCategoryForSearch } from '../../api/search';
 import ProductCard from '../../components/ProductCard/ProductCard';
@@ -54,9 +53,9 @@ export default function CategProductPage() {
   
   return (
     <>
-      <h1 className={style.category}>{categ}</h1>
+      <h1>{categ}</h1>
       {/* <input type="text" placeholder='Search...' value={search} onChange={handleSearch}/> */}
-      <div className={style.grid_template_columns}>
+      <div>
       {cards}
       </div>
       <ShowMoreButton isVisible={isMore} onClick={getNext} />

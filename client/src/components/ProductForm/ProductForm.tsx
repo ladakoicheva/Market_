@@ -1,5 +1,4 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import style from './ProductForm.module.css'
 import Button from "../Button/Button";
 import { useState } from "react";
 import Switches from "../Switch";
@@ -50,11 +49,11 @@ export default function ProductForm() {
     >
       {({ errors, touched, handleSubmit, handleChange, values,setFieldValue }) => (
         
-        <Form className={style.productForm}>
+        <Form>
 
           <label htmlFor="image">Image</label>
           
-          <div className={style.modalItem} >
+          <div>
             <FileInput changeField={(file: File | null) => setFieldValue("image", file)}
               />
           </div>
@@ -62,7 +61,7 @@ export default function ProductForm() {
 
 
           <label htmlFor="name">Name</label>
-          <div className={style.modalItem} >
+          <div>
             <Field
               aria-invalid={(touched.name && !!errors.name) || !!backError}
               id="name"
@@ -73,25 +72,25 @@ export default function ProductForm() {
           </div>
      
           {touched.name && errors.name && (
-            <div className={style.errors}>
+            <div>
               <ErrorIcon />
               <ErrorMessage name="name" />
             </div>
           )}
 
           <label htmlFor="category">Category</label>
-          <div className={style.modalItem}>
+          <div>
             <CategorySelect onChange={handleChange} value={values.category } />
           </div>
           
           {touched.category && errors.category && (
-            <div className={style.errors}>
+            <div>
               <ErrorIcon />
               <ErrorMessage name="category" />
             </div>
           )}
           <label htmlFor="price">Price</label>
-          <div className={style.modalItem}>
+          <div>
             <Field 
               type="number"
               aria-invalid={(touched.price && !!errors.price) || !!backError}
@@ -103,14 +102,14 @@ export default function ProductForm() {
           </div>
           
           {touched.category && errors.category && (
-            <div className={style.errors}>
+            <div>
               <ErrorIcon />
               <ErrorMessage name="password" />
             </div>
           )}
 
           {backError && (
-            <div className={style.errors}>
+            <div>
               <ErrorIcon />
               {backError}
             </div>
@@ -118,7 +117,7 @@ export default function ProductForm() {
           <label htmlFor="inStock">inStock</label>
      
             
-          <div className={style.inStockSwitch}>
+          <div>
             <Switches
               
               name="inStock"

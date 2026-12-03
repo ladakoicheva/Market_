@@ -1,5 +1,4 @@
 import type { complaint } from '../../api/types';
-import style from './ComplaintCard.module.css';
 import { useState } from 'react';
 import ChangeStatusModal from '../ChangeStatusModal/ChangeStatusModal';
 import { complaintStatusE } from '../../api/types';
@@ -25,7 +24,7 @@ export default function ComplaintCard({ complaint }: Props) {
   return (<>
   
     {isStatusChange && <ChangeStatusModal updateStatus={ updateStatus } />}
-    <article className={style.card}>
+    <article>
       <h2>Complaint #{complaint.id}</h2>
       <p>{complaint.text}</p>
       <p onClick={changeStatus}>Status: {STATUS_VALUES[complaint.status]}</p>

@@ -1,5 +1,4 @@
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import style from './Header.module.css';
 import type { ChangeEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
 import SearchIcon from '../../icons/SearchIcon';
@@ -22,18 +21,18 @@ export default function Header({ children }: { children: ReactNode }) {
   return (
     <>
    
-    <header className={style.header}>
-      <Link to='/' className={style.logo} >
-        <MarketLogo />
-      </Link>
+    <header>
+      {/* <Link to='/' >
+        
+      </Link> */}
 
   
        
-      <div className={style.searchContainer}>
-        <input type="text" className={style.headerSearch} placeholder='search...'  value={search} onChange={handleSearchChange}/>
+      <div>
+        <input type="text" placeholder='search...'  value={search} onChange={handleSearchChange}/>
         <SearchIcon />
       </div>
-      {user && <div className={style.userInfo}>
+      {user && <div>
         <Link to={'/me'}><ProfileIcon /></Link>
         <h2>{user?.email}</h2>
       </div>

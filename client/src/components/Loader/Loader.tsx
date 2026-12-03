@@ -1,7 +1,5 @@
-import style from './Loader.module.css'
-
 export default function Loader() {
   return (
-    <div className={style.blur}><div className={style.loader}></div></div>
+    <div role="status">Loading...</div>
   )
 }

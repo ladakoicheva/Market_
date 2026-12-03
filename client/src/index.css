@@ -2,39 +2,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* бренд */
-  --color-brand: var(--color-violet-600);
-  --color-brand-hover: var(--color-violet-700);
-  --color-brand-ring: var(--color-violet-500);
-
-  /* состояния */
-  --color-danger: var(--color-rose-600);
-  --color-danger-hover: var(--color-rose-700);
-  --color-danger-border: var(--color-rose-500);
-  --color-success: var(--color-emerald-600);
-
-  /* поверхности */
-  --color-page: var(--color-zinc-850);
-  --color-surface: var(--color-white);
-  --color-surface-muted: var(--color-slate-100);
-  --color-header: var(--color-mist-950);
-  --color-overlay: rgb(0 0 0 / 0.8);
-
-  /* текст */
-  --color-body: var(--color-zinc-300);
-  --color-ink: var(--color-zinc-950);
-  /* заголовки */
-  --color-ink-soft: var(--color-zinc-800);
-  /* основной текст */
-  --color-ink-muted: var(--color-zinc-500);
-  /* подписи, placeholder */
-  --color-on-brand: var(--color-white);
-  --color-on-header: var(--color-zinc-100);
-
-  /* линии */
-  --color-line: var(--color-zinc-200);
-  --color-line-strong: var(--color-zinc-400);
-
+  
   /* шрифты */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, Consolas, monospace;

@@ -1,4 +1,3 @@
-import style from './Modal.module.css'
 import { ModeType } from '../../features/user/types'
 import SignUpForm from '../SignUpForm/SignUpForm'
 import SignInForm from '../SignInForm/SignInForm'
@@ -13,14 +12,14 @@ export default function Modal({ close }: props) {
   const dispatch = useAppDispatch()
 
   return (
-    <div className={style.blur}>
+    <div>
   
-      <div className={style.modal}>
-            <span className={style.close} onClick={close}>×</span>
+      <div>
+            <span onClick={close}>×</span>
           {mode === ModeType.SIGN_UP ?
           <SignUpForm  closeModal = {close} />
           : <SignInForm  closeModal = {close}/>}
-        <div className={style.authText}>
+        <div>
           {mode === ModeType.SIGN_UP ?
             <p>Already have an account? <span onClick={()=>dispatch(changeModeSignIn())}>Sign In</span></p>
           : <p>Do not have an account? <span onClick={()=>dispatch(changeModeSignUp())}>Sign Up</span></p>}

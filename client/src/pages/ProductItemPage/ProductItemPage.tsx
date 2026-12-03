@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { getProductOne } from '../../api/products';
 import { useParams } from 'react-router';
-import style from './ProductItemPage.module.css'
 import type { productI } from '../../features/product/types';
 import InStock from '../../components/InStock/InStock';
 import EditIcon from '../../icons/EditIcon';
@@ -65,18 +64,18 @@ export default function ProductItemPage() {
 
 
   return (
-    <div className={style.wrapper} >
+    <div>
       {item &&
-        <article className={style.product}>
+        <article>
 
-          <div className={style.image}>
+          <div>
             <InStock inStock={item.inStock} />
           </div>
 
-          <div className={style.infoWrapp}>
+          <div>
 
-            <div className={style.info}>
-              <div className={style.actions}>
+            <div>
+              <div>
                 <div>{!edit ? <EditIcon edit={editProductInfo} /> : <SaveIcon onClick={saveEditProduct} />}</div>
                 {user?.id !== item.userID && <div>
                   <ComplaintIcon onClick={()=>setIsComplaint(true)} />

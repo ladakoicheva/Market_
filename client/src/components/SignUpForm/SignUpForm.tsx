@@ -1,5 +1,4 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import style from '../Modal/Modal.module.css';
 import Button from "../Button/Button";
 import schema from "./schema";
 import { useAppDispatch } from "../../redux/hooks";
@@ -40,11 +39,11 @@ export default function SignUpForm({ closeModal }: Props) {
       {({ errors, touched, handleSubmit }) => (
         <Form>
           <label htmlFor="email">Email</label>
-          <div className={style.modalItem}>
+          <div>
             <Field id="email" type="email" name="email" placeholder="Email" aria-invalid={touched.email && !!errors.email}/>
           </div>
           {touched.email && errors.email && (
-            <div className={style.errors}>
+            <div>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="12" cy="12" r="10" fill="#ff4d4d" />
                 <path d="M12 7V13" stroke="white" stroke-width="2" stroke-linecap="round" />
@@ -55,7 +54,7 @@ export default function SignUpForm({ closeModal }: Props) {
           )}
 
           <label htmlFor="password">Password</label>
-          <div className={style.modalItem}>
+          <div>
             <Field
               aria-invalid={touched.password && !!errors.password}
               id="password"
@@ -64,7 +63,7 @@ export default function SignUpForm({ closeModal }: Props) {
               placeholder="Password" />
           </div>
           {touched.password && errors.password && (
-            <div className={style.errors}>
+            <div>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="12" cy="12" r="10" fill="#ff4d4d" />
                 <path d="M12 7V13" stroke="white" stroke-width="2" stroke-linecap="round" />
@@ -75,12 +74,12 @@ export default function SignUpForm({ closeModal }: Props) {
           )}
 
           <label htmlFor="confirmPassword">Confirm Password</label>
-          <div className={style.modalItem}>
+          <div>
             <Field id="confirmPassword" type="password" name="confirmPassword" placeholder="Confirm"
               aria-invalid={touched.confirmPassword && !!errors.confirmPassword} />
           </div>
           {touched.confirmPassword && errors.confirmPassword && (
-            <div className={style.errors}>
+            <div>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="12" cy="12" r="10" fill="#ff4d4d" />
                 <path d="M12 7V13" stroke="white" stroke-width="2" stroke-linecap="round" />

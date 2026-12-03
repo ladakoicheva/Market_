@@ -99,10 +99,10 @@ export const initDatabase = async () => {
         complaintID INT NOT NULL,
         userID INT NOT NULL,
         date BIGINT NOT NULL,
-        isAdmin BOOLEAN
+        isAdmin BOOLEAN,
      
 
-        FOREIGN KEY (complaintID) REFERENCES complaints(id),
+        FOREIGN KEY (complaintID) REFERENCES complaints(id)
         
     )
       `)
@@ -115,15 +115,16 @@ export const initDatabase = async () => {
         complaintID INT NOT NULL,
         userID INT NOT NULL,
         date BIGINT NOT NULL,
-        isAdmin BOOLEAN
+        isAdmin BOOLEAN,
      
     
-        FOREIGN KEY (complaintID) REFERENCES complaints(id),
+        FOREIGN KEY (complaintID) REFERENCES complaints(id)
         
     )
       `)
   
   await DB.query(`
+
         CREATE TABLE IF NOT EXISTS messagesForAdmins (
         message VARCHAR(255) NOT NULL,
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -131,7 +132,7 @@ export const initDatabase = async () => {
         userID INT NOT NULL,
         date BIGINT NOT NULL,
     
-        FOREIGN KEY (complaintID) REFERENCES complaints(id),
+        FOREIGN KEY (complaintID) REFERENCES complaints(id)
         
     )
       `)
@@ -149,8 +150,7 @@ export const initDatabase = async () => {
 
 
 
-table users 
-table conplains
+// x
 /*
 
 

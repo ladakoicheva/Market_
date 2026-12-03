@@ -1,6 +1,5 @@
 
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import style from './MyProductsPage.module.css';
 import Loader from '../../components/Loader/Loader';
 import { useMemo } from 'react';
 import ProductCard from '../../components/ProductCard/ProductCard';
@@ -25,7 +24,7 @@ import { deleteProductOneData } from '../../features/product/productSlice';
 if(products.length <= 0) return  <h1>No products</h1>
  
   return (
-    <>  <div className={style.grid_template_columns}>
+    <>  <div>
       {cards  }
     </div>
     </>
