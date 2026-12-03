@@ -1,0 +1,45 @@
+@reference "../../index.css";
+
+.card {
+  @apply relative mx-auto w-full max-w-sm bg-neutral-900 pt-0 text-stone-50;
+}
+
+.productLink {
+  @apply block;
+}
+
+.imageViewport {
+  @apply relative aspect-video overflow-hidden rounded-t-xl;
+}
+
+.productImage {
+  @apply absolute inset-0 h-full w-full object-cover grayscale;
+}
+
+.deleteButton {
+  @apply absolute right-2 top-2 z-10 flex size-9 items-center justify-center rounded-md bg-black/60 text-white transition-colors hover:bg-red-600;
+}
+
+.deleteIcon {
+  @apply size-4;
+}
+
+.description {
+  @apply text-stone-300;
+}
+
+.inStockBadge {
+  @apply border-transparent bg-green-600 text-white;
+}
+
+.outOfStockBadge {
+  @apply border-transparent bg-red-600 text-white;
+}
+
+.footer {
+  @apply bg-neutral-800;
+}
+
+.buyButton {
+  @apply w-full;
+}

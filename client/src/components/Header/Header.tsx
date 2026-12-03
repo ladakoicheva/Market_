@@ -1,10 +1,12 @@
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import style from './Header.module.css'
 import type { ChangeEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
-import SearchIcon from '../../icons/SearchIcon';
-import ProfileIcon from '../../icons/ProfileIcon';
-import MarketLogo from '../../icons/MarketLogo';
+import {  User} from 'lucide-react';
 import { setSearch } from '../../features/search/search';
+import { Input } from '../ui/input';
+import { Search } from "lucide-react";
+import Logo from '../ui/logo';
 
 
 
@@ -19,25 +21,32 @@ export default function Header({ children }: { children: ReactNode }) {
   };
 
   return (
-    <>
-   
-    <header>
-      {/* <Link to='/' >
-        
-      </Link> */}
 
-  
-       
-      <div>
-        <input type="text" placeholder='search...'  value={search} onChange={handleSearchChange}/>
-        <SearchIcon />
+    <header className={style.header}>
+      <Logo/>
+
+        <div className={style.searchBar}>
+          <Input
+            value={search}
+            type='text'
+            placeholder='search...'
+            onChange={handleSearchChange}
+          />
+        <div className={style.searchIcon}><Search style={{color:'black'}}/></div>
       </div>
-      {user && <div>
-        <Link to={'/me'}><ProfileIcon /></Link>
-        <h2>{user?.email}</h2>
+      <div className={style.userPanel}>
+          {user &&
+         
+            <Link to={'/me'} className={style.userPanelItem}>
+              <User />
+              <h2>{user?.email}</h2>
+            </Link>
+        
+        }
+           {children}
       </div>
-      }
-      {children}
-   </header>  </>
+      
+     
+   </header>  
   )
 }

@@ -156,8 +156,13 @@ html {
   box-sizing: border-box;
 }
 
+
+button:hover{
+  cursor: pointer;
+}
+
 body {
- @apply bg-background text-foreground;
+ @apply bg-foreground text-stone-50;
   font-size: 1rem;
   min-height: 100dvh;
   display: flex;

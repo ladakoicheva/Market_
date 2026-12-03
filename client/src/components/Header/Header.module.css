@@ -1,0 +1,24 @@
+@reference "../../index.css";
+
+.header {
+  @apply bg-foreground  flex items-center justify-between p-2 ;
+  
+}
+
+.searchBar{
+  @apply flex items-center gap-2 flex-1 m-3 relative
+}
+
+
+.searchIcon{
+@apply absolute left-0.5
+}
+
+
+.userPanel{
+  @apply flex items-center gap-2 
+}
+
+.userPanelItem{
+  @apply flex gap-1.5 transition-colors hover:bg-mist-500 p-1 rounded-xl
+}
