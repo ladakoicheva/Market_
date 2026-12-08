@@ -2,6 +2,8 @@ import { apiRequest } from "./apiRequest";
 import type { complaint } from "./types";
 import { baseUrl } from "../config";
 import { complaintStatusE } from "./types";
+import type { ComplaintMessage } from "@/features/complaints/types";
+
 
 const reqLink = `${baseUrl}/complaints`;
 
@@ -20,6 +22,22 @@ export const createComplaint = async (complaint: Pick<complaint, "text" | "userI
   return data;
 }
 
+export const getChatClient = async (complaintID: number) => {
+  
+  const id = String(complaintID)
+  const data = await apiRequest<ComplaintMessage[]>({ url: 'messages/'+id, method: 'GET', baseUrl: reqLink });
+
+  return data;
+}
+
+export const sendMessageClient = async (message:ComplaintMessage) => {
+
+  
+  const data = await apiRequest<ComplaintMessage,ComplaintMessage>({ url:'messages', method: 'POST', baseUrl: reqLink ,body:message});
+
+  return data;
+}
+
 
 //!all
 export const getComplaints = async () => {
@@ -28,3 +46,6 @@ export const getComplaints = async () => {
   return data;
 }
 
+
+// { message, complaintID, userID, date, isAdmin }
+// router.get('/messages/:complaintID', getMessagesClient);

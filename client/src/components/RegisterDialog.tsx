@@ -3,17 +3,15 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
-  DialogTitle,
-
 } from "@/components/ui/dialog";
 import { useState } from "react";
-import SignInForm from "./SignInForm/SignInForm";
 import SignUpForm from "./SignUpForm/SignUpForm";
 import { Button } from "./ui/button";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { logoutUserData } from "@/features/user/userSlice";
 import { ModeType } from "@/features/user/types";
-import { changeModeSignIn,changeModeSignUp } from "@/features/user/userSlice";
+import { changeModeSignIn, changeModeSignUp } from "@/features/user/userSlice";
+import LoginForm from "./SignInForm/LoginForm";
 
 
 export default function Modal() {
@@ -40,22 +38,13 @@ export default function Modal() {
       </Button>
     <DialogContent>
     <DialogHeader>
-          <DialogTitle>Welcome</DialogTitle>
+       
           {isSignIn?
-            <SignInForm closeModal={closeModal} />
+            // <SignInForm closeModal={closeModal} />
+            <LoginForm closeModal={closeModal} />
             : <SignUpForm closeModal={closeModal} />
           }
-      <DialogDescription>
-           {isSignIn ? (
-              <div>
-                Do not have an Account? <span onClick={changeMode}>Sign Up</span>
-              </div>
-            ) : (
-              <div>
-                Already have an Account? <span onClick={changeMode}>Sign In</span>
-              </div>
-            )}
-      </DialogDescription>
+     
     </DialogHeader>
   </DialogContent>
 </Dialog>

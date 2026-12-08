@@ -18,12 +18,11 @@ import Modal from './components/RegisterDialog';
 
 
 
+
 function App() {
 
 
-  // const openModal = () => setIsModalOpen(true);
-  // const closeModal = () => setIsModalOpen(false);
-  // const dispatch = useAppDispatch();
+  const {user} = useAppSelector((s)=>s.user)
   const { isLoadingApp } = useAppSelector((s) => s.user);
   
 
@@ -32,6 +31,12 @@ function App() {
       {isLoadingApp && <Loader />}
         <Auth />
       <SyncCateg />
+      {/* <div className='fixed bottom-10 right-10 w-1/5 z-30 bg-amber-700'>
+        <
+        <ChatIcon />
+      </div>
+     */}
+      {/* {user && <MessageScrollerDemo />} */}
       
       <Header>
         <Modal/>
@@ -49,7 +54,7 @@ function App() {
         <Route path='/history/:id' element={<HistoryItemPage />} />
         <Route path='/me' element={<UserProfile />} />
         <Route path='/admin' element={<AdminPage/>}></Route>
-        
+        <Route path='/admin/:id' element={<AdminPage/>}></Route>
         </Routes>
       
     </BrowserRouter>

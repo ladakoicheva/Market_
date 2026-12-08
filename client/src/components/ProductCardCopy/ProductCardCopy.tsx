@@ -1,11 +1,10 @@
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import type { productI } from "../../features/product/types"
-import { Link } from "react-router"
-import { Trash2 } from "lucide-react"
-import { formatPrice } from "../../helpers/formatPrice"
-import Image from "../Image/Image"
-import styles from "./ProductCardCopy.module.css"
+import { Button } from "@/components/ui/button";
+import type { productI } from "../../features/product/types";
+import { Link } from "react-router";
+import { Trash2 } from "lucide-react";
+import { formatPrice } from "../../helpers/formatPrice";
+import Image from "../Image/Image";
+import styles from "./ProductCardCopy.module.css";
 import {
   Card,
   CardAction,
@@ -14,7 +13,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useAppSelector } from "@/redux/hooks"
+import { useAppSelector } from "@/redux/hooks";
+import InStock from "../InStock/InStock";
 
 type Props = {
   product: productI
@@ -40,12 +40,7 @@ export default function ProductCardCopy({ product, deleteItem }: Props) {
         </div>
         <CardHeader>
           <CardAction>
-            <Badge
-              variant="outline"
-              className={product.inStock ? styles.inStockBadge : styles.outOfStockBadge}
-            >
-              {product.inStock ? "In Stock" : "Out Of Stock"}
-            </Badge>
+            <InStock inStock={product.inStock} />
           </CardAction>
           <CardTitle>{product.name}</CardTitle>
           <CardDescription className={styles.description}>

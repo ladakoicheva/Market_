@@ -34,7 +34,7 @@ const resetStateLogout = (dispatch: AppDispatch ) => {
   dispatch(changeUserData(null));
   dispatch(resetUserProducts());
   dispatch(updateGetComplaints([]));
-  localStorage.removeItem('token');
+
 
 }
 
@@ -126,7 +126,7 @@ export const logoutUserData = createAsyncThunk<
     if (!res.ok) return rejectWithValue(res);
 
     resetStateLogout(dispatch)
-   
+    localStorage.removeItem('token');
 
   
     return getSuccessReq(null);

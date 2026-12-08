@@ -13,7 +13,7 @@ export default function Image({ id, type, className }:props) {
   const src = isError ? '/noImg.jpg' : rightImg
   return (
     
-    <div><img src={src} alt="img" className={className} onError={()=>setIsError(true)} /></div>
+    <div className='flex justify-center'><img src={src} alt="img" className={className} onError={()=>setIsError(true)} /></div>
    
   )
 }

@@ -1,0 +1,29 @@
+@reference "../../index.css";
+
+
+.wrap{
+  @apply w-full p-6 flex  gap-8 max-md:flex-col
+}
+
+.productInfo img{
+  @apply rounded-xl 
+}
+
+.productInfoItem{
+  @apply flex flex-col flex-1 gap-6 
+}
+.productInfoItem h1{
+  @apply text-3xl font-semibold
+}
+
+.productInfoItem h2 {
+  @apply text-2xl font-medium
+}
+
+.category{
+  @apply flex justify-between items-baseline
+}
+
+.productOptions{
+  @apply flex items-baseline justify-between
+}

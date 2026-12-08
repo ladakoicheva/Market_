@@ -1,10 +1,10 @@
 import { complaintStatusE } from "../api/types";
 
 
-export const STATUS_OPTIONS: { status: complaintStatusE; label: string }[] = [
-  { status: complaintStatusE.NEW, label: "NEW" },
-  { status: complaintStatusE.IN_PROGRESS, label: "IN PROGRESS" },
-  { status: complaintStatusE.DONE, label: "DONE" },
+export const STATUS_OPTIONS: { status: complaintStatusE; label: string; color:string }[] = [
+  { status: complaintStatusE.NEW, label: "NEW" ,color:'green'},
+  { status: complaintStatusE.IN_PROGRESS, label: "IN PROGRESS", color: 'yellow' },
+  { status: complaintStatusE.DONE, label: "DONE", color: 'red'},
 
 ];
 

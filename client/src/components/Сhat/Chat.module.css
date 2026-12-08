@@ -1,0 +1,24 @@
+@reference "../../index.css";
+
+ .chat{
+  @apply flex flex-col w-full bg-green-700  rounded-xl  absolute bottom-20 right-0  overflow-auto;
+  background: red;
+ }
+
+ .userP {
+  @apply bg-amber-800  w-full h-10 flex items-center justify-center rounded-xl
+ }
+
+
+ .messages {
+    @apply bg-amber-300 h-50 overflow-scroll flex flex-col items-end p-2 gap-2
+ }
+
+    .messages li{
+      @apply p-2 bg-amber-600 rounded-2xl
+    }
+
+
+.messagesInput{
+      @apply bg-green-400 h-10 flex items-center justify-center rounded-xl
+ }

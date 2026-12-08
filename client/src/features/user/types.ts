@@ -17,7 +17,6 @@ export interface stateI{
 }
 
 export enum UserRole {
-  USER = 'user',
   ADMIN = 'admin',
   CLIENT = 'client',
   SELLER = 'seller'

@@ -54,6 +54,7 @@ export const getComplaintsDB = async () => {
     FROM complaints
     JOIN users ON complaints.userID = users.id
     JOIN products ON complaints.productID = products.id
+    ORDER BY id ASC
     `
   )
   return getSuccessReq(result)

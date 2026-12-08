@@ -21,7 +21,11 @@ export type complaint = {
   id: number,
   userID: number,
   productID: number,
-  status:complaintStatusE
+  status: complaintStatusE,
+  user: {
+    email: string,
+    id:string
+  }
 }
 export enum complaintStatusE{
   NEW = "NEW",

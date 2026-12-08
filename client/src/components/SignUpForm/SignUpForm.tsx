@@ -1,17 +1,38 @@
-import { Formik, Form, Field, ErrorMessage } from "formik";
-import Button from "../Button/Button";
+import { Formik, Form } from "formik";
+import { cn } from "cn";
+import { Button } from "@/components/ui/button";
 import schema from "./schema";
 import { useAppDispatch } from "../../redux/hooks";
 import { registerUserData } from "../../features/user/userSlice";
 import type { SignUpValuesI } from "./types";
+import { changeModeSignIn } from "../../features/user/userSlice";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 
-type Props = {
+interface Props extends React.ComponentProps<"div"> {
   closeModal: () => void;
-};
+}
 
 
 
-export default function SignUpForm({ closeModal }: Props) {
+export default function SignUpForm({
+  className,
+  closeModal,
+  ...props
+}: Props ) {
   const dispatch = useAppDispatch();
 
   const initialValues: SignUpValuesI = {
@@ -36,66 +57,78 @@ export default function SignUpForm({ closeModal }: Props) {
       validationSchema={schema}
       onSubmit={registerUser}
     >
-      {({ errors, touched, handleSubmit }) => (
-        <Form>
-          <label htmlFor="email">Email</label>
-          <div>
-            <Field id="email" type="email" name="email" placeholder="Email" aria-invalid={touched.email && !!errors.email}/>
-          </div>
-          {touched.email && errors.email && (
-            <div>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="10" fill="#ff4d4d" />
-                <path d="M12 7V13" stroke="white" stroke-width="2" stroke-linecap="round" />
-                <circle cx="12" cy="16" r="1" fill="white" />
-              </svg>
-              <ErrorMessage name="email" />
-            </div>
-          )}
-
-          <label htmlFor="password">Password</label>
-          <div>
-            <Field
-              aria-invalid={touched.password && !!errors.password}
-              id="password"
-              type="password"
-              name="password"
-              placeholder="Password" />
-          </div>
-          {touched.password && errors.password && (
-            <div>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="10" fill="#ff4d4d" />
-                <path d="M12 7V13" stroke="white" stroke-width="2" stroke-linecap="round" />
-                <circle cx="12" cy="16" r="1" fill="white" />
-              </svg>
-              <ErrorMessage name="password" />
-            </div>
-          )}
-
-          <label htmlFor="confirmPassword">Confirm Password</label>
-          <div>
-            <Field id="confirmPassword" type="password" name="confirmPassword" placeholder="Confirm"
-              aria-invalid={touched.confirmPassword && !!errors.confirmPassword} />
-          </div>
-          {touched.confirmPassword && errors.confirmPassword && (
-            <div>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="10" fill="#ff4d4d" />
-                <path d="M12 7V13" stroke="white" stroke-width="2" stroke-linecap="round" />
-                <circle cx="12" cy="16" r="1" fill="white" />
-              </svg>
-              <ErrorMessage name="confirmPassword" />
-            </div>
-          )}
-
-          <Button
-            onClick={handleSubmit}
-            text="Sign Up"
-            isAsync={true}
-          />
-        </Form>
-      )}
+    {({ errors, touched, getFieldProps }) => (
+    <div className={cn("flex flex-col gap-6", className)} {...props}>
+      <Card>
+        <CardHeader className="text-center">
+          <CardTitle className="text-xl">Create your Account</CardTitle>
+        
+        </CardHeader>
+        <CardContent>
+          <Form noValidate>
+            <FieldGroup>
+             
+              <Field data-invalid={Boolean(touched.email && errors.email)}>
+                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <Input
+                  {...getFieldProps("email")}
+                  id="email"
+                  type="email"
+                  placeholder="m@example.com"
+                  aria-invalid={Boolean(touched.email && errors.email)}
+                />
+                <FieldError>
+                  {touched.email ? errors.email : undefined}
+                </FieldError>
+              </Field>
+              <Field data-invalid={Boolean(touched.password && errors.password)}>
+                <div className="flex items-center">
+                  <FieldLabel htmlFor="password">Password</FieldLabel>
+                </div>
+                <Input
+                  {...getFieldProps("password")}
+                  id="password"
+                  type="password"
+                  placeholder="password"
+                  aria-invalid={Boolean(touched.password && errors.password)}
+                />
+                <FieldError>
+                  {touched.password ? errors.password : undefined}
+                </FieldError>
+                  </Field>
+                    <Field data-invalid={Boolean(touched.confirmPassword && errors.confirmPassword)}>
+                <div className="flex items-center">
+                  <FieldLabel htmlFor="password">Confirm Password</FieldLabel>
+                </div>
+                <Input
+                  {...getFieldProps("confirmPassword")}
+                  id="confirmPassword"
+                  type="confirmPassword"
+                  placeholder="confirm password"
+                  aria-invalid={Boolean(touched.confirmPassword && errors.confirmPassword)}
+                />
+                <FieldError>
+                  {touched.confirmPassword ? errors.confirmPassword : undefined}
+                </FieldError>
+              </Field>
+              <Field>
+              
+                <Button type="submit">Sign Up</Button>
+                <FieldDescription className="text-center">
+                  Already have an account? <span onClick={()=>dispatch(changeModeSignIn())}>Sign in</span>
+                </FieldDescription>
+              </Field>
+            </FieldGroup>
+          </Form>
+        </CardContent>
+      </Card>
+      <FieldDescription className="px-6 text-center">
+        By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
+        and <a href="#">Privacy Policy</a>.
+      </FieldDescription>
+        </div>
+        
+         )}
     </Formik>
   );
 }

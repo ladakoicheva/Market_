@@ -47,7 +47,7 @@ export default function ProductForm() {
       // validationSchema={schema}
       onSubmit={sendData}
     >
-      {({ errors, touched, handleSubmit, handleChange, values,setFieldValue }) => (
+      {({ errors, touched, handleSubmit, values,setFieldValue }) => (
         
         <Form>
 
@@ -80,7 +80,7 @@ export default function ProductForm() {
 
           <label htmlFor="category">Category</label>
           <div>
-            <CategorySelect onChange={handleChange} value={values.category } />
+            <CategorySelect onChange={(value) => setFieldValue("category", value)} value={values.category} />
           </div>
           
           {touched.category && errors.category && (

@@ -1,4 +1,4 @@
-import { useState } from "react";
+
 import style from './AllProductPage.module.css'
 import {  useMemo } from "react";
 import { useProducts } from "../../hooks/useProducts/useProducts";
@@ -7,8 +7,6 @@ import ShowMoreButton from "../../components/ShowMoreButton/ShowMoreButton";
 import { getAllProducts } from "../../api/products";
 import { getAllProductsForSearch } from "../../api/search";
 import type { productI } from "../../features/product/types";
-import FilterIcon from "../../icons/FilterIcon";
-import FilterModal from "../../components/FilterModal/FilterModal";
 import ProductCardCopy from "@/components/ProductCardCopy/ProductCardCopy";
 
 
@@ -16,7 +14,6 @@ import ProductCardCopy from "@/components/ProductCardCopy/ProductCardCopy";
 export default function AllProductPage() {
 
   
-  const [isModalOpen, setIsModalOpen] = useState(false);
   // const [search, setSearch] = useState('');
  
 

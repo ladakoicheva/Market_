@@ -2,9 +2,10 @@
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import Loader from '../../components/Loader/Loader';
 import { useMemo } from 'react';
-import ProductCard from '../../components/ProductCard/ProductCard';
+import ProductCardCopy from '@/components/ProductCardCopy/ProductCardCopy';
 import { AuthHock } from '../../hocks/AuthHock';
 import { deleteProductOneData } from '../../features/product/productSlice';
+import style from '../AllProductPage/AllProductPage.module.css'
 
 
  function MyProductsPage() {
@@ -17,14 +18,14 @@ import { deleteProductOneData } from '../../features/product/productSlice';
    }
 
   const cards = useMemo(() => {
-    return products.map((p) => <ProductCard product={p} key={p.id} deleteItem={()=>deleteProduct(p.id)} />)
+    return products.map((p) => <ProductCardCopy product={p} key={p.id} deleteItem={()=>deleteProduct(p.id)} />)
   },[products])
   if (isLoadingApp) return <Loader />
   
 if(products.length <= 0) return  <h1>No products</h1>
  
   return (
-    <>  <div>
+    <>  <div className={style.grid_template}>
       {cards  }
     </div>
     </>

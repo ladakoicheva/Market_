@@ -22,7 +22,7 @@ export const socketConnection = (getState: () => RootState, dispatch: AppDispatc
     console.log('accepted and sent  message to admin ')
   })
 
-  socket.on('sendStatusChange', (message: { status: complaintStatusE, id: number }) => {
+  socket.on('sendStatusChange', (message: { status: complaintStatusE, complaintID: number }) => {
     console.log(message)
     dispatch(updateStatusChange(message))
   })

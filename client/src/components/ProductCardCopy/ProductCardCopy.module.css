@@ -28,13 +28,6 @@
   @apply text-stone-300;
 }
 
-.inStockBadge {
-  @apply border-transparent bg-green-600 text-white;
-}
-
-.outOfStockBadge {
-  @apply border-transparent bg-red-600 text-white;
-}
 
 .footer {
   @apply bg-neutral-800;

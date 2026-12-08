@@ -1,3 +1,5 @@
+import { Badge } from "../ui/badge";
+import styles from "./InStock.module.css"
 
 type Props = {
   inStock: boolean;
@@ -5,8 +7,11 @@ type Props = {
 
 export default function InStock({ inStock }: Props) {
   return (
-    <h2>
-      {inStock ? "in Stock" : "Out of stock"}
-    </h2>
+    <Badge
+      variant="outline"
+      className={inStock ? styles.inStockBadge : styles.outOfStockBadge}
+        >
+      {inStock ? "In Stock" : "Out Of Stock"}
+    </Badge>
   );
 }
