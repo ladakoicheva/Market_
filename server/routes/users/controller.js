@@ -6,6 +6,8 @@ import { getUserDB } from "../../dbSQL/models/users.js";
 import { createUserDB } from "../../dbSQL/models/users.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import { createError } from "../../utils/createError.js";
+import { getUserByIdDB } from "../../dbSQL/models/users.js";
+
 
 
 
@@ -68,3 +70,12 @@ export const getUser = asyncHandler(async (req, res) => {
 
   return res.status(200).json(getSuccessReq(data));
 });
+
+
+export const getIsAdmin= async(id) => {
+  const user = await getUserByIdDB(id);
+  console.log(user)
+  return user.role == "admin";
+
+
+};

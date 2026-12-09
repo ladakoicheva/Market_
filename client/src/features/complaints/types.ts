@@ -9,7 +9,10 @@ export interface ComplaintsStateI {
       [UserRole.SELLER]: ComplaintMessage[],
       [UserRole.ADMIN]: ComplaintMessage[]
     }
-  }
+  },
+  complaintID: number,
+  email: string,
+  isOpen:boolean
 
 }
 

@@ -22,3 +22,7 @@
 .messagesInput{
       @apply bg-green-400 h-10 flex items-center justify-center rounded-xl
  }
+
+ .message{
+   scroll-behavior: smooth;
+ }

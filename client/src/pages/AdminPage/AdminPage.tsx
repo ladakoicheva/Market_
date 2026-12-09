@@ -1,5 +1,5 @@
 import { STATUS_OPTIONS } from '@/helpers/statusOptions';
-import { useAppSelector } from '../../redux/hooks';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { DataTable } from '@/components/DataTable/DataTable';
 import { createColumnHelper } from "@tanstack/react-table";
 import type { complaint } from "@/api/types";
@@ -7,25 +7,18 @@ import type { DataTableFeatures } from '@/components/DataTable/data-table-featur
 import { changeStatusComplaint } from '@/api/complaints';
 import { MessageCircle } from "lucide-react";
 import type React from 'react';
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
-import { MessageScrollerDemo } from '@/components/Сhat/Chat';
-
+import { openChat } from '@/features/complaints/complaintsSlice';
 
 export default function AdminPage() {
   const complaints = useAppSelector((state) => state.complaints.complaints);
   const columnHelper = createColumnHelper<DataTableFeatures, complaint>();
-  const [openChat, setOpenChat] = useState(false);
-  const navigate = useNavigate();
-  const { id } = useParams();
-  
-  
-  const complaint = complaints.find((item) => String(item.id) === id);
-  const email = complaint?.user?.email;
+  const dispatch = useAppDispatch();
 
 
 
-  console.log(email)
+  //email,id,isOpen
+
+
 
   const columns = columnHelper.columns([
     columnHelper.accessor("id", { header: "number" }),
@@ -64,9 +57,9 @@ export default function AdminPage() {
       header: "chat",
       cell: ({ row }) => (
         <button onClick={() => {
-        
-          navigate('/admin/' + row.original.id  )
-          setOpenChat(true)
+          const item = complaints.find((item) => item.id === row.original.id);
+          const email = item?.user.email ?? ""
+          dispatch(openChat({complaintID:row.original.id,email,isOpen:true}))
         }
         }>
 
@@ -82,8 +75,7 @@ export default function AdminPage() {
 
   return (
     <div>
-      {/* {isStatusChange && <ChangeStatusModal />} */}
-      {openChat && <MessageScrollerDemo id={+id!} userEmail={email} onClose={() => setOpenChat(false)} />}
+      
       <h1>Admin Panel</h1>
       <div className="container mx-auto py-10">
         <DataTable columns={columns} data={complaints} />

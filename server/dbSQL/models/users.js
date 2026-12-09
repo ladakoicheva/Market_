@@ -13,6 +13,14 @@ export const getUserDB = async (email) => {
 }
 
 
+export const getUserByIdDB = async (id) => {
+  const [[user]] = await DB.execute(
+    `SELECT * FROM users WHERE id = ? LIMIT 1`,
+    [id]
+  );
+
+  return user;
+}
 
 
 

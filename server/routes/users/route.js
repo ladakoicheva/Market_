@@ -4,6 +4,7 @@ import { authValidate } from "../../middlewares/userDataValidation.js";
 import { checkCredentials } from "../../middlewares/checkUserDb.js";
 import { registerUser, loginUser, logout, getUser} from '../users/controller.js';
 import { getUserProducts } from "../products/controller.js";
+import { validateUserDataLogin } from "../../validation/authValidationSchema.js";
 
 const userRouter = Router();
 

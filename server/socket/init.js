@@ -1,5 +1,6 @@
-import { Server } from 'socket.io'
-import { FRONTEND_URL } from '../config.js'
+import { Server } from 'socket.io';
+import { FRONTEND_URL } from '../config.js';
+import { getIsAdmin } from '../routes/users/controller.js';
 
 export const admins = {
 };
@@ -17,7 +18,7 @@ export const socketInitialization = (server) => {
     })
   }
 
-
+ 
   const sendAllAdminsComplaint = sendAllAdmins('sendAllAdminsComplaint')
   const sendStatusChange = sendAllAdmins('sendStatusChange')
 
@@ -25,15 +26,21 @@ export const socketInitialization = (server) => {
 
   io.on('connection', (socket) => {
     console.log('admin connected')
-    socket.on('connectAdmin', (userID) => {
-      admins[userID] = socket.id;
+    let isAdmin = false;
+
+    socket.on('connectAdmin', async(userID) => {
+      isAdmin = await getIsAdmin(userID)
+      
+      if (isAdmin) admins[userID] = socket.id;
 
       setTimeout(() => {
         delete admins[userID]
+        isAdmin = false
       }, 100000000) // 12 hours
 
     })
 
+   
 
     socket.on('message', () => {
       console.log('message')
@@ -49,6 +56,7 @@ export const socketInitialization = (server) => {
 
   return {
     sendAllAdminsComplaint,
-    sendStatusChange
+    sendStatusChange,
+  
   }
 }

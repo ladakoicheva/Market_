@@ -15,34 +15,31 @@ import HistoryItemPage from './pages/HistoryItemPage/HistoryItemPage';
 import ProductItemPage from './pages/ProductItemPage/ProductItemPage';
 import AdminPage from './pages/AdminPage/AdminPage';
 import Modal from './components/RegisterDialog';
-
+import { MessageScrollerDemo } from './components/Сhat/Chat';
 
 
 
 function App() {
 
 
-  const {user} = useAppSelector((s)=>s.user)
-  const { isLoadingApp } = useAppSelector((s) => s.user);
   
+  const { isLoadingApp } = useAppSelector((s) => s.user);
+  const {isOpen}= useAppSelector((s)=>s.complaints)
 
   return (
     <BrowserRouter>
       {isLoadingApp && <Loader />}
         <Auth />
       <SyncCateg />
-      {/* <div className='fixed bottom-10 right-10 w-1/5 z-30 bg-amber-700'>
-        <
-        <ChatIcon />
-      </div>
-     */}
-      {/* {user && <MessageScrollerDemo />} */}
       
-      <Header>
-        <Modal/>
+      {isOpen && <MessageScrollerDemo  />}
+
+      
+        <Header>
+         <Modal/>
         </Header>
       
-
+       
       <Routes>
         <Route path='/products/:categ' element={<CategProductPage />} />
         <Route path='/productItem/:id' element={<ProductItemPage/> } />

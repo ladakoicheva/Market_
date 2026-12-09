@@ -34,36 +34,33 @@ import {
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react";
+import useDragDrop from "@/hooks/useDragDrop";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { createComplaintMessage } from "@/features/complaints/complaintsSlice";
+import { closeChat } from "@/features/complaints/complaintsSlice";
 
+// type props = {
+//   id: number,
+//   userEmail: string | undefined,
+//   onClose: () => void,
+// }
 
-type props = {
-  id: number,
-  userEmail: string | undefined,
-  onClose: () => void,
-}
-
-export function MessageScrollerDemo({ id, userEmail, onClose }: props) {
+export function MessageScrollerDemo() {
 
   const dispatch = useAppDispatch();
-  const { messages } = useAppSelector((s) => s.complaints);
+  const { messages, complaintID, email } = useAppSelector((s) => s.complaints);
   const { user } = useAppSelector((s) => s.user);
   const [message, setMessage] = useState('')
-
-
-
-  const msgData = Object.values(messages[id]?.client ?? []);
-
-
+  const msgData = Object.values(messages[complaintID]?.client ?? []);
+  const close = () => dispatch(closeChat())
   const sendMessage = () => {
-    
+
     if (!user || message.trim() == "") return
 
     dispatch(createComplaintMessage({
       message,
-      complaintID: id,
+      complaintID,
       userID: user?.id,
       date: Date.now(),
       isAdmin: false
@@ -72,15 +69,6 @@ export function MessageScrollerDemo({ id, userEmail, onClose }: props) {
     setMessage('')
   }
 
-  
-
-
-  console.log(msgData)
-
-  useEffect(() => {
-    if (!user) return
-    dispatch(getComplaintsMessages(id));
-  }, [user,id])
 
   const mesageItem = useMemo(() => {
     return msgData.map((m, index) => {
@@ -91,19 +79,28 @@ export function MessageScrollerDemo({ id, userEmail, onClose }: props) {
         </MessageScrollerItem>
       )
     })
-  }, [messages, id])
+  }, [messages, complaintID])
+
+
+  const {dragElemRef,onMouseDown} = useDragDrop()
+
+  useEffect(() => {
+    if (!user) return
+    dispatch(getComplaintsMessages(complaintID));
+  }, [user, complaintID])
+
 
 
   return (
     <MessageScrollerProvider>
-      <div className="fixed z-10 bottom-2 right-10 flex flex-col gap-4">
+      <div className="fixed z-10 bottom-2 right-10 flex flex-col gap-4"  onPointerDown={onMouseDown}  >
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="flex items-center justify-between">
             <div >
-              <CardTitle>Complaint # {id}</CardTitle>
-              <CardDescription>{userEmail}</CardDescription>
+              <CardTitle>Complaint # {complaintID}</CardTitle>
+              <CardDescription>{email}</CardDescription>
             </div>
-            <Button type="button" variant="ghost" size="icon" aria-label="Close chat" onClick={onClose}>
+            <Button type="button" variant="ghost" size="icon" aria-label="Close chat" onClick={close}>
               <XIcon />
             </Button>
           </CardHeader>
@@ -119,10 +116,10 @@ export function MessageScrollerDemo({ id, userEmail, onClose }: props) {
               </Empty>
             ) : (
               <MessageScroller>
-                <MessageScrollerViewport >
-                    <MessageScrollerContent
-                    
-                    className="p-(--card-spacing)"
+                <MessageScrollerViewport className="message" >
+                  <MessageScrollerContent
+
+                    className="p-(--card-spacing) "
                   >
                     {mesageItem}
                   </MessageScrollerContent >

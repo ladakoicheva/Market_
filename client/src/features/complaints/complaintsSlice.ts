@@ -9,6 +9,7 @@ import type { ComplaintMessage } from "./types";
 import { getChatClient } from "../../api/complaints";
 import { sendMessageClient } from "../../api/complaints";
 
+// id,email,isOpen
 
 const initialState: ComplaintsStateI = {
   complaints: [],
@@ -17,6 +18,9 @@ const initialState: ComplaintsStateI = {
     //   client : [], seller : [], admin : []
     // }
   },
+  complaintID: 0,
+  email: '',
+  isOpen:false,
 };
 
 // export enum UserRole {
@@ -30,6 +34,16 @@ const complaintsSlice = createSlice({
   name: "complaints",
   initialState,
   reducers: {
+    closeChat: (state) => {
+      state.complaintID = 0;
+      state.email = '';
+      state.isOpen = false
+    },
+    openChat: (state, action: PayloadAction<{complaintID:number,email:string,isOpen:boolean}>) => {
+      state.complaintID = action.payload.complaintID;
+      state.email = action.payload.email;
+      state.isOpen = true
+    },
 
     updateCreateComplaint: (state, action: PayloadAction<complaint>) => {
       state.complaints.push(action.payload);
@@ -46,7 +60,7 @@ const complaintsSlice = createSlice({
     },
 
 
-    updateMessages: (state, action: PayloadAction<{ id: number, role: UserRole, messages: ComplaintMessage[]|ComplaintMessage }>) => {
+    updateMessages: (state, action: PayloadAction<{ id: number, role: UserRole, messages: ComplaintMessage[] | ComplaintMessage }>) => {
       const { id, role, messages } = action.payload;
       state.messages[id] ??= {
         [UserRole.ADMIN]: [],
@@ -57,7 +71,7 @@ const complaintsSlice = createSlice({
       if (Array.isArray(messages)) {
         state.messages[id][role] = messages;
       } else {
-        state.messages[id][role].push(messages); 
+        state.messages[id][role].push(messages);
       }
     }
 
@@ -75,7 +89,7 @@ export const createComplaintMessage = createAsyncThunk<
   if (!res.ok) {
     rejectWithValue(getErrorReq(res.e))
   } else {
-    dispatch(updateMessages({ id:message.complaintID, role: UserRole.CLIENT, messages: res.data }))
+    dispatch(updateMessages({ id: message.complaintID, role: UserRole.CLIENT, messages: res.data }))
   };
 
 })
@@ -133,5 +147,7 @@ export const {
   updateStatusChange,
   updateCreateComplaint,
   updateGetComplaints,
-  updateMessages
+  updateMessages,
+  openChat,
+  closeChat,
 } = complaintsSlice.actions;
