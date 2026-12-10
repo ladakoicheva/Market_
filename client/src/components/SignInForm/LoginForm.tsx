@@ -2,7 +2,7 @@ import { cn } from "cn"
 import { Formik, Form, type FormikHelpers } from "formik";
 import { Button } from "@/components/ui/button";
 import schema from "./schema";
-import { loginUserData } from "../../features/user/userSlice";
+import { loginUserData } from "../../redux/user/userSlice";
 import { useAppDispatch } from "../../redux/hooks";
 import { useState } from "react";
 import type { SignInValues } from "./types";
@@ -21,7 +21,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { changeModeSignUp } from "../../features/user/userSlice";
+import { changeModeSignUp } from "../../redux/user/userSlice";
 
 
 interface Props extends React.ComponentProps<"div"> {

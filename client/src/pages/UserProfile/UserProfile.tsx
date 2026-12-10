@@ -1,7 +1,7 @@
-import { AuthHock } from "../../hocks/AuthHock";
+import { AuthHock } from "../../HOC/AuthHock";
 import { Link } from "react-router";
 import { useAppSelector } from "../../redux/hooks";
-import { UserRole } from "../../features/user/types";
+import { UserRole } from "../../redux/user/types";
 
 
 

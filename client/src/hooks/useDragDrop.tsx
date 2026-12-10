@@ -9,11 +9,8 @@ export default function useDragDrop() {
 
 
 
-  const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-
-
+  const onMouseDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragElemRef.current = e.currentTarget;
-
     const rect = dragElemRef.current.getBoundingClientRect();
 
     coordRef.current = {
@@ -25,7 +22,6 @@ export default function useDragDrop() {
       y: rect.top,
     }
 
-    console.log(coordRef.current);
 
     setIsDraggable(true);
 
@@ -92,7 +88,7 @@ export default function useDragDrop() {
 
   return (
     {
-      dragElemRef,
+  
       onMouseDown,
 
     }

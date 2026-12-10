@@ -3,7 +3,7 @@ import Button from "../Button/Button";
 import { useState } from "react";
 import Switches from "../Switch";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { createProductOneData } from "../../features/product/productSlice";
+import { createProductOneData } from "../../redux/product/productSlice";
 import type { productFormValues } from "./types";
 import { useNavigate } from "react-router";
 import ErrorIcon from "../../icons/ErrorIcon";

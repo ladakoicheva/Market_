@@ -2,7 +2,7 @@ import { apiRequest } from "./apiRequest";
 import type { complaint } from "./types";
 import { baseUrl } from "../config";
 import { complaintStatusE } from "./types";
-import type { ComplaintMessage } from "@/features/complaints/types";
+import type { ComplaintMessage } from "@/redux/complaints/types";
 
 
 const reqLink = `${baseUrl}/complaints`;

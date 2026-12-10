@@ -4,8 +4,8 @@ import { Pencil } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { editProductOneData } from "@/features/product/productSlice";
-import type { productI } from "@/features/product/types";
+import { editProductOneData } from "@/redux/product/productSlice";
+import type { productI } from "@/redux/product/types";
 import { Input } from "../ui/input";
 
 import {

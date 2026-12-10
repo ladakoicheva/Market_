@@ -1,5 +1,5 @@
 import ProductForm from "../../components/ProductForm/ProductForm";
-import { AuthHock } from "../../hocks/AuthHock";
+import { AuthHock } from "../../HOC/AuthHock";
 
  function AddProductPage() {
   return (

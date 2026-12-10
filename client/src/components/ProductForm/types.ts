@@ -1,4 +1,4 @@
-import { type CategoriesE } from "../../features/product/types"
+import { type CategoriesE } from "../../redux/product/types"
 
 export interface productFormValues {
   image ? :File|null

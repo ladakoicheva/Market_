@@ -1,12 +1,12 @@
 import { io } from "socket.io-client";
-import { UserRole } from "../src/features/user/types";
-import { baseUrl } from "../src/config";
-import type { AppDispatch, RootState } from "../src/redux/store";
-import type { userI } from "../src/features/user/types";
-import { updateCreateComplaint } from "../src/features/complaints/complaintsSlice";
-import type { complaint } from "../src/api/types";
-import { complaintStatusE } from "../src/api/types";
-import { updateStatusChange } from "../src/features/complaints/complaintsSlice";
+import { UserRole } from "../redux/user/types";
+import { baseUrl } from "../config";
+import type { AppDispatch, RootState } from "../redux/store";
+import type { userI } from "../redux/user/types";
+import { updateCreateComplaint } from "../redux/complaints/complaintsSlice";
+import type { complaint } from "../api/types";
+import { complaintStatusE } from "../api/types";
+import { updateStatusChange } from "../redux/complaints/complaintsSlice";
 
 export const socketConnection = (getState: () => RootState, dispatch: AppDispatch, user: userI) => {
 
@@ -30,5 +30,7 @@ export const socketConnection = (getState: () => RootState, dispatch: AppDispatc
   socket.on('connect_error', (error) => {
     console.error('Ошибка подключения сокета:', error.message);
   });
+
+  return socket
 
 }

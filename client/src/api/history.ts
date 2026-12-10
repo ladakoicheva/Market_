@@ -1,6 +1,6 @@
 import { apiRequest } from "./apiRequest";
 import type { searchResult } from "./types";
-import type { historyI, newHistoryI } from "../features/history/types";
+import type { historyI, newHistoryI } from "../redux/history/types";
 import { baseUrl } from "../config";
 
 

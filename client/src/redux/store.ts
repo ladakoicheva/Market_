@@ -1,8 +1,8 @@
 import { configureStore } from "@reduxjs/toolkit";
-import userReduser from '../features/user/userSlice';
-import productReducer from '../features/product/productSlice';
-import searchReducer from "../features/search/search";
-import complaintsReducer from '../features/complaints/complaintsSlice';
+import userReduser from './user/userSlice';
+import productReducer from './product/productSlice';
+import searchReducer from "./search/search";
+import complaintsReducer from './complaints/complaintsSlice';
 
 export const store = configureStore({
   reducer: {

@@ -6,7 +6,7 @@ import Category from "@/components/Category/Categories";
 import ShowMoreButton from "../../components/ShowMoreButton/ShowMoreButton";
 import { getAllProducts } from "../../api/products";
 import { getAllProductsForSearch } from "../../api/search";
-import type { productI } from "../../features/product/types";
+import type { productI } from "../../redux/product/types";
 import ProductCardCopy from "@/components/ProductCardCopy/ProductCardCopy";
 
 

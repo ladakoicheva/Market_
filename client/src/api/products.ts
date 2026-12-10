@@ -1,6 +1,6 @@
-import type { productI } from "../features/product/types";
+import type { productI } from "../redux/product/types";
 import { apiRequest } from "./apiRequest";
-import type { category } from "../features/product/types";
+import type { category } from "../redux/product/types";
 import type { searchResult, typeResponseAPI } from "./types";
 import type { productFormValues } from "../components/ProductForm/types";
 import { uploadFile } from "./upload";

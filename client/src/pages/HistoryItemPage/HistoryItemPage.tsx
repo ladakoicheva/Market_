@@ -1,7 +1,7 @@
 import { useParams } from "react-router";
 import { getHistoryItem } from "../../api/history";
 import { useEffect, useMemo, useState } from "react";
-import type { productI } from "../../features/product/types";
+import type { productI } from "../../redux/product/types";
 import { timeStampToDateLocale } from "../../helpers/date";
 
  

@@ -62,6 +62,8 @@ export const getComplaintsDB = async () => {
 
 
 
+
+
 //  CREATE TABLE IF NOT EXISTS complaints(
 //    text VARCHAR(255) NOT NULL,
 //    id VARCHAR(255) NOT NULL,

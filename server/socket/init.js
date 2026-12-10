@@ -2,8 +2,8 @@ import { Server } from 'socket.io';
 import { FRONTEND_URL } from '../config.js';
 import { getIsAdmin } from '../routes/users/controller.js';
 
-export const admins = {
-};
+export const admins = {};
+export const clients = {};
 
 export const socketInitialization = (server) => {
   const io = new Server(server, {

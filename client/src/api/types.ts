@@ -1,4 +1,4 @@
-import type { productI } from "../features/product/types";
+import type { productI } from "../redux/product/types";
 
 export type typeReq = 'POST' | 'GET' | 'DELETE' | 'PATCH';
 export type typeResponseGood<A> = { ok: true; data: A };

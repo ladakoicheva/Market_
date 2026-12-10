@@ -3,8 +3,8 @@ import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import Loader from '../../components/Loader/Loader';
 import { useMemo } from 'react';
 import ProductCardCopy from '@/components/ProductCardCopy/ProductCardCopy';
-import { AuthHock } from '../../hocks/AuthHock';
-import { deleteProductOneData } from '../../features/product/productSlice';
+import { AuthHock } from '../../HOC/AuthHock';
+import { deleteProductOneData } from '../../redux/product/productSlice';
 import style from '../AllProductPage/AllProductPage.module.css'
 
 

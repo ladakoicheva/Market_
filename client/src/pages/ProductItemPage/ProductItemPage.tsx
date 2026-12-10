@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { getProductOne } from '../../api/products';
 import { useParams } from 'react-router';
-import type { productI } from '../../features/product/types';
+import type { productI } from '../../redux/product/types';
 import InStock from '../../components/InStock/InStock';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { formatPrice } from '../../helpers/formatPrice';
@@ -59,7 +59,7 @@ if(!item) return <div>...loading</div>
         <div className={style.productOptions}>
           <InStock inStock={item.inStock} />
           <div className='flex items-center gap-5 '>
-            {!isOwner && <Button
+            {!isOwner && user && <Button
               onClick={() => setIsComplaint(true)}
               className='p-2'
               variant='destructive' >

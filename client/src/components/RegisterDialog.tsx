@@ -8,9 +8,9 @@ import { useState } from "react";
 import SignUpForm from "./SignUpForm/SignUpForm";
 import { Button } from "./ui/button";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { logoutUserData } from "@/features/user/userSlice";
-import { ModeType } from "@/features/user/types";
-import { changeModeSignIn, changeModeSignUp } from "@/features/user/userSlice";
+import { logoutUserData } from "@/redux/user/userSlice";
+import { ModeType } from "@/redux/user/types";
+import { changeModeSignIn, changeModeSignUp } from "@/redux/user/userSlice";
 import LoginForm from "./SignInForm/LoginForm";
 
 

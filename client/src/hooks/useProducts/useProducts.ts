@@ -6,7 +6,7 @@ import type { props, stateI, ReturnI } from "./types";
 import { ActionTypes } from "./types";
 import { setUrlForProducts } from "./helpers";
 import { reducer } from './logic';
-import { deleteProductOneData } from "../../features/product/productSlice";
+import { deleteProductOneData } from "../../redux/product/productSlice";
 
 
 const limit = 10;

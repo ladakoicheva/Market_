@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import type { productI } from "../../features/product/types";
+import type { productI } from "../../redux/product/types";
 import { Link } from "react-router";
 import { Trash2 } from "lucide-react";
 import { formatPrice } from "../../helpers/formatPrice";

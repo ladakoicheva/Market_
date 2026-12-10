@@ -5,7 +5,7 @@ import gridStyles from '../AllProductPage/AllProductPage.module.css'
 import ShowMoreButton from '../../components/ShowMoreButton/ShowMoreButton';
 import { useParams } from 'react-router';
 import { useProducts } from '../../hooks/useProducts/useProducts';
-import type { productI } from '../../features/product/types';
+import type { productI } from '../../redux/product/types';
 import ProductCardCopy from '@/components/ProductCardCopy/ProductCardCopy';
 
 

@@ -16,7 +16,10 @@ const initialState: ComplaintsStateI = {
   messages: {
     // 'complainID': {
     //   client : [], seller : [], admin : []
-    // }
+    // },
+    // 'complainID2': {
+    //   client : [], seller : [], admin : []
+    // },
   },
   complaintID: 0,
   email: '',

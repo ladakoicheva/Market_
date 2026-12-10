@@ -1,8 +1,8 @@
-import { ModeType } from '../../features/user/types'
+import { ModeType } from '../../redux/user/types'
 import SignUpForm from '../SignUpForm/SignUpForm'
 import SignInForm from '../SignInForm/SignInForm'
 import { useAppDispatch ,useAppSelector} from '../../redux/hooks'
-import { changeModeSignUp,changeModeSignIn } from '../../features/user/userSlice'
+import { changeModeSignUp,changeModeSignIn } from '../../redux/user/userSlice'
 
 type props = {
   close: () => void 

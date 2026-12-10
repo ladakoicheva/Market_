@@ -3,7 +3,7 @@ import style from './Header.module.css'
 import type { ChangeEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
 import {  User} from 'lucide-react';
-import { setSearch } from '../../features/search/search';
+import { setSearch } from '../../redux/search/search';
 import { Input } from '../ui/input';
 import { Search } from "lucide-react";
 import Logo from '../ui/logo';

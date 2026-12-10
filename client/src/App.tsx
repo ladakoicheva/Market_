@@ -5,16 +5,17 @@ import Header from './components/Header/Header';
 import { useAppSelector } from './redux/hooks';
 import CategProductPage from './pages/CategProductPage/CategProductPage';
 import AddProductPage from './pages/AddProductPage/AddProductPage';
-import Auth from './features/user/Auth';
+import Auth from './redux/user/Auth';
 import Page404 from './pages/NotFoundPage/NotFoundPage';
 import MyProductsPage from './pages/MyProductsPage/MyProductsPage';
 import AllProductPage from './pages/AllProductPage/AllProductPage';
-import SyncCateg from './features/product/SyncCateg';
+import SyncCateg from './redux/product/SyncCateg';
 import History from './pages/History/History';
 import HistoryItemPage from './pages/HistoryItemPage/HistoryItemPage';
 import ProductItemPage from './pages/ProductItemPage/ProductItemPage';
 import AdminPage from './pages/AdminPage/AdminPage';
 import Modal from './components/RegisterDialog';
+import {SocketComponent} from './socket/SocketComponent'
 import { MessageScrollerDemo } from './components/Сhat/Chat';
 
 
@@ -52,7 +53,9 @@ function App() {
         <Route path='/me' element={<UserProfile />} />
         <Route path='/admin' element={<AdminPage/>}></Route>
         <Route path='/admin/:id' element={<AdminPage/>}></Route>
-        </Routes>
+      </Routes>
+      
+      <SocketComponent />
       
     </BrowserRouter>
   );

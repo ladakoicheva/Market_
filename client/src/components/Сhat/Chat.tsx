@@ -1,6 +1,5 @@
-"use client"
 import { Input } from "../ui/input";
-import { getComplaintsMessages } from "@/features/complaints/complaintsSlice";
+import { getComplaintsMessages } from "@/redux/complaints/complaintsSlice";
 import {
   ArrowUpIcon,
   MessageCircleDashedIcon,
@@ -37,23 +36,19 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import useDragDrop from "@/hooks/useDragDrop";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-import { createComplaintMessage } from "@/features/complaints/complaintsSlice";
-import { closeChat } from "@/features/complaints/complaintsSlice";
+import { createComplaintMessage } from "@/redux/complaints/complaintsSlice";
+import { closeChat } from "@/redux/complaints/complaintsSlice";
+import { UserRole } from "@/redux/user/types";
 
-// type props = {
-//   id: number,
-//   userEmail: string | undefined,
-//   onClose: () => void,
-// }
 
 export function MessageScrollerDemo() {
 
   const dispatch = useAppDispatch();
   const { messages, complaintID, email } = useAppSelector((s) => s.complaints);
   const { user } = useAppSelector((s) => s.user);
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState('');
   const msgData = Object.values(messages[complaintID]?.client ?? []);
-  const close = () => dispatch(closeChat())
+  const close = () => dispatch(closeChat());
   const sendMessage = () => {
 
     if (!user || message.trim() == "") return
@@ -63,7 +58,7 @@ export function MessageScrollerDemo() {
       complaintID,
       userID: user?.id,
       date: Date.now(),
-      isAdmin: false
+      isAdmin: user.role == UserRole.ADMIN
     }))
 
     setMessage('')
@@ -82,7 +77,7 @@ export function MessageScrollerDemo() {
   }, [messages, complaintID])
 
 
-  const {dragElemRef,onMouseDown} = useDragDrop()
+  const {onMouseDown} = useDragDrop()
 
   useEffect(() => {
     if (!user) return

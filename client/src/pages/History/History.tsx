@@ -1,9 +1,9 @@
 import { getAllHistory } from '../../api/history';
 import { useMemo } from 'react';
-import { AuthHock } from '../../hocks/AuthHock';
+import { AuthHock } from '../../HOC/AuthHock';
 import { useProducts } from '../../hooks/useProducts/useProducts';
 import { Link } from 'react-router';
-import type { historyI } from '../../features/history/types';
+import type { historyI } from '../../redux/history/types';
 
 
 function History() {

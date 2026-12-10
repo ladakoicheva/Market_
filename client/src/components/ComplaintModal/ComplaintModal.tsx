@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import type { productI } from '../../features/product/types';
+import type { productI } from '../../redux/product/types';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { createComplaintData } from '../../features/complaints/complaintsSlice';
+import { createComplaintData } from '../../redux/complaints/complaintsSlice';
 
 
 

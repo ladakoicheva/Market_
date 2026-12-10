@@ -3,9 +3,9 @@ import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import schema from "./schema";
 import { useAppDispatch } from "../../redux/hooks";
-import { registerUserData } from "../../features/user/userSlice";
+import { registerUserData } from "../../redux/user/userSlice";
 import type { SignUpValuesI } from "./types";
-import { changeModeSignIn } from "../../features/user/userSlice";
+import { changeModeSignIn } from "../../redux/user/userSlice";
 import {
   Card,
   CardContent,

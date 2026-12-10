@@ -7,7 +7,7 @@ import type { DataTableFeatures } from '@/components/DataTable/data-table-featur
 import { changeStatusComplaint } from '@/api/complaints';
 import { MessageCircle } from "lucide-react";
 import type React from 'react';
-import { openChat } from '@/features/complaints/complaintsSlice';
+import { openChat } from '@/redux/complaints/complaintsSlice';
 
 export default function AdminPage() {
   const complaints = useAppSelector((state) => state.complaints.complaints);

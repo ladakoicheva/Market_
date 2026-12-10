@@ -1,5 +1,5 @@
-import type { userI } from "../features/user/types";
-import type { productI } from "../features/product/types";
+import type { userI } from "../redux/user/types";
+import type { productI } from "../redux/product/types";
 import { apiRequest } from "./apiRequest";
 import type { SignInValues } from "../components/SignInForm/types";
 import type { SignUpValuesI } from "../components/SignUpForm/types";

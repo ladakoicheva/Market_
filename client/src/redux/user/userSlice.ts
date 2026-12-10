@@ -14,7 +14,7 @@ import type { SignUpValuesI } from "../../components/SignUpForm/types";
 import { updateGetComplaints } from "../complaints/complaintsSlice";
 import { getComplaintsData } from "../complaints/complaintsSlice";
 import { UserRole } from "./types";
-import { socketConnection } from '../../../socket/socket'
+import { socketConnection } from '../../socket/socket'
 import type { typeResponseBad, typeResponseGood } from "../../api/types";
 import { getErrorReq, getSuccessReq } from "../../helpers/responseHelpers";
 
@@ -29,7 +29,7 @@ const getUserData = (dispatch: AppDispatch, user: userI) => {
 
 }
 
-const resetStateLogout = (dispatch: AppDispatch ) => {
+const resetStateLogout = (dispatch: AppDispatch) => {
 
   dispatch(changeUserData(null));
   dispatch(resetUserProducts());
@@ -128,7 +128,7 @@ export const logoutUserData = createAsyncThunk<
     resetStateLogout(dispatch)
     localStorage.removeItem('token');
 
-  
+
     return getSuccessReq(null);
   }
 
@@ -150,13 +150,13 @@ export const authorizeUserData = createAsyncThunk<
 
         return rejectWithValue(res);
       } else {
-         getUserData(dispatch, res.data.user)
+        getUserData(dispatch, res.data.user)
 
       }
-     
+
 
       // 
-      socketConnection(getState, dispatch, res.data.user)
+   
       // 
       return getSuccessReq(null);
     } catch (error) {
