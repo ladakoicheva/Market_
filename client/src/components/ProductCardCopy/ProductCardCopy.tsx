@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import type { productI } from "../../redux/product/types";
+import type { DeleteProductHandler, productI } from "../../redux/product/types";
 import { Link } from "react-router";
 import { Trash2 } from "lucide-react";
 import { formatPrice } from "../../helpers/formatPrice";
@@ -18,7 +18,7 @@ import InStock from "../InStock/InStock";
 
 type Props = {
   product: productI
-  deleteItem: (id: number) => Promise<void> | void
+  deleteItem: DeleteProductHandler
 }
 
 
@@ -53,7 +53,7 @@ export default function ProductCardCopy({ product, deleteItem }: Props) {
         <button
           type="button"
           className={styles.deleteButton}
-          onClick={() => deleteItem(product.id)}
+          onClick={() => deleteItem(product.id,product.imageType)}
         >
           <Trash2  className={styles.deleteIcon} />
         </button>

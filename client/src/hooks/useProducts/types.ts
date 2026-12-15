@@ -1,4 +1,5 @@
 import type { paginatedData, searchResult, typeResponseAPI } from "../../api/types";
+import type { DeleteProductHandler } from "../../redux/product/types";
 
 
 export enum ActionTypes {
@@ -21,7 +22,7 @@ export interface ReturnI<T> {
   isMore: boolean,
   getNext: () => Promise<void>,
   getProductsBySearchDB: (query: string) => Promise<Promise<void>>,
-  deleteProduct: (id: number) => Promise<void>
+  deleteProduct: (...args: Parameters<DeleteProductHandler>) => Promise<void>
 }
 
 // products,

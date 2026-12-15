@@ -14,9 +14,12 @@ export const deleteFile = async (...url) => {
 
   const link = getLink(...url);
   try {
-    await unlink(link);
+   await unlink(link);
     return getSuccessReq(null)
   } catch (error) {
+    if (error.code === 'ENOENT') {
+      return getSuccessReq(null) ;
+    }
     return getErrorReq(error)
   }
 }

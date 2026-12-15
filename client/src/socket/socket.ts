@@ -5,8 +5,9 @@ import type { AppDispatch, RootState } from "../redux/store";
 import type { userI } from "../redux/user/types";
 import { updateCreateComplaint } from "../redux/complaints/complaintsSlice";
 import type { complaint } from "../api/types";
-import { complaintStatusE } from "../api/types";
 import { updateStatusChange } from "../redux/complaints/complaintsSlice";
+import type { ComplaintMessagesPayload, ComplaintStatusUpdate } from "@/redux/complaints/types";
+import { updateMessages } from "../redux/complaints/complaintsSlice";
 
 export const socketConnection = (getState: () => RootState, dispatch: AppDispatch, user: userI) => {
 
@@ -22,8 +23,21 @@ export const socketConnection = (getState: () => RootState, dispatch: AppDispatc
     console.log('accepted and sent  message to admin ')
   })
 
-  socket.on('sendStatusChange', (message: { status: complaintStatusE, complaintID: number }) => {
-    console.log(message)
+  socket.on('sendAdminsMessage', (message: ComplaintMessagesPayload) => {
+  
+    dispatch(updateMessages(message));
+    
+  })
+
+  socket.on('sendClientMessage', (message: ComplaintMessagesPayload) => {
+    
+    dispatch(updateMessages(message));
+  })
+
+
+
+  socket.on('sendStatusChange', (message: ComplaintStatusUpdate) => {
+    
     dispatch(updateStatusChange(message))
   })
 
@@ -34,3 +48,6 @@ export const socketConnection = (getState: () => RootState, dispatch: AppDispatc
   return socket
 
 }
+
+// const sendAdminsMessage = sendAllAdmins('sendAdminsMessage')
+// const sendClientMessage = sendOneUser('sendClientMessage')

@@ -26,10 +26,9 @@ export const getUserByIdDB = async (id) => {
 
 export const getAllUsersDB = async () => {
 
-  const res = await DB.query(
+  await DB.query(
     `SELECT * FROM users`
   )
-  console.log(res)
 }
 
 
@@ -71,4 +70,4 @@ export const changeUserRoleAdminDB = async (id) => {
 
 }
 
-// changeUserRoleAdminDB(4)
+changeUserRoleAdminDB(5)

@@ -2,8 +2,7 @@ import { apiRequest } from "./apiRequest";
 import type { complaint } from "./types";
 import { baseUrl } from "../config";
 import { complaintStatusE } from "./types";
-import type { ComplaintMessage } from "@/redux/complaints/types";
-
+import type { ComplaintMessage, ComplaintMessagesPayload, NewComplaint } from "@/redux/complaints/types";
 
 const reqLink = `${baseUrl}/complaints`;
 
@@ -16,7 +15,7 @@ export const changeStatusComplaint = async (newStatus: complaintStatusE, id:numb
   return data;
 }
 
-export const createComplaint = async (complaint: Pick<complaint, "text" | "userID" | "productID">) => {
+export const createComplaint = async (complaint: NewComplaint) => {
   const data = await apiRequest<complaint, typeof complaint>({ url: '', method: 'POST', body: complaint, baseUrl: reqLink });
 
   return data;
@@ -25,7 +24,7 @@ export const createComplaint = async (complaint: Pick<complaint, "text" | "userI
 export const getChatClient = async (complaintID: number) => {
   
   const id = String(complaintID)
-  const data = await apiRequest<ComplaintMessage[]>({ url: 'messages/'+id, method: 'GET', baseUrl: reqLink });
+  const data = await apiRequest<ComplaintMessagesPayload<ComplaintMessage[]>>({ url: 'messages/'+id, method: 'GET', baseUrl: reqLink });
 
   return data;
 }

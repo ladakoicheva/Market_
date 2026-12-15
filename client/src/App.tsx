@@ -2,7 +2,7 @@ import UserProfile from './pages/UserProfile/UserProfile';
 import { BrowserRouter, Routes, Route } from 'react-router';
 import Loader from './components/Loader/Loader';
 import Header from './components/Header/Header';
-import { useAppSelector } from './redux/hooks';
+import { useAppDispatch, useAppSelector } from './redux/hooks';
 import CategProductPage from './pages/CategProductPage/CategProductPage';
 import AddProductPage from './pages/AddProductPage/AddProductPage';
 import Auth from './redux/user/Auth';
@@ -17,23 +17,35 @@ import AdminPage from './pages/AdminPage/AdminPage';
 import Modal from './components/RegisterDialog';
 import {SocketComponent} from './socket/SocketComponent'
 import { MessageScrollerDemo } from './components/Сhat/Chat';
+import ChatButton from './components/Сhat/ChatButton';
+import { useCallback, useState } from 'react';
+import { openChat } from './redux/complaints/complaintsSlice';
 
 
 
 function App() {
-
-
-  
+  const [isHidden, setIsHidden] = useState(true);
   const { isLoadingApp } = useAppSelector((s) => s.user);
-  const {isOpen}= useAppSelector((s)=>s.complaints)
+  const { isOpen, complaintID, email } = useAppSelector((s) => s.complaints);
+  const dispatch = useAppDispatch()
+
+
+  const hideMessageWindow = useCallback(() => {
+    setIsHidden(false)
+  },[])
 
   return (
     <BrowserRouter>
       {isLoadingApp && <Loader />}
         <Auth />
       <SyncCateg />
-      
-      {isOpen && <MessageScrollerDemo  />}
+
+      {!isHidden && <ChatButton onClick={() =>{
+        dispatch(openChat({ complaintID, email, isOpen: true }))
+        setIsHidden(true)
+      }
+      } />}
+      {isOpen && isHidden && <MessageScrollerDemo hideMessageWindow ={hideMessageWindow} />}
 
       
         <Header>

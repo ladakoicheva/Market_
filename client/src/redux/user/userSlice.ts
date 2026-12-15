@@ -12,20 +12,15 @@ import type { userI } from "./types";
 import type { SignInValues } from "../../components/SignInForm/types";
 import type { SignUpValuesI } from "../../components/SignUpForm/types";
 import { updateGetComplaints } from "../complaints/complaintsSlice";
-import { getComplaintsData } from "../complaints/complaintsSlice";
-import { UserRole } from "./types";
-import { socketConnection } from '../../socket/socket'
 import type { typeResponseBad, typeResponseGood } from "../../api/types";
 import { getErrorReq, getSuccessReq } from "../../helpers/responseHelpers";
 
 
 const getUserData = (dispatch: AppDispatch, user: userI) => {
   dispatch(changeUserData(user));
-  dispatch(getUserProductsData(user.id));
 
-  if (user.role == UserRole.ADMIN) {
-    dispatch(getComplaintsData())
-  }
+
+
 
 }
 
@@ -105,10 +100,9 @@ export const loginUserData = createAsyncThunk<
 
     if (!res.ok) return rejectWithValue(res)
 
-
-    dispatch(changeUserData(res.data.user));
-
     localStorage.setItem('token', res.data.token);
+    getUserData(dispatch, res.data.user);
+
     return getSuccessReq(null);
   }
 
@@ -145,11 +139,13 @@ export const authorizeUserData = createAsyncThunk<
       const res = await authorize();
 
       if (!res.ok) {
-
+        if (res.e === 'unAuthorized' || res.e === 'token is not valid' || res.e === 'User not found')     localStorage.removeItem('token');
+     
         resetStateLogout(dispatch)
 
         return rejectWithValue(res);
       } else {
+      
         getUserData(dispatch, res.data.user)
 
       }

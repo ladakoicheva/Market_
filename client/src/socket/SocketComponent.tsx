@@ -33,7 +33,6 @@ export const SocketComponent = () => {
   const [socket, setSocket] = useState<Socket|null>(null);
 
 
-
   const connectSocket = async (user: userI) => {
     const socket = await dispatch(socketConnectFromRedux(user))
     setSocket(socket.payload)
@@ -48,6 +47,7 @@ export const SocketComponent = () => {
     if (user.role === UserRole.ADMIN) connectSocket(user)
 
   
+
     const complaintsActive = complaints.complaints.filter(({ status }) => status === complaintStatusE.IN_PROGRESS || status === complaintStatusE.NEW)
     if (complaintsActive.length === 0) return;
     connectSocket(user)
@@ -59,7 +59,6 @@ export const SocketComponent = () => {
 
  
 
-  console.log(complaints);
   return null;
 }
 
@@ -79,7 +78,7 @@ export const SocketComponent = () => {
 
 
 //1 send socket to back 
-//2 back readMess/ userID  {text:'',id}
+//2 back readMess/ userID  {text:'',id,...}
 //3 back add message to the table 
 //4 front get message from socket add to redux
 

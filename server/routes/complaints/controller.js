@@ -1,5 +1,5 @@
 import { createComplaintDB, getComplaintsDB } from "../../dbSQL/models/complaints.js";
-import { sendAllAdminsComplaint } from "../../index.js";
+import { sendAdminsMessage, sendAllAdminsComplaint, sendClientMessage } from "../../index.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import { getSuccessReq } from "../../utils/responseHelpers.js";
 import { changeStatusComplaintDB } from "../../dbSQL/models/complaints.js";
@@ -43,9 +43,15 @@ export const changeStatusComplaint = asyncHandler(async (req, res) => {
 })
 
 export const createMessageClient = asyncHandler(async (req, res) => {
-  const result = await createMessageClientDB(req.body);
-  //coкет
-  return res.status(201).json(getSuccessReq(result.data));
+  const data = req.body;
+  const result = await createMessageClientDB(data);
+  const message = result.data;
+  //socket 
+  const d = { message, type: 'client',complaintID:data.complaintID}
+  sendClientMessage(d)
+  sendAdminsMessage(d)
+
+  return res.status(201).json(getSuccessReq(message));
 });
 
 //!all
@@ -63,7 +69,10 @@ export const getMessagesClient = asyncHandler(async (req, res) => {
 
  
   const result = await getChatClientDB(complaintID);
-  return res.status(200).json(getSuccessReq(result.data));
+  const message = result.data;
+  //socket 
+  const d = { message, type: 'client' ,complaintID}
+  return res.status(200).json(getSuccessReq(d));
 });
 
 

@@ -5,18 +5,36 @@ import { createColumnHelper } from "@tanstack/react-table";
 import type { complaint } from "@/api/types";
 import type { DataTableFeatures } from '@/components/DataTable/data-table-features';
 import { changeStatusComplaint } from '@/api/complaints';
-import { MessageCircle } from "lucide-react";
 import type React from 'react';
-import { openChat } from '@/redux/complaints/complaintsSlice';
+import { useEffect } from 'react';
+import { getComplaintsData, openChat } from '@/redux/complaints/complaintsSlice';
+import { UserRole } from '@/redux/user/types';
+import DropdownMenu from '@/components/DropdownMenu/DropdownMenu';
+import { Ellipsis } from "lucide-react";
+import {
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu"
 
 export default function AdminPage() {
   const complaints = useAppSelector((state) => state.complaints.complaints);
+  const { user } = useAppSelector((state) => state.user);
   const columnHelper = createColumnHelper<DataTableFeatures, complaint>();
   const dispatch = useAppDispatch();
+
+  useEffect(() => {
+
+    if (!user) return
+
+    if (user?.role === UserRole.ADMIN) {
+      dispatch(getComplaintsData());
+    }
+  }, [dispatch, user?.id, user?.role]);
+
 
 
 
   //email,id,isOpen
+
 
 
 
@@ -33,7 +51,7 @@ export default function AdminPage() {
       header: "status",
       cell: ({ getValue, row }) => (
         <select
-          style={{ color:STATUS_OPTIONS.find((c)=>c.status == getValue())?.color }}
+          style={{ color: STATUS_OPTIONS.find((c) => c.status == getValue())?.color }}
           value={getValue()}
           onChange={async (event: React.ChangeEvent<HTMLSelectElement>) => {
             const option = STATUS_OPTIONS.find(
@@ -53,29 +71,37 @@ export default function AdminPage() {
       ),
     }),
     columnHelper.display({
-      id: "chat",
-      header: "chat",
+      id: "actions",
+      header: "actions",
       cell: ({ row }) => (
-        <button onClick={() => {
+
+        // <button onClick={() => {
+        //   const item = complaints.find((item) => item.id === row.original.id);
+        //   const email = item?.user.email ?? ""
+        //   dispatch(openChat({complaintID:row.original.id,email,isOpen:true}))
+        // }
+        // }>
+
+        //   <MessageCircle />
+        // </button>
+
+        <DropdownMenu label='actions' items={[<DropdownMenuItem onClick={() => {
           const item = complaints.find((item) => item.id === row.original.id);
           const email = item?.user.email ?? ""
-          dispatch(openChat({complaintID:row.original.id,email,isOpen:true}))
+          dispatch(openChat({ complaintID: row.original.id, email, isOpen: true }))
         }
-        }>
-
-          <MessageCircle />
-        </button>
+        }>text client</DropdownMenuItem>]}><Ellipsis /></DropdownMenu>
       ),
     })
   ]);
 
 
+  if (!user) return <div>..loading</div>
 
-  console.log(complaints)
 
   return (
     <div>
-      
+
       <h1>Admin Panel</h1>
       <div className="container mx-auto py-10">
         <DataTable columns={columns} data={complaints} />

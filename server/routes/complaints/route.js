@@ -9,9 +9,9 @@ import {
 
 
 
-// export const createComplaintsRouter = () => {
+
 const router = Router();
-// sendAllAdminsComplai
+
 router.post('/', createComplaint);
 router.get('/', getComplaints);
 router.patch('/', changeStatusComplaint)
@@ -20,4 +20,3 @@ router.get('/messages/:complaintID', getMessagesClient);//чат клиент
 
 export default router;
 
-// } 

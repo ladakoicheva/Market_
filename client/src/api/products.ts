@@ -1,4 +1,4 @@
-import type { productI } from "../redux/product/types";
+import type { DeleteProductParams, productI } from "../redux/product/types";
 import { apiRequest } from "./apiRequest";
 import type { category } from "../redux/product/types";
 import type { searchResult, typeResponseAPI } from "./types";
@@ -37,8 +37,8 @@ export const getProductsByCategory = async (params: Record<string, any>) => {
 //!product one
 
 
-export const deleteProductOne = async (id: number) => {
-  const data = await apiRequest<productI>({ url: String(id), method: 'DELETE', baseUrl: reqLink });
+export const deleteProductOne = async({ id, imageType }: DeleteProductParams) => {
+  const data = await apiRequest<productI, Pick<DeleteProductParams, "imageType">>({ url: String(id), method: 'DELETE', baseUrl: reqLink, body: { imageType } });
   return data
 }
 

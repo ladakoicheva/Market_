@@ -5,6 +5,11 @@ export interface userI {
 
 };
 
+export interface AuthResponse {
+  token: string;
+  user: userI;
+}
+
 export enum ModeType {
   SIGN_IN = 'Sign In',
   SIGN_UP = 'Sign Up'

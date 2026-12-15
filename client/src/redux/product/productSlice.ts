@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/tool
 import type { stateI } from "./types";
 import { createProductOne } from "../../api/products";
 import type { AppDispatch, RootState } from "../../redux/store";
-import type { productI } from "./types";
+import type { DeleteProductParams, productI } from "./types";
 import { getUserProducts } from "../../api/users";
 import { getCategories } from "../../api/products";
 import { editProductOne } from "../../api/products";
@@ -109,7 +109,7 @@ export const createProductOneData = createAsyncThunk<
     if (!res.ok) {
       return rejectWithValue(res);
     }
-    console.log(res.data)
+    
     dispatch(updateCreateProductOne(res.data));
     return getSuccessReq(res.data);
   }
@@ -118,12 +118,13 @@ export const createProductOneData = createAsyncThunk<
 
 export const deleteProductOneData = createAsyncThunk<
   typeResponseGood<null>,
-  number,
+  DeleteProductParams,
   { dispatch: AppDispatch; rejectValue: typeResponseBad}
 >(
   'products/deleteProductOne',
-  async (id, { dispatch, rejectWithValue }) => {
-    const res = await deleteProductOne(id);
+  async ({ id,imageType }
+, { dispatch, rejectWithValue }) => {
+    const res = await deleteProductOne({ id, imageType });
 
     if (!res.ok) {
       return rejectWithValue(res);

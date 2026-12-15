@@ -21,6 +21,9 @@ export interface productI {
  
 }
 
+export type DeleteProductParams = Pick<productI, "id" | "imageType">;
+export type DeleteProductHandler = (id: DeleteProductParams["id"], imageType: DeleteProductParams["imageType"]) => Promise<void> | void;
+
 export interface stateI {
   editProduct:{isEdit:boolean,product:productI}
   products: productI[];

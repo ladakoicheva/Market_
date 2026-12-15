@@ -38,7 +38,6 @@ export const getAllHistory = async (req, res) => {
     const paginatedHistory = allFiles.data.slice(start, end);
 
     const isNext = end < allFiles.data.length;
-    console.log(end, limit, isNext);
 
     return res.status(200).json(getSuccessReq({ products: paginatedHistory, isNext, index:0 }));
 

@@ -58,8 +58,8 @@ export const useProducts = <T extends {id?:number}>({ getProductsAll, getProduct
     const res = await getProductsSearch(query)
     if (res.ok) dispatch({ type, payload: res.data })
   };
-  const deleteProduct = async (id: number) => {
-    const action = await dispatchRedux(deleteProductOneData(id));
+  const deleteProduct = async (id: number,imageType:string|null) => {
+    const action = await dispatchRedux(deleteProductOneData({ id, imageType }));
     if (action.payload?.ok) dispatch({ type: ActionTypes.DELETE_PRODUCT, payload: id });
     else console.error('Failed to delete product:', action.payload?.e);
   }

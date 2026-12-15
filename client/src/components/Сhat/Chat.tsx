@@ -8,9 +8,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
-  Card,
-
-  CardContent,
+  Card,CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -32,7 +30,7 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller"
-
+import { ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import useDragDrop from "@/hooks/useDragDrop";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -41,7 +39,10 @@ import { closeChat } from "@/redux/complaints/complaintsSlice";
 import { UserRole } from "@/redux/user/types";
 
 
-export function MessageScrollerDemo() {
+type props = {
+  hideMessageWindow:()=>void
+}
+export function MessageScrollerDemo({ hideMessageWindow }:props) {
 
   const dispatch = useAppDispatch();
   const { messages, complaintID, email } = useAppSelector((s) => s.complaints);
@@ -49,6 +50,9 @@ export function MessageScrollerDemo() {
   const [message, setMessage] = useState('');
   const msgData = Object.values(messages[complaintID]?.client ?? []);
   const close = () => dispatch(closeChat());
+  const { onMouseDown } = useDragDrop()
+
+
   const sendMessage = () => {
 
     if (!user || message.trim() == "") return
@@ -67,17 +71,20 @@ export function MessageScrollerDemo() {
 
   const mesageItem = useMemo(() => {
     return msgData.map((m, index) => {
-      const messageId = `${m.userID}-${m.date}-${index}`;
+
       return (
-        <MessageScrollerItem key={messageId} messageId={messageId} scrollAnchor className="w-1/2 self-end">
-          <div className="p-2 bg-amber-50 rounded-2xl">{m.message}</div>
+        <MessageScrollerItem key={index} scrollAnchor className={`w-1/2 h-auto p-2  ${m.isAdmin && user?.role === UserRole.ADMIN ? 'self-end' : 'self-start'}  `} >
+          <div className={`p-3 w-full whitespace-pre-wrap wrap-anywhere ${m.isAdmin ? 'bg-cyan-500' : 'bg-emerald-500'} rounded-2xl`}>
+            {m.message}
+          </div>
         </MessageScrollerItem>
       )
     })
   }, [messages, complaintID])
 
 
-  const {onMouseDown} = useDragDrop()
+
+
 
   useEffect(() => {
     if (!user) return
@@ -88,16 +95,23 @@ export function MessageScrollerDemo() {
 
   return (
     <MessageScrollerProvider>
-      <div className="fixed z-10 bottom-2 right-10 flex flex-col gap-4"  onPointerDown={onMouseDown}  >
+      <div className="fixed z-10 bottom-2 right-10 flex flex-col gap-4" onPointerDown={onMouseDown}  >
         <Card className="mx-auto h-140 w-full max-w-sm gap-0">
           <CardHeader className="flex items-center justify-between">
-            <div >
+            <div className="p-1">
               <CardTitle>Complaint # {complaintID}</CardTitle>
               <CardDescription>{email}</CardDescription>
             </div>
-            <Button type="button" variant="ghost" size="icon" aria-label="Close chat" onClick={close}>
-              <XIcon />
-            </Button>
+            <div className="flex gap-1">
+              <Button type="button" variant="ghost" size="icon" onClick={hideMessageWindow}>
+                <ChevronDown />
+              </Button>
+              <Button type="button" variant="ghost" size="icon" aria-label="Close chat" onClick={close}>
+                <XIcon />
+              </Button>
+
+            </div>
+
           </CardHeader>
           <CardContent className="flex-1 overflow-hidden p-0">
             {msgData.length === 0 ? (

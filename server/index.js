@@ -15,7 +15,7 @@ import { PORT } from './config.js';
 
 const app = express();
 const server = http.createServer(app)
-export const {sendAllAdminsComplaint , sendStatusChange} = socketInitialization(server)
+export const { sendAllAdminsComplaint, sendStatusChange, sendClientMessage, sendAdminsMessage } = socketInitialization(server)
 
 app.use(express.json());
 app.use(cors());

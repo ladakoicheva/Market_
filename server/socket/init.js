@@ -12,15 +12,23 @@ export const socketInitialization = (server) => {
 
   const sendAllAdmins = (type) => (message) => {
     const ids = Object.values(admins);
-
+    console.log('changd status')
     ids.forEach((socketID) => {
       io.to(socketID).emit(type, message);
     })
+  }
+  const sendOneUser = (type) => (userID, message) => {
+
+    const clientID = clients[userID]
+    io.to(clientID).emit(type, message);
+    
   }
 
  
   const sendAllAdminsComplaint = sendAllAdmins('sendAllAdminsComplaint')
   const sendStatusChange = sendAllAdmins('sendStatusChange')
+  const sendAdminsMessage = sendAllAdmins('sendAdminsMessage')
+  const sendClientMessage = sendOneUser('sendClientMessage')
 
   
 
@@ -28,10 +36,14 @@ export const socketInitialization = (server) => {
     console.log('admin connected')
     let isAdmin = false;
 
-    socket.on('connectAdmin', async(userID) => {
+    socket.on('connectAdmin', async (userID) => {
+      // save admin
       isAdmin = await getIsAdmin(userID)
-      
       if (isAdmin) admins[userID] = socket.id;
+
+      // save client
+      clients[userID] = socket.id;
+      
 
       setTimeout(() => {
         delete admins[userID]
@@ -57,6 +69,8 @@ export const socketInitialization = (server) => {
   return {
     sendAllAdminsComplaint,
     sendStatusChange,
+    sendClientMessage,
+    sendAdminsMessage
   
   }
 }

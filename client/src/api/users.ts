@@ -1,4 +1,4 @@
-import type { userI } from "../redux/user/types";
+import type { AuthResponse } from "../redux/user/types";
 import type { productI } from "../redux/product/types";
 import { apiRequest } from "./apiRequest";
 import type { SignInValues } from "../components/SignInForm/types";
@@ -12,13 +12,13 @@ const reqLink = `${baseUrl}/users`;
   
 
 export const registerUser = async(formData: SignUpValuesI) => {
-  const data = await apiRequest<{ token: string, user: userI }, SignUpValuesI>({ url: 'register', method: 'POST', body: formData, baseUrl: reqLink });
+  const data = await apiRequest<AuthResponse, SignUpValuesI>({ url: 'register', method: 'POST', body: formData, baseUrl: reqLink });
   return data
 }
 
 
 export const loginUser = async (formData: SignInValues) => {
-  const data = await apiRequest<{ token: string, user: userI }, SignInValues>({ url: 'login', method: 'POST', body: formData, baseUrl: reqLink });
+  const data = await apiRequest<AuthResponse, SignInValues>({ url: 'login', method: 'POST', body: formData, baseUrl: reqLink });
   return data
 }
 
@@ -32,7 +32,7 @@ export const logout  =  async () => {
 
 export const authorize =  async () => {
   
-  const data = await apiRequest<{ token: string, user: userI }>({ url: 'me', method: 'GET', baseUrl: reqLink });
+  const data = await apiRequest<AuthResponse>({ url: 'me', method: 'GET', baseUrl: reqLink });
 
   return data
 }

@@ -12,7 +12,7 @@ import {
   getUserProductsDB,
 } from "../../dbSQL/models/products.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
-
+import { deleteFile } from "../../utils/fs.js";
 
 
 
@@ -78,7 +78,12 @@ export const createProductOne = asyncHandler(async (req, res) => {
 
 export const deleteProductOne = asyncHandler(async (req, res) => {
   const { id } = req.params;
+  const { imageType } = req.body;
+  console.log(imageType);
+
+  if (imageType !== null) await deleteFile('uploads', `${id}.${imageType}`);
   const result = await deleteProductOneDB(+id);
+  
   if (!result.ok) throw createError(500, result.e);
   return res.status(200).json(getSuccessReq(result.data));
 })
