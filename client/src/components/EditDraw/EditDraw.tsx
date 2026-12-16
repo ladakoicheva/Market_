@@ -18,7 +18,8 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import CategorySelect from "../CategorySelect/CategorySelect";
+import Select from "../Select/Select";
+import CategOptions from "../CategOptions";
 import {
   Field,
   FieldLabel
@@ -116,7 +117,9 @@ export function DrawerDemo({ product, updateItem }: props) {
             <FieldLabel htmlFor="category">
               <h1>Product Category</h1>
             </FieldLabel>
-            <CategorySelect
+            <Select
+              options={<CategOptions />}
+              label="Categories"
               onChange={setCategory}
               value={category} />
           </Field>

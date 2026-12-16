@@ -45,24 +45,26 @@ type props = {
 export function MessageScrollerDemo({ hideMessageWindow }:props) {
 
   const dispatch = useAppDispatch();
-  const { messages, complaintID, email } = useAppSelector((s) => s.complaints);
+  const { messages, complaintID, email , type } = useAppSelector((s) => s.complaints);
   const { user } = useAppSelector((s) => s.user);
   const [message, setMessage] = useState('');
-  const msgData = Object.values(messages[complaintID]?.client ?? []);
+  const msgData = type? messages[complaintID]?.[type] ?? [] :[]
+
   const close = () => dispatch(closeChat());
   const { onMouseDown } = useDragDrop()
 
 
   const sendMessage = () => {
 
-    if (!user || message.trim() == "") return
+    if (!user || message.trim() == "" || type == null) return
 
     dispatch(createComplaintMessage({
       message,
       complaintID,
       userID: user?.id,
       date: Date.now(),
-      isAdmin: user.role == UserRole.ADMIN
+      isAdmin: user.role == UserRole.ADMIN,
+      type,
     }))
 
     setMessage('')
@@ -89,7 +91,7 @@ export function MessageScrollerDemo({ hideMessageWindow }:props) {
   useEffect(() => {
     if (!user) return
     dispatch(getComplaintsMessages(complaintID));
-  }, [user, complaintID])
+  }, [user, complaintID,type])
 
 
 

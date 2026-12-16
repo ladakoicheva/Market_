@@ -92,8 +92,17 @@ export const initDatabase = async () => {
     )
       `)
 
+ 
+
+  // await DB.query(`
+  //  ALTER TABLE messagesForClients
+  // ADD COLUMN type ENUM('admin', 'client', 'seller') DEFAULT 'client',
+  // RENAME TO messages;
+  // `)
+
   await DB.query(`
-        CREATE TABLE IF NOT EXISTS messagesForClients (
+        CREATE TABLE IF NOT EXISTS messages(
+        type ENUM('admin','client','seller')  DEFAULT 'client' ,
         message VARCHAR(255) NOT NULL,
         id INT AUTO_INCREMENT PRIMARY KEY,
         complaintID INT NOT NULL,
@@ -102,36 +111,6 @@ export const initDatabase = async () => {
         isAdmin BOOLEAN,
      
 
-        FOREIGN KEY (complaintID) REFERENCES complaints(id)
-        
-    )
-      `)
-  
-  await DB.query(`
-        CREATE TABLE IF NOT EXISTS messagesForSellers (
-        
-        message VARCHAR(255) NOT NULL,
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        complaintID INT NOT NULL,
-        userID INT NOT NULL,
-        date BIGINT NOT NULL,
-        isAdmin BOOLEAN,
-     
-    
-        FOREIGN KEY (complaintID) REFERENCES complaints(id)
-        
-    )
-      `)
-  
-  await DB.query(`
-
-        CREATE TABLE IF NOT EXISTS messagesForAdmins (
-        message VARCHAR(255) NOT NULL,
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        complaintID INT NOT NULL,
-        userID INT NOT NULL,
-        date BIGINT NOT NULL,
-    
         FOREIGN KEY (complaintID) REFERENCES complaints(id)
         
     )

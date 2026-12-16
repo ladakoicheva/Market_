@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 type props = {
-  items: Iterable<React.ReactNode>;
+  items: Iterable<React.ReactNode>| React.ReactNode;
   label: string,
   children:React.ReactNode
 }

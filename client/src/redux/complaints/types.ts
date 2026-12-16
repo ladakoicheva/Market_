@@ -11,7 +11,7 @@ export type ComplaintStatusUpdate = {
 export interface ComplaintsStateI {
   complaints: complaint[];
   messages: {
-    [key:number | string]: {
+    [key:number]: {
       [UserRole.CLIENT]: ComplaintMessage[],
       [UserRole.SELLER]: ComplaintMessage[],
       [UserRole.ADMIN]: ComplaintMessage[]
@@ -19,7 +19,8 @@ export interface ComplaintsStateI {
   },
   complaintID: number,
   email: string,
-  isOpen:boolean
+  isOpen: boolean,
+  type: UserRole | null,
 
 }
 
@@ -29,6 +30,7 @@ export interface ComplaintMessage {
   userID: number;
   date: number; 
   isAdmin?: boolean;
+  type:UserRole
 }
 
 export interface ComplaintMessagesPayload<T extends ComplaintMessage | ComplaintMessage[] = ComplaintMessage | ComplaintMessage[]> {

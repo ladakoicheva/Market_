@@ -1,7 +1,7 @@
 export const roles = {
-  ADMIN: 'ADMIN',
-  CLIENT: 'CLIENT',
-  SELLER: 'SELLER',
+  ADMIN: 'admin',
+  CLIENT: 'client',
+  SELLER: 'seller',
 }
 const userAdmin = {
   "email": "koichevalada@gmail.com",

@@ -26,7 +26,7 @@ import { openChat } from './redux/complaints/complaintsSlice';
 function App() {
   const [isHidden, setIsHidden] = useState(true);
   const { isLoadingApp } = useAppSelector((s) => s.user);
-  const { isOpen, complaintID, email } = useAppSelector((s) => s.complaints);
+  const { isOpen, complaintID, email,type } = useAppSelector((s) => s.complaints);
   const dispatch = useAppDispatch()
 
 
@@ -40,8 +40,9 @@ function App() {
         <Auth />
       <SyncCateg />
 
-      {!isHidden && <ChatButton onClick={() =>{
-        dispatch(openChat({ complaintID, email, isOpen: true }))
+      {!isHidden && <ChatButton onClick={() => {
+        if(!type) return
+        dispatch(openChat({ complaintID, email, isOpen: true,type }))
         setIsHidden(true)
       }
       } />}

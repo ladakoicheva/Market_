@@ -24,7 +24,6 @@ export default function ProductItemPage() {
   const [item, setItem] = useState<productI | null>(null);
   const [isComplaint, setIsComplaint] = useState(false);
   const { user } = useAppSelector((s) => s.user);
-  const dispatch = useAppDispatch();
   const isOwner = user?.id == item?.userID;
  
 
@@ -97,49 +96,4 @@ if(!item) return <div>...loading</div>
 
 
 
-  // <div>
-     
-  //       <article>
-
-  //         <div>
-  //           <InStock inStock={item.inStock} />
-  //         </div>
-
-  //         <div>
-
-  //           <div>
-  //             <div>
-  //               <div>{!edit ? <EditIcon edit={editProductInfo} /> : <SaveIcon onClick={saveEditProduct} />}</div>
-  //               {!isOwner && <div>
-  //                 <ComplaintIcon onClick={()=>setIsComplaint(true)} />
-  //                 {isComplaint && <ComplaintModal product={item} close={()=>setIsComplaint(false)}/>}
-  //               </div>}
-  //             </div>
-          
-  //             {!edit ?
-  //               <h1>{item.name}</h1> :
-
-  //               <input ref={nameInputRef} type="text"
-                
-  //                 defaultValue={item.name} />}
-
-  //             {!edit ?
-  //               <h2>{formatPrice(item.price)}  </h2>
-  //               : <input ref={priceInputRef} defaultValue={item.price} type="number" min='0'
-  //              />}
-
-  //             {!edit ?
-  //               <h4>category: {item.category} </h4> :
-  //               <CategorySelect selectRef={categorySelectRef}
-  //                 value={item.category}
-
-  //               />}
-           
-  //           </div>
-
-  //         </div>
-
-
-
-  //       </article>
-  //   </div>
+  

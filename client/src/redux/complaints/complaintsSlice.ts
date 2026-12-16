@@ -8,7 +8,10 @@ import { UserRole } from "../user/types";
 import { getChatClient } from "../../api/complaints";
 import { sendMessageClient } from "../../api/complaints";
 
+
 // id,email,isOpen
+
+
 
 const initialState: ComplaintsStateI = {
   complaints: [],
@@ -22,7 +25,8 @@ const initialState: ComplaintsStateI = {
   },
   complaintID: 0,
   email: '',
-  isOpen:false,
+  isOpen: false,
+  type: null,
 };
 
 // export enum UserRole {
@@ -39,12 +43,14 @@ const complaintsSlice = createSlice({
     closeChat: (state) => {
       state.complaintID = 0;
       state.email = '';
-      state.isOpen = false
+      state.isOpen = false;
+      state.type = null
     },
-    openChat: (state, action: PayloadAction<{complaintID:number,email:string,isOpen:boolean}>) => {
+    openChat: (state, action: PayloadAction<{complaintID:number,email:string,isOpen:boolean,type:UserRole}>) => {
       state.complaintID = action.payload.complaintID;
       state.email = action.payload.email;
-      state.isOpen = true
+      state.isOpen = true;
+      state.type = action.payload.type
     },
 
     updateCreateComplaint: (state, action: PayloadAction<complaint>) => {
@@ -106,13 +112,18 @@ export const getComplaintsMessages = createAsyncThunk<
   void,
   number,
   { dispatch: AppDispatch; rejectValue: typeResponseBad; state: RootState }
->("complaints/getComplaintsMessages", async (complaintID, { rejectWithValue, dispatch, getState }) => {
-  const res = await getChatClient(complaintID );
+  >("complaints/getComplaintsMessages", async (complaintID, { rejectWithValue, dispatch, getState }) => {
+  
+    const { type } = getState().complaints
+    if (!type) return;
+    const res = await getChatClient({ complaintID, type });
+    
+    
   
   if (!res.ok) {
     rejectWithValue(getErrorReq(res.e))
   } else {
-    dispatch(updateMessages(res.data))
+    dispatch(updateMessages({ complaintID, type, message: res.data }))
   };
 
 })

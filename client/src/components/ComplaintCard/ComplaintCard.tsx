@@ -27,7 +27,7 @@ export default function ComplaintCard({ complaint }: Props) {
     <article>
       <h2>Complaint #{complaint.id}</h2>
       <p>{complaint.text}</p>
-      <p onClick={changeStatus}>Status: {STATUS_VALUES[complaint.status]}</p>
+      <p onClick={changeStatus}>Status: {STATUS_VALUES[complaint.status].text}</p>
       <p>User ID: {complaint.userID}</p>
       <p>Product ID: {complaint.productID}</p>
     </article>

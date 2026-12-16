@@ -7,8 +7,11 @@ import { createProductOneData } from "../../redux/product/productSlice";
 import type { productFormValues } from "./types";
 import { useNavigate } from "react-router";
 import ErrorIcon from "../../icons/ErrorIcon";
-import CategorySelect from "../CategorySelect/CategorySelect";
+import Select from "../Select/Select";
 import FileInput from "../FileInput";
+import CategOptions from "../CategOptions";
+import type { CategoriesE } from "@/redux/product/types";
+
 
 
 
@@ -80,7 +83,10 @@ export default function ProductForm() {
 
           <label htmlFor="category">Category</label>
           <div>
-            <CategorySelect onChange={(value) => setFieldValue("category", value)} value={values.category} />
+            <Select onChange={(value:CategoriesE) => setFieldValue("category", value)}
+              value={values.category} options={<CategOptions />}
+              label="Categories"
+            />
           </div>
           
           {touched.category && errors.category && (

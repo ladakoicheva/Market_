@@ -13,23 +13,23 @@ import { getSuccessReq } from "../../utils/responseHelpers.js";
 //     FOREIGN KEY(complaintID) REFERENCES complaints(id),
 
 
-export const createMessageClientDB = async ({ message, complaintID, userID, date, isAdmin }) => {
+export const createMessageClientDB = async ({ message, complaintID, userID, date, isAdmin, type }) => {
   const data = { message, complaintID, userID, date, isAdmin }
   const [{ insertId }] = await DB.execute(
-    `INSERT INTO messagesForClients(message,complaintID,userID,date,isAdmin)
-     VALUES (?, ?, ?, ?, ?)
+    `INSERT INTO messages(message,complaintID,userID,date,isAdmin,type)
+     VALUES (?, ?, ?, ?, ?, ?)
     `,
-    [message, complaintID, userID, date, isAdmin]
+    [message, complaintID, userID, date, isAdmin, type]
   )
-  
+
   return getSuccessReq({ ...data, id: insertId })
 
 }
 
-export const getChatClientDB = async (complaintID) => {
+export const getChatClientDB = async (complaintID,type) => {
   const [res] = await DB.execute(
-    `SELECT * FROM messagesForClients WHERE complaintID = ?`,
-    [complaintID]
+    `SELECT * FROM messages WHERE complaintID = ? AND type = ?`,
+    [complaintID,type]
   )
   return getSuccessReq(res)
 }//один чат
@@ -39,19 +39,3 @@ export const getChatClientDB = async (complaintID) => {
 
 
 
-// export const getMessagesClientDB = async (userID) => {
-//   const [res] = await DB.execute(
-//     `SELECT * FROM messagesForClients WHERE userID = ?`,
-//     [userID]
-//   )
-//   return getSuccessReq(res)
-// }//все сообщ клиента
-
-
-// {
-//   message: "Спасибо, буду ждать решения",
-//     complaintID: 1,
-//       userID: 1,
-//         date: Date.now(),
-//           isAdmin: false
-// },

@@ -1,19 +1,21 @@
-import { STATUS_OPTIONS } from '@/helpers/statusOptions';
+import StatusOptions from '@/components/StatusOptions';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { DataTable } from '@/components/DataTable/DataTable';
 import { createColumnHelper } from "@tanstack/react-table";
-import type { complaint } from "@/api/types";
+import type { complaint, complaintStatusE } from "@/api/types";
 import type { DataTableFeatures } from '@/components/DataTable/data-table-features';
 import { changeStatusComplaint } from '@/api/complaints';
-import type React from 'react';
 import { useEffect } from 'react';
-import { getComplaintsData, openChat } from '@/redux/complaints/complaintsSlice';
+import { getComplaintsData,  } from '@/redux/complaints/complaintsSlice';
 import { UserRole } from '@/redux/user/types';
 import DropdownMenu from '@/components/DropdownMenu/DropdownMenu';
 import { Ellipsis } from "lucide-react";
-import {
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu"
+import { STATUS_VALUES } from '@/helpers/statusOptions';
+import AdminActions from './AdminActions';
+import Select from '@/components/Select/Select';
+
+
+
 
 export default function AdminPage() {
   const complaints = useAppSelector((state) => state.complaints.complaints);
@@ -50,49 +52,33 @@ export default function AdminPage() {
     columnHelper.accessor("status", {
       header: "status",
       cell: ({ getValue, row }) => (
-        <select
-          style={{ color: STATUS_OPTIONS.find((c) => c.status == getValue())?.color }}
-          value={getValue()}
-          onChange={async (event: React.ChangeEvent<HTMLSelectElement>) => {
-            const option = STATUS_OPTIONS.find(
-              (item) => item.status === event.target.value
-            );
-
-            if (!option) return
-
-            const result = await changeStatusComplaint(option.status, row.original.id);
-
+        <Select
+          options={<StatusOptions/>}
+          style={{ color: STATUS_VALUES[getValue()].color }}
+          value={STATUS_VALUES[getValue()].text}
+          onChange={async (text: complaintStatusE) => {
+          await changeStatusComplaint(STATUS_VALUES[text].status, row.original.id);
           }}
-        >
-          {STATUS_OPTIONS.map(({ status, label }) => (
-            <option key={status} value={status}>{label}</option>
-          ))}
-        </select>
+          label='Status'
+        />
       ),
     }),
     columnHelper.display({
       id: "actions",
       header: "actions",
-      cell: ({ row }) => (
-
-        // <button onClick={() => {
-        //   const item = complaints.find((item) => item.id === row.original.id);
-        //   const email = item?.user.email ?? ""
-        //   dispatch(openChat({complaintID:row.original.id,email,isOpen:true}))
-        // }
-        // }>
-
-        //   <MessageCircle />
-        // </button>
-
-        <DropdownMenu label='actions' items={[<DropdownMenuItem onClick={() => {
-          const item = complaints.find((item) => item.id === row.original.id);
-          const email = item?.user.email ?? ""
-          dispatch(openChat({ complaintID: row.original.id, email, isOpen: true }))
-        }
-        }>text client</DropdownMenuItem>]}><Ellipsis /></DropdownMenu>
-      ),
+      cell: ({row}) => {
+        return (
+          <DropdownMenu label='actions'
+            items={<AdminActions
+            email={row.original.user.email}
+            complaintID={row.original.id} dispatch={dispatch} />}>
+            <Ellipsis />
+          </DropdownMenu>
+        )
+      },
     })
+
+
   ]);
 
 
