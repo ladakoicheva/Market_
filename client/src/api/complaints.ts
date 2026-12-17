@@ -32,10 +32,10 @@ export const getChatClient = async ({ complaintID, type }: { complaintID: number
   return data;
 }
 
-export const sendMessageClient = async (message: ComplaintMessage) => {
+export const sendMessageClient = async (message: ComplaintMessage, type: UserRole) => {
 
 
-  const data = await apiRequest<ComplaintMessage, ComplaintMessage>({ url: 'messages', method: 'POST', baseUrl: reqLink, body: message });
+  const data = await apiRequest<ComplaintMessage, ComplaintMessage>({ url: 'messages', method: 'POST', baseUrl: reqLink, body: message, params: { type } });
 
   return data;
 }

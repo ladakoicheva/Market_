@@ -14,8 +14,9 @@ type props ={
 export default function AdminActions({ dispatch, email, complaintID }:props) {
 
   return types.map((type) => <DropdownMenuItem
+    key={type}
     onClick={() => dispatch(openChat({ complaintID, email, isOpen: true, type }))}>
-    text {type}
+    Chat {type}
   </DropdownMenuItem>
   )
 }

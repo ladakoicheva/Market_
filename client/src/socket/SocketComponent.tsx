@@ -19,8 +19,8 @@ export const socketConnectFromRedux = createAsyncThunk<
   { dispatch: AppDispatch; rejectValue: typeResponseBad, state: RootState }
 >(
   'user/connectSocket',
-  async (user, { dispatch, rejectWithValue, getState }) => {
-    const socket = socketConnection(getState, dispatch, user)
+  async (user, { dispatch }) => {
+    const socket = socketConnection(dispatch, user)
     return socket
   }
 

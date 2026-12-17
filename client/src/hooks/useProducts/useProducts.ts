@@ -27,7 +27,7 @@ const initialState = {
 };
 
 
-export const useProducts = <T extends {id?:number}>({ getProductsAll, getProductsSearch, category }: props<T>): ReturnI<T> => {
+export const useProducts = <T extends object>({ getProductsAll, getProductsSearch, category }: props<T>): ReturnI<T> => {
 
   const { search } = useAppSelector((s) => s.search);
   const [state, dispatch] = useReducer(reducer<T >, initialState as stateI<T>);

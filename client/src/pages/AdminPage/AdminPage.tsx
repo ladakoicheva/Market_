@@ -1,18 +1,18 @@
-import StatusOptions from '@/components/StatusOptions';
+import StatusOptions from '@/pages/AdminPage/StatusOptions';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { DataTable } from '@/components/DataTable/DataTable';
+import { DataTable } from '@/pages/AdminPage/DataTable/DataTable';
 import { createColumnHelper } from "@tanstack/react-table";
 import type { complaint, complaintStatusE } from "@/api/types";
-import type { DataTableFeatures } from '@/components/DataTable/data-table-features';
+import type { DataTableFeatures } from '@/pages/AdminPage/DataTable/data-table-features';
 import { changeStatusComplaint } from '@/api/complaints';
 import { useEffect } from 'react';
 import { getComplaintsData,  } from '@/redux/complaints/complaintsSlice';
 import { UserRole } from '@/redux/user/types';
-import DropdownMenu from '@/components/DropdownMenu/DropdownMenu';
+import DropdownMenu from '@/components/DropdownMenu';
 import { Ellipsis } from "lucide-react";
 import { STATUS_VALUES } from '@/helpers/statusOptions';
 import AdminActions from './AdminActions';
-import Select from '@/components/Select/Select';
+import Select from '@/components/Select';
 
 
 

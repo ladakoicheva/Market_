@@ -1,7 +1,7 @@
 import { io } from "socket.io-client";
 import { UserRole } from "../redux/user/types";
 import { baseUrl } from "../config";
-import type { AppDispatch, RootState } from "../redux/store";
+import type { AppDispatch } from "../redux/store";
 import type { userI } from "../redux/user/types";
 import { updateCreateComplaint } from "../redux/complaints/complaintsSlice";
 import type { complaint } from "../api/types";
@@ -9,7 +9,7 @@ import { updateStatusChange } from "../redux/complaints/complaintsSlice";
 import type { ComplaintMessagesPayload, ComplaintStatusUpdate } from "@/redux/complaints/types";
 import { updateMessages } from "../redux/complaints/complaintsSlice";
 
-export const socketConnection = (getState: () => RootState, dispatch: AppDispatch, user: userI) => {
+export const socketConnection = (dispatch: AppDispatch, user: userI) => {
 
   const socket = io(baseUrl)
 

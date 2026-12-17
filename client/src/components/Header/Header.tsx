@@ -1,5 +1,4 @@
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import style from './Header.module.css'
 import type { ChangeEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
 import {  User} from 'lucide-react';
@@ -22,22 +21,23 @@ export default function Header({ children }: { children: ReactNode }) {
 
   return (
 
-    <header className={style.header}>
+    <header className="flex items-center justify-between bg-foreground p-2">
       <Logo/>
 
-        <div className={style.searchBar}>
-          <Input
+        <div className="relative m-3 flex flex-1 items-center gap-2">
+        <Input
+            className='placeholder:text-white text-white'
             value={search}
             type='text'
             placeholder='search...'
             onChange={handleSearchChange}
           />
-        <div className={style.searchIcon}><Search style={{color:'black'}}/></div>
+        <div className="absolute left-0.5"><Search/></div>
       </div>
-      <div className={style.userPanel}>
+      <div className="flex items-center gap-2">
           {user &&
          
-            <Link to={'/me'} className={style.userPanelItem}>
+            <Link to={'/me'} className="flex gap-1.5 rounded-xl p-1 transition-colors hover:bg-neutral-700">
               <User />
               <h2>{user?.email}</h2>
             </Link>

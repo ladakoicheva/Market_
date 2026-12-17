@@ -1,16 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getProductOne } from '../../api/products';
 import { useParams } from 'react-router';
 import type { productI } from '../../redux/product/types';
-import InStock from '../../components/InStock/InStock';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import InStock from '../../components/InStock';
+import {  useAppSelector } from '../../redux/hooks';
 import { formatPrice } from '../../helpers/formatPrice';
-import ComplaintModal from '../../components/ComplaintModal/ComplaintModal';
-import style from './ProductItemPage.module.css';
-import Image from '@/components/Image/Image';
+import ComplaintModal from './ComplaintModal';
+import Image from '@/components/Image';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { DrawerDemo } from '@/components/EditDraw/EditDraw';
+import { DrawerDemo } from '@/pages/ProductItemPage/EditDraw';
 import { Flag, } from "lucide-react";
 import { Button } from '@/components/ui/button';
 
@@ -50,12 +49,12 @@ export default function ProductItemPage() {
 if(!item) return <div>...loading</div>
 
   return (
-    <main className={style.wrap}>
-      <div className={style.productInfo}>
-        <Image id={ item.id} type = {item.imageType} />
+    <main className="flex h-[50vh] w-full gap-8 p-6 max-md:flex-col self-center overflow-auto">
+      <div className="w-full h-full flex-1 overflow-hidden rounded-xl flex justify-center bg-gray-50">
+        <Image id={ item.id} type = {item.imageType}  className="h-full object-cover rounded-2xl" />
       </div>
-      <div className={style.productInfoItem}>
-        <div className={style.productOptions}>
+      <div className="flex flex-1 flex-col gap-6">
+        <div className="flex items-baseline justify-between">
           <InStock inStock={item.inStock} />
           <div className='flex items-center gap-5 '>
             {!isOwner && user && <Button
@@ -70,10 +69,10 @@ if(!item) return <div>...loading</div>
           </div>
          
         </div>
-        <h1>{item.name}</h1>
-        <h2>{formatPrice(item.price) }</h2>
+        <h1 className="text-3xl font-semibold">{item.name}</h1>
+        <h2 className="text-2xl font-medium">{formatPrice(item.price)}</h2>
         <Separator />
-        <div className={style.category}>
+        <div className="flex items-baseline justify-between">
           <span>Category</span>
           <Badge className='p-4'>{item.category}</Badge>
         </div>

@@ -31,9 +31,9 @@ export const changeStatusComplaint = asyncHandler(async (req, res) => {
 
   const result = await changeStatusComplaintDB(id, status)
 
-  
+
   if (result.ok) {
-    sendStatusChange({ status, complaintID:id })
+    sendStatusChange({ status, complaintID: id })
     return res.status(200).json(getSuccessReq({ status, id }));
   }
 
@@ -42,16 +42,41 @@ export const changeStatusComplaint = asyncHandler(async (req, res) => {
 
 })
 
+const sendMsg = (d) => {
+  sendClientMessage(
+    d.message.userID,
+    d.message,
+    d.type,
+    )
+  sendAdminsMessage(d);
+
+  console.log('message sent')
+  }
+
+
 export const createMessageClient = asyncHandler(async (req, res) => {
   const data = req.body;
   const result = await createMessageClientDB(data);
   const message = result.data;
+  const type = req.query.type;
   //socket 
-  const d = { message, type: 'client',complaintID:data.complaintID}
-  sendClientMessage(d)
-  sendAdminsMessage(d)
+  const d = { message, type, complaintID: data.complaintID }
 
-  return res.status(201).json(getSuccessReq(message));
+  
+
+  switch (type) {
+    // case 'admin':
+    case 'client':
+    case 'seller': return sendMsg(d);
+    case 'admin' : return res.status(201).json(getSuccessReq(message));
+
+
+    default: return; 
+  }
+
+
+
+  // return res.status(201).json(getSuccessReq(message));
 });
 
 //!all
@@ -67,8 +92,8 @@ export const getMessagesClient = asyncHandler(async (req, res) => {
   const complaintID = +req.params.complaintID;
   const type = req.query.type;
 
- 
-  const result = await getChatClientDB(complaintID,type);
+
+  const result = await getChatClientDB(complaintID, type);
   const message = result.data;
 
 

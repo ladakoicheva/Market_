@@ -6,5 +6,5 @@ export interface productFormValues {
   category:  CategoriesE| string,
   price: number,
   inStock: boolean,
-  userID: number
+  userID?: number
 };

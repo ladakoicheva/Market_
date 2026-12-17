@@ -1,10 +1,8 @@
 import { Button } from "@/components/ui/button";
 import type { DeleteProductHandler, productI } from "../../redux/product/types";
 import { Link } from "react-router";
-import { Trash2 } from "lucide-react";
 import { formatPrice } from "../../helpers/formatPrice";
-import Image from "../Image/Image";
-import styles from "./ProductCardCopy.module.css";
+import Image from "../Image";
 import {
   Card,
   CardAction,
@@ -14,13 +12,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useAppSelector } from "@/redux/hooks";
-import InStock from "../InStock/InStock";
+import InStock from "../InStock";
 
 type Props = {
   product: productI
   deleteItem: DeleteProductHandler
 }
-
+import DeleteProduct from "./DeleteProduct";
 
 export default function ProductCardCopy({ product, deleteItem }: Props) {
   
@@ -29,13 +27,13 @@ export default function ProductCardCopy({ product, deleteItem }: Props) {
 
 
   return (
-    <Card className={styles.card}>
-      <Link to={`/productItem/${product.id}`} className={styles.productLink}>
-        <div className={styles.imageViewport}>
+    <Card className="relative mx-auto h-full w-full max-w-sm bg-neutral-900 pt-0 text-stone-50">
+      <Link to={`/productItem/${product.id}`} className="block">
+        <div className="relative aspect-video w-full overflow-hidden rounded-t-xl">
           <Image
             id={product.id}
             type={product.imageType}
-            className={styles.productImage}
+            className="h-full w-full object-cover"
           />
         </div>
         <CardHeader>
@@ -43,23 +41,14 @@ export default function ProductCardCopy({ product, deleteItem }: Props) {
             <InStock inStock={product.inStock} />
           </CardAction>
           <CardTitle>{product.name}</CardTitle>
-          <CardDescription className={styles.description}>
+          <CardDescription className="text-stone-300">
             {formatPrice(+product.price)}
           </CardDescription>
         </CardHeader>
       </Link>
-
-      {isOwner && (
-        <button
-          type="button"
-          className={styles.deleteButton}
-          onClick={() => deleteItem(product.id,product.imageType)}
-        >
-          <Trash2  className={styles.deleteIcon} />
-        </button>
-      )}
-      <CardFooter className={styles.footer}>
-        <Button className={styles.buyButton}>Buy</Button>
+      <DeleteProduct isOwner={isOwner }  deleteItem={() => deleteItem(product.id,product.imageType)}/>
+      <CardFooter className="mt-auto bg-neutral-800">
+        <Button className="w-full">Buy</Button>
       </CardFooter>
     </Card>
   )

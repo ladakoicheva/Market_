@@ -7,10 +7,9 @@ import { authorize } from "../../api/users";
 import type { stateI } from "./types";
 import type { AppDispatch, RootState } from "../../redux/store";
 import { resetUserProducts } from "../product/productSlice";
-import { getUserProductsData } from "../product/productSlice";
 import type { userI } from "./types";
-import type { SignInValues } from "../../components/SignInForm/types";
-import type { SignUpValuesI } from "../../components/SignUpForm/types";
+import type { SignInValues } from "../../components/Header/RegisterDialog/SignInForm/schema";
+import type { SignUpValuesI } from "../../components/Header/RegisterDialog/SignUpForm/schema";
 import { updateGetComplaints } from "../complaints/complaintsSlice";
 import type { typeResponseBad, typeResponseGood } from "../../api/types";
 import { getErrorReq, getSuccessReq } from "../../helpers/responseHelpers";
@@ -134,25 +133,25 @@ export const authorizeUserData = createAsyncThunk<
   { dispatch: AppDispatch; rejectValue: typeResponseBad; state: RootState }
 >(
   'user/authorizeUser',
-  async (_, { dispatch, rejectWithValue, getState }) => {
+  async (_, { dispatch, rejectWithValue }) => {
     try {
       const res = await authorize();
 
       if (!res.ok) {
-        if (res.e === 'unAuthorized' || res.e === 'token is not valid' || res.e === 'User not found')     localStorage.removeItem('token');
-     
+        if (res.e === 'unAuthorized' || res.e === 'token is not valid' || res.e === 'User not found') localStorage.removeItem('token');
+
         resetStateLogout(dispatch)
 
         return rejectWithValue(res);
       } else {
-      
+
         getUserData(dispatch, res.data.user)
 
       }
 
 
       // 
-   
+
       // 
       return getSuccessReq(null);
     } catch (error) {

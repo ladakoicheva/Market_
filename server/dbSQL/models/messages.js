@@ -14,7 +14,7 @@ import { getSuccessReq } from "../../utils/responseHelpers.js";
 
 
 export const createMessageClientDB = async ({ message, complaintID, userID, date, isAdmin, type }) => {
-  const data = { message, complaintID, userID, date, isAdmin }
+  const data = { message, complaintID, userID, date, isAdmin ,type}
   const [{ insertId }] = await DB.execute(
     `INSERT INTO messages(message,complaintID,userID,date,isAdmin,type)
      VALUES (?, ?, ?, ?, ?, ?)
@@ -26,7 +26,7 @@ export const createMessageClientDB = async ({ message, complaintID, userID, date
 
 }
 
-export const getChatClientDB = async (complaintID,type) => {
+export const getChatClientDB = async (complaintID, type) => {
   const [res] = await DB.execute(
     `SELECT * FROM messages WHERE complaintID = ? AND type = ?`,
     [complaintID,type]

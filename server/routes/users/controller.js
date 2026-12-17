@@ -72,10 +72,10 @@ export const getUser = asyncHandler(async (req, res) => {
 });
 
 
-export const getIsAdmin= async(id) => {
+export const getUserRole = async(id) => {
   const user = await getUserByIdDB(id);
-  console.log(user)
-  return user.role == "admin";
+
+  return user.role ;
 
 
 };

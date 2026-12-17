@@ -1,142 +1,145 @@
-import { Formik, Form, Field, ErrorMessage } from "formik";
-import Button from "../Button/Button";
+import { Formik, Form } from "formik";
+import { Button } from "../ui/button";
 import { useState } from "react";
-import Switches from "../Switch";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { createProductOneData } from "../../redux/product/productSlice";
 import type { productFormValues } from "./types";
 import { useNavigate } from "react-router";
-import ErrorIcon from "../../icons/ErrorIcon";
-import Select from "../Select/Select";
-import FileInput from "../FileInput";
-import CategOptions from "../CategOptions";
-import type { CategoriesE } from "@/redux/product/types";
+import Select from "../Select";
+import { Input } from "../ui/input";
+import CategOptions from "./CategOptions";
+import { FileUpload } from "./FileUpload";
+import type { CategoriesE,  } from "@/redux/product/types";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Switch } from "@/components/ui/switch"
 
 
 
+type props = {
+  initialValues?: productFormValues ,
+  saveEditProduct?: null |((newProduct:productFormValues)=>void),
+  isEdit: boolean
+}
 
-export default function ProductForm() {
-  
+export default function ProductForm({
+  initialValues = {
+    image: null,
+    name: "",
+    category: "",
+    price: 0,
+    inStock: false,
+
+  },
+  saveEditProduct = null,
+  isEdit = false,
+
+}:props) {
+
   const [backError] = useState(''); //!
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const id = useAppSelector((s) => s.user.user?.id)
 
- 
-  const initialValues: productFormValues= 
-  {
-  image: null,
-  name: "",
-  category: "",
-  price: 0,
-  inStock: false,
-  userID : id !
-  };
 
- 
-  const sendData = async (formValues:productFormValues,{ resetForm }: { resetForm: () => void }) => {
+  
+  const sendData = async (formValues: productFormValues, { resetForm }: { resetForm: () => void }) => {
     const action = await dispatch(createProductOneData(formValues));
+    console.log(formValues)
     if (action.payload?.ok) {
       resetForm()
       navigate('/myProducts')
     } else {
-      console.error('Failed to create product:', action.payload?.e );
+      console.error('Failed to create product:', action.payload?.e);
     }
 
   }
   return (
     <Formik
-      initialValues={initialValues}
-      // validationSchema={schema}
-      onSubmit={sendData}
+      initialValues={{ ...initialValues, userID: id! }}
+
+      onSubmit={isEdit ? saveEditProduct! : sendData}
     >
-      {({ errors, touched, handleSubmit, values,setFieldValue }) => (
-        
-        <Form>
+      {({ errors, touched, values, setFieldValue, getFieldProps }) => (
 
-          <label htmlFor="image">Image</label>
-          
-          <div>
-            <FileInput changeField={(file: File | null) => setFieldValue("image", file)}
+        <Form className="container flex min-h-0 flex-1 flex-col self-center overflow-y-auto p-2" noValidate>
+          <FieldGroup  className="flex-1" >
+            <Field >
+              <FieldLabel htmlFor="image">Image</FieldLabel>
+              <FileUpload onFilesChange={(files) => {
+                const file = files[0]?.file || null;
+                setFieldValue("image", file);
+              }}
+                className='self-center'
               />
-          </div>
-          
 
+            </Field>
 
-          <label htmlFor="name">Name</label>
-          <div>
-            <Field
-              aria-invalid={(touched.name && !!errors.name) || !!backError}
-              id="name"
-              type="name"
-              name="name"
-              placeholder="name"
-            />
-          </div>
-     
-          {touched.name && errors.name && (
-            <div>
-              <ErrorIcon />
-              <ErrorMessage name="name" />
-            </div>
-          )}
+            <Field data-invalid={Boolean(touched.name && errors.name)}>
+              <FieldLabel htmlFor="name">Name</FieldLabel>
+              <Input
+                {...getFieldProps("name")}
+                className={isEdit ? "auth-input" : undefined}
+                id="name"
+                type="text"
+                placeholder="name"
+                aria-invalid={Boolean(touched.name && errors.name)}
 
-          <label htmlFor="category">Category</label>
-          <div>
-            <Select onChange={(value:CategoriesE) => setFieldValue("category", value)}
-              value={values.category} options={<CategOptions />}
-              label="Categories"
-            />
-          </div>
-          
-          {touched.category && errors.category && (
-            <div>
-              <ErrorIcon />
-              <ErrorMessage name="category" />
-            </div>
-          )}
-          <label htmlFor="price">Price</label>
-          <div>
-            <Field 
-              type="number"
-              aria-invalid={(touched.price && !!errors.price) || !!backError}
-              id="price"
-              name="price"
-              placeholder="Price"
-            />
-             
-          </div>
-          
-          {touched.category && errors.category && (
-            <div>
-              <ErrorIcon />
-              <ErrorMessage name="password" />
-            </div>
-          )}
+              />
+              <FieldError>
+                {touched.name ? errors.name : undefined}
+              </FieldError>
+            </Field>
 
-          {backError && (
-            <div>
-              <ErrorIcon />
-              {backError}
-            </div>
-          )}
-          <label htmlFor="inStock">inStock</label>
-     
-            
-          <div>
-            <Switches
-              
+            <Field data-invalid={Boolean(touched.category && errors.category)}>
+              <FieldLabel htmlFor="category">Category</FieldLabel>
+              <Select onChange={(value: CategoriesE) => setFieldValue("category", value)}
+                value={values.category} options={<CategOptions />}
+                label="Categories"
+                className={isEdit ? "auth-input" : "text-white data-placeholder:text-white"}
+              />
+              <FieldError>
+                {touched.category ? errors.category : undefined}
+              </FieldError>
+            </Field>
+
+            <Field data-invalid={Boolean(touched.price && errors.price)}>
+              <FieldLabel htmlFor="price">Price</FieldLabel>
+              <Input
+                {...getFieldProps("price")}
+                className={isEdit ? "auth-input" : undefined}
+                id="price"
+                type="number"
+                placeholder="Price"
+                aria-invalid={Boolean(touched.price && errors.price)}
+
+              />
+              <FieldError>
+                {touched.price ? errors.price : undefined}
+              </FieldError>
+            </Field>
+
+            <Field data-invalid={Boolean(touched.inStock && errors.inStock)}>
+              <FieldLabel htmlFor="inStock">inStock</FieldLabel>
+              <Switch
               name="inStock"
-              id = "inStock"
-            />
-            </div>
-           
-             <Button
-            style={{background:'pink'}}
-            onClick={handleSubmit}
-            text="Add"
-            isAsync={true}
-          />
+              id="inStock" 
+              checked={values.inStock}
+              onCheckedChange={(checked) => setFieldValue("inStock", checked)} />
+              
+            </Field>
+
+            <Field>
+              <FieldError>{backError || undefined}</FieldError>
+
+            </Field>
+            <Button type="submit" className={isEdit ? "mt-auto" : undefined} >{isEdit ? 'Save' : 'Add'}</Button>
+          </FieldGroup>
+
         </Form>
       )}
     </Formik>

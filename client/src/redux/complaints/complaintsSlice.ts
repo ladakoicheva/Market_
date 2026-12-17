@@ -97,10 +97,12 @@ export const createComplaintMessage = createAsyncThunk<
   void,
   ComplaintMessage,
   { dispatch: AppDispatch; rejectValue: typeResponseBad; state: RootState }
-  >("complaints/createComplaintsMessages", async (message, { rejectWithValue, dispatch, getState }) => {
-    const res = await sendMessageClient(message);
+  >("complaints/createComplaintsMessages", async ( message , { rejectWithValue, dispatch }) => {
+
+    const res = await sendMessageClient(message,message.type);
     //const { user } = getState().user
     if (!res.ok) rejectWithValue(getErrorReq(res.e))
+    else if (message.type == UserRole.ADMIN ) dispatch(updateMessages({ complaintID: message.complaintID, type: res.data.type, message: res.data }))
     // } else {
     //   dispatch(updateMessages({ id: message.complaintID, role: UserRole.CLIENT, messages: res.data }))
     // };
@@ -149,7 +151,7 @@ export const createComplaintData = createAsyncThunk<
   typeResponseGood<complaint>,
   NewComplaint,
   { dispatch: AppDispatch; rejectValue: typeResponseBad }
->("complaints/createComplaint", async (newComplaint, {dispatch, rejectWithValue }) => {
+>("complaints/createComplaint", async (newComplaint, { rejectWithValue }) => {
   const res = await createComplaint(newComplaint);
  
 
@@ -161,8 +163,8 @@ export const createComplaintData = createAsyncThunk<
   // userID: number;
   // date: number;
   // isAdmin ?: boolean;
-  const message = { message: 'How can I help you', complaintID: res.data.id, userID : res.data.userID ,date:Date.now(),isAdmin:true} as ComplaintMessage
-  dispatch(createComplaintMessage(message))
+  // const message = { message: 'How can I help you', complaintID: res.data.id, userID : res.data.userID ,date:Date.now(),isAdmin:true} as ComplaintMessage
+  // dispatch(createComplaintMessage(message))
   //  dispatch(updateCreateComplaint(res.data))
   return getSuccessReq(res.data);
 });
