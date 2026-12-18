@@ -1,6 +1,7 @@
 import { getSuccessReq, getErrorReq } from "../../utils/responseHelpers.js";
 import { DB } from "../index.js";
 
+
 //! all products
 
 export const getCategoriesDB = async () => {
@@ -108,4 +109,11 @@ export const createProductOneDB = async (product) => {
     [product.name, product.category, product.price, product.inStock, product.userID, product.imageType]
   )
   return getSuccessReq({ ...product, id: insertId })
+}
+
+
+export const importProducts = (products) => {
+  products.forEach(p => {
+    createProductOneDB(p)
+  });
 }

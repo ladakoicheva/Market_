@@ -3,6 +3,7 @@ import { DB, config } from './index.js';
 
 
 
+
 export const initDatabase = async () => {
   const connect = await mysql.createConnection(config)
 

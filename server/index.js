@@ -11,7 +11,8 @@ import { initDatabase } from './dbSQL/init.js';
 import { errorMiddleware } from './middlewares/errors.js';
 import { socketInitialization } from './socket/init.js';
 import { PORT } from './config.js';
-
+// import products from './products.json ' with {type:'json'};
+// import { importProducts } from './dbSQL/models/products.js';
 
 const app = express();
 const server = http.createServer(app)
@@ -30,6 +31,7 @@ app.use(errorMiddleware);
 
 
 server.listen(PORT, () => {
- initDatabase()
+  initDatabase()
+  // importProducts(products)
   console.log(`http://localhost:${PORT}`)
 })

@@ -1,8 +1,12 @@
 export const MYSQL_ERROR_MAP = {
-  // 409 Conflict — нарушение уникальности (например, email в users)
+  // 409 Conflict — конфликт с существующими данными
   ER_DUP_ENTRY: {
     status: 409,
     message: 'Запись с такими уникальными данными уже существует',
+  },
+  ER_ROW_IS_REFERENCED_2: {
+    status: 409,
+    message: 'Невозможно удалить или изменить запись, так как с ней связаны другие данные',
   },
 
   // 422 Unprocessable Entity — ошибки бизнес-логики и ограничений колонок

@@ -27,5 +27,6 @@ dist-ssr
 .env
 datas/
 server/uploads/
+postman/globals/workspace.globals.yaml
 
 eslint.config.js
